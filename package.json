@@ -25,7 +25,13 @@
     "crawler:dev": "nodemon src/crawler/index.ts",
     "crawler:build": "tsc src/crawler/index.ts --outDir dist/crawler",
     "setup": "npm install && npm run build",
-    "validate": "npm run lint && npm run type-check && npm run test:ci"
+    "validate": "npm run lint && npm run type-check && npm run test:ci",
+    "backup:init": "node scripts/auto-backup.js init",
+    "backup:create": "node scripts/auto-backup.js create",
+    "backup:list": "node scripts/auto-backup.js list",
+    "backup:rollback": "node scripts/auto-backup.js rollback",
+    "backup:report": "node scripts/auto-backup.js report",
+    "backup:auto": "node scripts/auto-backup.js create \"自动备份\""
   },
   "dependencies": {
     "@tailwindcss/aspect-ratio": "^0.4.2",
