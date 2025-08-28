@@ -268,4 +268,61 @@ A: 确认Tailwind CSS配置正确，检查类名是否正确
 
 ---
 
+## 🔄 备份与回滚系统
+
+### 自动备份功能
+云夕AI平台配备了完整的备份与回滚机制，确保项目文件的安全性和可恢复性。
+
+#### 备份命令
+```bash
+# 初始化备份系统
+npm run backup:init
+
+# 创建手动备份
+npm run backup:create "备份描述信息"
+
+# 查看所有备份
+npm run backup:list
+
+# 生成备份报告
+npm run backup:report
+
+# 回滚到指定提交
+npm run backup:rollback <commit-hash>
+
+# 自动备份（带时间戳）
+npm run backup:auto
+```
+
+#### 备份特性
+- ✅ **自动版本控制**: 基于Git的完整版本管理
+- ✅ **智能清理**: 自动保持最新10个备份
+- ✅ **完整性检查**: 验证关键文件和模块完整性
+- ✅ **GitHub Actions**: 自动化备份工作流
+- ✅ **详细日志**: 完整的备份操作记录
+- ✅ **快速回滚**: 一键回滚到任意历史版本
+
+#### 自动备份触发条件
+- 每次代码推送到主分支
+- 每日凌晨2点定时备份
+- 手动触发备份工作流
+- Pull Request合并时
+
+#### 备份文件位置
+- **本地备份**: `.backups/` 目录
+- **Git历史**: 完整的提交历史
+- **GitHub Actions**: 云端备份验证
+- **备份报告**: `.backups/backup-report.json`
+
+#### 关键文件保护
+系统自动监控以下关键文件的完整性：
+- `src/app/page.tsx` - 主页面
+- `src/components/EnhancedBackground.tsx` - 背景组件
+- `src/modules/*/` - 所有功能模块
+- `package.json` - 项目配置
+- `next.config.js` - Next.js配置
+- `tailwind.config.js` - 样式配置
+
+---
+
 **⭐ 如果这个项目对你有帮助，请给我们一个星标！**
