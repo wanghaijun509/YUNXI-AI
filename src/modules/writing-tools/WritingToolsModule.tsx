@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 
 import { writingToolsModuleConfig, AI_TOOLS_CONFIG, TOOL_CATEGORIES, QUICK_START_TEMPLATES } from './WritingToolsConfig';
+import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 import { UnifiedBackground } from '@/components/UnifiedBackground';
 import { AIToolType, WritingStage, TextType } from './types';
 
@@ -343,4 +344,9 @@ export const writingToolsModule = {
   },
 };
 
-export default WritingToolsModule;
+// 应用严格隔离装饰器
+export default withStrictIsolation(
+  WritingToolsModule,
+  'writing-tools',
+  '创作工具模块'
+);

@@ -23,6 +23,9 @@ import EnhancedFeatureCards from '@/components/EnhancedFeatureCards';
 import ThemeSpecificElements from '@/components/ThemeSpecificElements';
 import { UpgradedReaderBarrage } from '@/components/UpgradedReaderBarrage';
 
+// 模块隔离监控
+import { ModuleMonitorDashboard } from '@/core/isolation/ModuleMonitor';
+
 // 新增功能模块
 import { WritingToolsModule } from '@/modules/writing-tools';
 import { WritingGuideModule } from '@/modules/writing-guide';
@@ -253,6 +256,9 @@ export default function HomePage() {
           </ParallaxScrolling>
         </ContentZone>
       </ParallaxContainer>
+
+      {/* 模块监控面板 - 仅在开发环境显示 */}
+      <ModuleMonitorDashboard />
     </ModernLayout>
   );
 }
