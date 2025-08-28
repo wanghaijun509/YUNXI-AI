@@ -1,0 +1,136 @@
+name: Quality Gate
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: TypeScript type check
+      run: npm run type-check
+      
+    - name: Build verification
+      run: npm run build
+      
+    - name: Security check
+      run: npm run security-check
+      
+    - name: Code quality check
+      id: quality
+      run: |
+        npm run quality-check > quality-output.txt
+        cat quality-output.txt
+        SCORE=$(grep -o '[0-9]\+/100' quality-output.txt | head -1 | cut -d'/' -f1)
+        echo "score=$SCORE" >> $GITHUB_OUTPUT
+        echo "Quality Score: $SCORE/100"
+        
+    - name: Module isolation check
+      id: isolation
+      run: |
+        node isolation-check.js > isolation-output.txt
+        cat isolation-output.txt
+        ISOLATION_SCORE=$(grep -o '[0-9]\+/100' isolation-output.txt | head -1 | cut -d'/' -f1)
+        echo "isolation_score=$ISOLATION_SCORE" >> $GITHUB_OUTPUT
+        echo "Isolation Score: $ISOLATION_SCORE/100"
+        
+    - name: Quality gate validation
+      run: |
+        QUALITY_SCORE=${{ steps.quality.outputs.score }}
+        ISOLATION_SCORE=${{ steps.isolation.outputs.isolation_score }}
+        
+        echo "📊 Quality Gate Results:"
+        echo "  Code Quality: $QUALITY_SCORE/100"
+        echo "  Module Isolation: $ISOLATION_SCORE/100"
+        
+        # Quality gate rules
+        QUALITY_PASS=true
+        
+        if [ "$QUALITY_SCORE" -lt 80 ]; then
+          echo "❌ Code quality score too low: $QUALITY_SCORE/100 (required ≥80)"
+          QUALITY_PASS=false
+        fi
+        
+        if [ "$ISOLATION_SCORE" -lt 90 ]; then
+          echo "❌ Module isolation score too low: $ISOLATION_SCORE/100 (required ≥90)"
+          QUALITY_PASS=false
+        fi
+        
+        if [ "$QUALITY_PASS" = true ]; then
+          echo "✅ Quality gate passed!"
+        else
+          echo "❌ Quality gate failed!"
+          exit 1
+        fi
+        
+    - name: Comment PR
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const qualityScore = '${{ steps.quality.outputs.score }}';
+          const isolationScore = '${{ steps.isolation.outputs.isolation_score }}';
+          
+          const comment = `## 📊 Quality Gate Report
+          
+          | Metric | Score | Status |
+          |--------|-------|--------|
+          | Code Quality | ${qualityScore}/100 | ${qualityScore >= 80 ? '✅ Pass' : '❌ Fail'} |
+          | Module Isolation | ${isolationScore}/100 | ${isolationScore >= 90 ? '✅ Pass' : '❌ Fail'} |
+          
+          ### Quality Standards
+          - **Code Quality**: ≥80/100 (B级)
+          - **Module Isolation**: ≥90/100 (A级)
+          - **Security Risks**: 0 actual risks
+          - **TypeScript**: 0 compilation errors
+          - **Build**: Must succeed
+          
+          ${qualityScore >= 80 && isolationScore >= 90 ? 
+            '🎉 **All quality checks passed!** This PR meets our quality standards.' : 
+            '⚠️ **Quality improvements needed.** Please address the issues above before merging.'}
+          `;
+          
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: comment
+          });
+
+  security-audit:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Run npm audit
+      run: npm audit --audit-level=moderate
+      
+    - name: Run security check
+      run: npm run security-check

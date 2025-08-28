@@ -1,0 +1,71 @@
+{
+  "quality": {
+    "thresholds": {
+      "errors": 0,
+      "warnings": 50,
+      "info": 100,
+      "minScore": 80
+    },
+    "rules": {
+      "typescript": {
+        "enabled": true,
+        "strict": true
+      },
+      "eslint": {
+        "enabled": true,
+        "maxWarnings": 10
+      },
+      "security": {
+        "enabled": true,
+        "blockOnError": true
+      },
+      "performance": {
+        "enabled": true,
+        "bundleSize": "500kb"
+      }
+    }
+  },
+  "isolation": {
+    "thresholds": {
+      "minScore": 80,
+      "maxViolations": 5
+    },
+    "rules": {
+      "globalAccess": {
+        "enabled": true,
+        "severity": "warning"
+      },
+      "crossModuleDependency": {
+        "enabled": true,
+        "severity": "error"
+      },
+      "sharedState": {
+        "enabled": true,
+        "severity": "info"
+      }
+    }
+  },
+  "testing": {
+    "coverage": {
+      "branches": 80,
+      "functions": 80,
+      "lines": 80,
+      "statements": 80
+    },
+    "required": true
+  },
+  "build": {
+    "required": true,
+    "timeout": 300
+  },
+  "notifications": {
+    "slack": {
+      "enabled": false,
+      "webhook": ""
+    },
+    "email": {
+      "enabled": false,
+      "recipients": []
+    }
+  }
+}
