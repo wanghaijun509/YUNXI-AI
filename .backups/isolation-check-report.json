@@ -1,0 +1,197 @@
+{
+  "timestamp": "2025-08-28T04:46:03.313Z",
+  "summary": {
+    "totalChecks": 28,
+    "passed": 28,
+    "failed": 0,
+    "warnings": 0,
+    "successRate": 100
+  },
+  "modules": [
+    "writing-tools",
+    "writing-guide",
+    "works-showcase",
+    "community",
+    "pricing"
+  ],
+  "allowedSharedComponents": [
+    "@/components/UnifiedBackground",
+    "@/components/LayoutComponents",
+    "@/core/shared",
+    "@/core/services",
+    "@/core/hooks",
+    "@/core/utils",
+    "@/core/communication/ModuleEventBus",
+    "@/core/isolation"
+  ],
+  "details": [
+    {
+      "type": "PASS",
+      "message": "模块目录 [writing-tools] 存在: src/modules/writing-tools",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.307Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块组件 [writing-tools] 存在: src/modules/writing-tools/WritingToolsModule.tsx",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.307Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块索引 [writing-tools] 存在: src/modules/writing-tools/index.ts",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.308Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块目录 [writing-guide] 存在: src/modules/writing-guide",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.308Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块组件 [writing-guide] 存在: src/modules/writing-guide/WritingGuideModule.tsx",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.308Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块索引 [writing-guide] 存在: src/modules/writing-guide/index.ts",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.308Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块目录 [works-showcase] 存在: src/modules/works-showcase",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.308Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块组件 [works-showcase] 存在: src/modules/works-showcase/WorksShowcaseModule.tsx",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.308Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块索引 [works-showcase] 存在: src/modules/works-showcase/index.ts",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.308Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块目录 [community] 存在: src/modules/community",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块组件 [community] 存在: src/modules/community/CommunityModule.tsx",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块索引 [community] 存在: src/modules/community/index.ts",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块目录 [pricing] 存在: src/modules/pricing",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块组件 [pricing] 存在: src/modules/pricing/PricingModule.tsx",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块索引 [pricing] 存在: src/modules/pricing/index.ts",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "隔离系统文件 存在: src/core/isolation/ModuleIsolationArchitecture.ts",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "隔离系统文件 存在: src/core/isolation/ModuleErrorBoundary.tsx",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "隔离系统文件 存在: src/core/isolation/ModuleLazyLoader.tsx",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "隔离系统文件 存在: src/core/isolation/ModuleIsolationDecorators.tsx",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "隔离系统文件 存在: src/core/isolation/ModuleMonitor.tsx",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "隔离系统文件 存在: src/core/communication/ModuleEventBus.ts",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "隔离系统文件 存在: src/core/isolation/__tests__/ModuleIsolation.test.ts",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.309Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块 writing-tools 正确使用了隔离装饰器",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.310Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块 writing-guide 正确使用了隔离装饰器",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.310Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块 works-showcase 正确使用了隔离装饰器",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.311Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块 community 正确使用了隔离装饰器",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.311Z"
+    },
+    {
+      "type": "PASS",
+      "message": "模块 pricing 正确使用了隔离装饰器",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.311Z"
+    },
+    {
+      "type": "PASS",
+      "message": "主页面正确集成了模块监控面板",
+      "details": null,
+      "timestamp": "2025-08-28T04:46:03.313Z"
+    }
+  ]
+}

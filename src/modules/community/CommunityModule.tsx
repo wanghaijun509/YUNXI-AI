@@ -39,6 +39,7 @@ import {
   COMMUNITY_STATS 
 } from './CommunityConfig';
 import { UnifiedBackground } from '@/components/UnifiedBackground';
+import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 
 // 社区板块卡片组件
 const SectionCard: React.FC<{
@@ -412,4 +413,9 @@ export const communityModule = {
   },
 };
 
-export default communityModule;
+// 应用严格隔离装饰器
+export default withStrictIsolation(
+  communityModule,
+  'community',
+  '创作社区模块'
+);

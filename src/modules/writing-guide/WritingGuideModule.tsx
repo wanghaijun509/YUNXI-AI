@@ -43,6 +43,7 @@ import {
   DIFFICULTY_LEVELS,
   EXPERT_AUTHORS 
 } from './WritingGuideConfig';
+import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 import { GuideCategory, LearningDifficulty } from './types';
 import { UnifiedBackground } from '@/components/UnifiedBackground';
 
@@ -496,4 +497,9 @@ export const writingGuideModule = {
   },
 };
 
-export default WritingGuideModule;
+// 应用严格隔离装饰器
+export default withStrictIsolation(
+  WritingGuideModule,
+  'writing-guide',
+  '创作指南模块'
+);

@@ -48,6 +48,7 @@ import {
   SORT_OPTIONS,
   PLATFORM_STATISTICS 
 } from './WorksShowcaseConfig';
+import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 import { WorkType, DisplayMode, Work, WorkCollection } from './types';
 import { UnifiedBackground } from '@/components/UnifiedBackground';
 
@@ -619,4 +620,9 @@ export const worksShowcaseModule = {
   },
 };
 
-export default WorksShowcaseModule;
+// 应用严格隔离装饰器
+export default withStrictIsolation(
+  WorksShowcaseModule,
+  'works-showcase',
+  '作品展示模块'
+);

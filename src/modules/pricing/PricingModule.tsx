@@ -41,6 +41,7 @@ import {
 } from './PricingConfig';
 import { PlanType, BillingCycle, SubscriptionPlan } from './types';
 import { UnifiedBackground } from '@/components/UnifiedBackground';
+import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 
 // 计费周期切换组件
 const BillingToggle: React.FC<{
@@ -481,4 +482,9 @@ export const pricingModule = {
   },
 };
 
-export default PricingModule;
+// 应用严格隔离装饰器
+export default withStrictIsolation(
+  PricingModule,
+  'pricing',
+  '定价方案模块'
+);
