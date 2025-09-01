@@ -1,0 +1,126 @@
+{
+  "timestamp": "2025-08-28T14:40:35.023Z",
+  "summary": {
+    "passed": 23,
+    "failed": 0,
+    "warnings": 0,
+    "successRate": "100.0%"
+  },
+  "details": [
+    {
+      "type": "registry",
+      "message": "动态模块注册表已实现",
+      "status": "pass"
+    },
+    {
+      "type": "registry",
+      "message": "已移除硬编码的模块加载逻辑",
+      "status": "pass"
+    },
+    {
+      "type": "registry",
+      "message": "支持外部模块注册",
+      "status": "pass"
+    },
+    {
+      "type": "module",
+      "message": "新模块文件存在: TestExtensionModule.tsx",
+      "status": "pass"
+    },
+    {
+      "type": "module",
+      "message": "新模块文件存在: TestExtensionConfig.ts",
+      "status": "pass"
+    },
+    {
+      "type": "module",
+      "message": "新模块文件存在: types.ts",
+      "status": "pass"
+    },
+    {
+      "type": "module",
+      "message": "新模块文件存在: index.ts",
+      "status": "pass"
+    },
+    {
+      "type": "module",
+      "message": "新模块文件结构完整",
+      "status": "pass"
+    },
+    {
+      "type": "decorator",
+      "message": "新模块正确使用了隔离装饰器",
+      "status": "pass"
+    },
+    {
+      "type": "decorator",
+      "message": "新模块没有违规的跨模块导入",
+      "status": "pass"
+    },
+    {
+      "type": "types",
+      "message": "ModuleId类型已扩展支持新模块",
+      "status": "pass"
+    },
+    {
+      "type": "registration",
+      "message": "新模块已注册到模块注册表",
+      "status": "pass"
+    },
+    {
+      "type": "tools",
+      "message": "隔离检查工具存在",
+      "status": "pass"
+    },
+    {
+      "type": "config",
+      "message": "配置包含必需字段: id",
+      "status": "pass"
+    },
+    {
+      "type": "config",
+      "message": "配置包含必需字段: name",
+      "status": "pass"
+    },
+    {
+      "type": "config",
+      "message": "配置包含必需字段: version",
+      "status": "pass"
+    },
+    {
+      "type": "config",
+      "message": "配置包含必需字段: description",
+      "status": "pass"
+    },
+    {
+      "type": "config",
+      "message": "配置包含必需字段: priority",
+      "status": "pass"
+    },
+    {
+      "type": "config",
+      "message": "配置包含必需字段: dependencies",
+      "status": "pass"
+    },
+    {
+      "type": "config",
+      "message": "配置包含必需字段: metadata",
+      "status": "pass"
+    },
+    {
+      "type": "config",
+      "message": "新模块配置完整",
+      "status": "pass"
+    },
+    {
+      "type": "api",
+      "message": "模块注册表API已导出",
+      "status": "pass"
+    },
+    {
+      "type": "api",
+      "message": "模块注册类型已导出",
+      "status": "pass"
+    }
+  ]
+}
