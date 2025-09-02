@@ -39,7 +39,11 @@ class AutoCommitHook {
       'next.config.js',
       'tailwind.config.js',
       'tsconfig.json',
-      '.github/workflows/*.yml'
+      '.github/workflows/*.yml',
+      '*.md',
+      '*.txt',
+      'docs/**/*',
+      'scripts/**/*.js'
     ];
 
     // 忽略的文件模式

@@ -1,11 +1,11 @@
 {
-  "timestamp": "2025-09-02T00:15:22.918Z",
+  "timestamp": "2025-09-02T00:16:13.278Z",
   "summary": {
     "total": 20,
-    "passed": 19,
+    "passed": 20,
     "failed": 0,
-    "warnings": 1,
-    "successRate": "95.0%"
+    "warnings": 0,
+    "successRate": "100.0%"
   },
   "details": [
     {
@@ -16,7 +16,7 @@
     {
       "status": "pass",
       "type": "git",
-      "message": "发现10个提交记录"
+      "message": "发现11个提交记录"
     },
     {
       "status": "pass",
@@ -99,14 +99,14 @@
       "message": "tsconfig.json 存在"
     },
     {
-      "status": "warning",
+      "status": "pass",
       "type": "integrity",
-      "message": "存在未提交的更改"
+      "message": "工作目录干净"
     },
     {
       "status": "pass",
       "type": "integrity",
-      "message": "最新提交: 4fbb742 - 澶囦唤娑堟伅 # 鎵嬪姩澶囦唤 (15 hours ago)"
+      "message": "最新提交: 7e517bb - 🎉 GitHub远程仓库配置完成 - 备份系统100%就绪 (31 seconds ago)"
     }
   ]
 }
