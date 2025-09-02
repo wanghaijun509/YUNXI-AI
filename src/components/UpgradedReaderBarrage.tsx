@@ -302,7 +302,7 @@ export const UpgradedReaderBarrage: React.FC<UpgradedReaderBarrageProps> = ({
   // 如果不可见，只显示控制按钮
   if (!isVisible) {
     return (
-      <div className={`fixed bottom-6 right-6 z-50 ${className}`}>
+      <div className={`fixed bottom-20 right-6 z-50 ${className}`}>
         <motion.button
           onClick={toggleVisibility}
           className={`p-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full
@@ -369,7 +369,7 @@ export const UpgradedReaderBarrage: React.FC<UpgradedReaderBarrageProps> = ({
       </div>
 
       {/* 统一控制按钮 - 右下角 */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-20 right-6 z-50">
         <div className="relative">
           {/* 主控制按钮 */}
           <motion.button
