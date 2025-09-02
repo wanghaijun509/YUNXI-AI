@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useRouter } from 'next/navigation';
 import { Sparkles } from 'lucide-react';
 
 // 动画常量
@@ -57,10 +58,17 @@ const STAR_ANIMATIONS = {
 const StartCreatingButton: React.FC = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [, setIsPressed] = useState(false);
+  const router = useRouter();
+
+  // 点击跳转到工作台
+  const handleClick = () => {
+    router.push('/workspace');
+  };
 
   return (
     <motion.div
       className="relative group cursor-pointer"
+      onClick={handleClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onMouseDown={() => setIsPressed(true)}
