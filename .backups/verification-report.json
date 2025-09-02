@@ -1,11 +1,11 @@
 {
-  "timestamp": "2025-09-01T08:42:05.638Z",
+  "timestamp": "2025-09-02T00:15:22.918Z",
   "summary": {
     "total": 20,
-    "passed": 17,
-    "failed": 2,
+    "passed": 19,
+    "failed": 0,
     "warnings": 1,
-    "successRate": "85.0%"
+    "successRate": "95.0%"
   },
   "details": [
     {
@@ -16,17 +16,17 @@
     {
       "status": "pass",
       "type": "git",
-      "message": "发现7个提交记录"
+      "message": "发现10个提交记录"
     },
     {
-      "status": "fail",
+      "status": "pass",
       "type": "remote",
-      "message": "❌ 未配置远程仓库 - 这是严重问题！"
+      "message": "远程仓库已配置"
     },
     {
-      "status": "fail",
+      "status": "pass",
       "type": "remote",
-      "message": "💡 请运行: npm run github:setup"
+      "message": "远程仓库连接正常"
     },
     {
       "status": "pass",
@@ -106,7 +106,7 @@
     {
       "status": "pass",
       "type": "integrity",
-      "message": "最新提交: 9a43f22 - 🎉 企业级模块隔离架构完成 - 所有模块已应用隔离装饰器，隔离检查100%通过 (4 days ago)"
+      "message": "最新提交: 4fbb742 - 澶囦唤娑堟伅 # 鎵嬪姩澶囦唤 (15 hours ago)"
     }
   ]
 }
