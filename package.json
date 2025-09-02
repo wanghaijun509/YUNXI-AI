@@ -33,6 +33,7 @@
     "backup:report": "node scripts/auto-backup.js report",
     "backup:auto": "node scripts/auto-backup.js create \"自动备份\"",
     "backup:watch": "node scripts/auto-commit-hook.js start",
+    "backup:watch-simple": "node scripts/simple-watch.js",
     "backup:manual": "node scripts/auto-commit-hook.js backup",
     "backup:stop": "node scripts/auto-commit-hook.js stop",
     "github:setup": "quick-github-setup.bat",
