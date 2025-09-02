@@ -22,6 +22,7 @@ import StartCreatingButton from '@/components/StartCreatingButton';
 import EnhancedFeatureCards from '@/components/EnhancedFeatureCards';
 import ThemeSpecificElements from '@/components/ThemeSpecificElements';
 import { UpgradedReaderBarrage } from '@/components/UpgradedReaderBarrage';
+import { BackToTopButton } from '@/components/BackToTopButton';
 
 // 模块隔离监控
 import { ModuleMonitorDashboard } from '@/core/isolation/ModuleMonitor';
@@ -187,6 +188,9 @@ export default function HomePage() {
 
       {/* 模块监控面板 - 仅在开发环境显示 */}
       <ModuleMonitorDashboard />
+
+      {/* 返回顶部按钮 - 位于评论按钮下方，阈值50px */}
+      <BackToTopButton threshold={50} />
     </ModernLayout>
   );
 }
