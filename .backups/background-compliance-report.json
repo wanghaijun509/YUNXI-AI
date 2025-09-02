@@ -1,11 +1,11 @@
 {
-  "timestamp": "2025-09-02T03:21:07.296Z",
+  "timestamp": "2025-09-02T03:24:46.866Z",
   "summary": {
-    "total": 277,
-    "violations": 83,
-    "warnings": 193,
-    "passed": 1,
-    "complianceRate": "0.4%"
+    "total": 276,
+    "violations": 81,
+    "warnings": 192,
+    "passed": 3,
+    "complianceRate": "1.1%"
   },
   "violations": [
     {
@@ -24,18 +24,6 @@
       "category": "独立背景组件",
       "file": "src\\app\\enterprise-page.tsx",
       "description": "渲染了禁止的背景组件: IsolatedEnhancedBackground",
-      "severity": "error"
-    },
-    {
-      "category": "独立背景组件",
-      "file": "src\\app\\page.tsx",
-      "description": "使用了禁止的背景组件: EnhancedBackground",
-      "severity": "error"
-    },
-    {
-      "category": "独立背景组件",
-      "file": "src\\app\\page.tsx",
-      "description": "渲染了禁止的背景组件: EnhancedBackground",
       "severity": "error"
     },
     {
@@ -1659,18 +1647,20 @@
       "file": "src\\tests\\isolation-test-component.tsx",
       "description": "可能使用了背景类: bg-gray-",
       "severity": "warning"
-    },
-    {
-      "category": "UnifiedBackground使用",
-      "file": "src\\app\\page.tsx",
-      "description": "页面未使用UnifiedBackground",
-      "severity": "warning"
     }
   ],
   "passed": [
     {
       "description": "z-index检查通过",
-      "timestamp": "2025-09-02T03:21:07.295Z"
+      "timestamp": "2025-09-02T03:24:46.865Z"
+    },
+    {
+      "description": "D:\\YUNXI_AI\\src\\app\\page.tsx 正确使用UnifiedBackground",
+      "timestamp": "2025-09-02T03:24:46.866Z"
+    },
+    {
+      "description": "发现1个页面正确使用UnifiedBackground",
+      "timestamp": "2025-09-02T03:24:46.866Z"
     }
   ],
   "conclusion": "发现规范违规，需要修复"

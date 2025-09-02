@@ -180,60 +180,6 @@ export default function HomePage() {
                   </GridContainer>
                 </ParallaxScrolling>
               </Section>
-
-              {/* 核心功能模块区域已移除 - 遵循UnifiedPageBackground规范 */}
-              {/* 所有模块功能通过导航栏访问，确保统一背景体验 */}
-
-              {/* 底部装饰区域 */}
-              <Section spacing="xl">
-                <GridContainer maxWidth="xl">
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ duration: 1 }}
-                    viewport={{ once: true }}
-                    className="text-center"
-                  >
-                    <div className={`glass-morphism-strong rounded-3xl p-8 shadow-luxury
-                      bg-slate-900/30 backdrop-blur-xl border border-slate-700/30`}>
-                      <h3 className="text-3xl font-bold mb-4 text-white">
-                        🚀 AI 赋能创作 - 让创作更简单
-                      </h3>
-                      <p className="text-lg leading-relaxed max-w-3xl mx-auto text-white/90">
-                        融合起点专业性、番茄简洁性、息壤科技感的全新创作体验
-                        <br />
-                        <span className="text-gradient font-semibold">
-                          AI赋能创作，让每个人都能成为优秀的小说家
-                        </span>
-                      </p>
-
-                      {/* 特色标签 */}
-                      <div className="flex flex-wrap justify-center gap-3 mt-6">
-                        {['智能构思', 'AI辅助', '高效创作', '专业品质'].map((tag, index) => (
-                          <motion.span
-                            key={tag}
-                            className={`px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm
-                              border bg-slate-800/40 text-white border-slate-600/40`}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            whileHover={{
-                              scale: 1.05,
-                              backgroundColor:
-                                displayMode === 'dark'
-                                  ? 'rgba(55, 65, 81, 0.7)'
-                                  : 'rgba(255,255,255,0.3)',
-                            }}
-                            viewport={{ once: true }}
-                          >
-                            {tag}
-                          </motion.span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                </GridContainer>
-              </Section>
             </div>
           </ParallaxScrolling>
         </ContentZone>
