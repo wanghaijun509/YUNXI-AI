@@ -10,7 +10,7 @@ import { motion } from 'framer-motion';
 
 // 布局和基础组件
 import { ModernLayout, ContentZone } from '@/components/ModernLayout';
-import { EnhancedBackground } from '@/components/EnhancedBackground';
+import { UnifiedBackground } from '@/components/UnifiedBackground';
 import { ModularNavigation } from '@/components/navigation/ModularNavigation';
 import { ParallaxScrolling, ParallaxContainer } from '@/components/ParallaxScrolling';
 
@@ -26,12 +26,8 @@ import { UpgradedReaderBarrage } from '@/components/UpgradedReaderBarrage';
 // 模块隔离监控
 import { ModuleMonitorDashboard } from '@/core/isolation/ModuleMonitor';
 
-// 新增功能模块
-import { WritingToolsModule } from '@/modules/writing-tools';
-import { WritingGuideModule } from '@/modules/writing-guide';
-import { WorksShowcaseModule } from '@/modules/works-showcase';
-import { CommunityModule } from '@/modules/community';
-import { PricingModule } from '@/modules/pricing';
+// 注意：模块导入已移除，遵循UnifiedPageBackground规范
+// 模块功能通过导航栏访问，不在首页直接展示
 
 // 布局组件
 import { Section, GridContainer } from '@/components/LayoutComponents';
@@ -57,8 +53,8 @@ export default function HomePage() {
 
   return (
     <ModernLayout className={`font-sans ${displayMode === 'dark' ? 'dark' : ''}`}>
-      {/* 全局背景 - 最高优先级 */}
-      <EnhancedBackground />
+      {/* 统一背景 - 遵循UnifiedPageBackground规范 */}
+      <UnifiedBackground />
 
       {/* 导航栏 */}
       <ContentZone zone="MODAL">
@@ -185,22 +181,8 @@ export default function HomePage() {
                 </ParallaxScrolling>
               </Section>
 
-              {/* 核心功能模块区域 */}
-
-              {/* 创作工具模块 */}
-              <WritingToolsModule />
-
-              {/* 创作指南模块 */}
-              <WritingGuideModule />
-
-              {/* 作品展示模块 */}
-              <WorksShowcaseModule />
-
-              {/* 创作社区模块 */}
-              <CommunityModule />
-
-              {/* 定价方案模块 */}
-              <PricingModule />
+              {/* 核心功能模块区域已移除 - 遵循UnifiedPageBackground规范 */}
+              {/* 所有模块功能通过导航栏访问，确保统一背景体验 */}
 
               {/* 底部装饰区域 */}
               <Section spacing="xl">

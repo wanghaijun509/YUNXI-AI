@@ -17,6 +17,8 @@
     "quality-check:full": "npm run type-check && npm run lint && npm run quality-check && node isolation-check.js",
     "isolation:check": "node isolation-check.js",
     "isolation:verify": "node scripts/module-isolation-verification.js",
+    "background:check": "node scripts/background-compliance-check.js",
+    "background:verify": "npm run background:check",
     "security-check": "node extract-errors.js",
     "pre-commit": "npm run quality-check:full",
     "lint:fix": "next lint --fix",

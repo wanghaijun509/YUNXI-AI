@@ -1,0 +1,1677 @@
+{
+  "timestamp": "2025-09-02T03:21:07.296Z",
+  "summary": {
+    "total": 277,
+    "violations": 83,
+    "warnings": 193,
+    "passed": 1,
+    "complianceRate": "0.4%"
+  },
+  "violations": [
+    {
+      "category": "独立背景组件",
+      "file": "src\\app\\enterprise-page.tsx",
+      "description": "使用了禁止的背景组件: EnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\app\\enterprise-page.tsx",
+      "description": "使用了禁止的背景组件: IsolatedEnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\app\\enterprise-page.tsx",
+      "description": "渲染了禁止的背景组件: IsolatedEnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\app\\page.tsx",
+      "description": "使用了禁止的背景组件: EnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\app\\page.tsx",
+      "description": "渲染了禁止的背景组件: EnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\components\\EnhancedBackground.tsx",
+      "description": "使用了禁止的背景组件: EnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\components\\EnhancedBackground.tsx",
+      "description": "渲染了禁止的背景组件: EnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "使用了禁止的背景组件: EnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "使用了禁止的背景组件: IsolatedEnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "渲染了禁止的背景组件: IsolatedEnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\tests\\deep-isolation-analyzer.ts",
+      "description": "使用了禁止的背景组件: EnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "独立背景组件",
+      "file": "src\\tests\\deep-isolation-analyzer.ts",
+      "description": "使用了禁止的背景组件: IsolatedEnhancedBackground",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\app\\simple-page.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\app\\simple-page.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\app\\simple-page.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\app\\simple-page.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\app\\simple-page.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\app\\simple-page.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\app\\simple-page.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\app\\simple-page.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\Enhanced3DTitle.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: backgroundImage:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedFeatureCards.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedFeatureCards.tsx",
+      "description": "使用了禁止的内联样式: backgroundImage:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedFeatureCards.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedFeatureCards.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedFeatureCards.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedLogo.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\EnhancedLogo.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ErrorBoundary.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ErrorBoundary.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ErrorBoundary.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ErrorBoundary.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ErrorBoundary.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\FloatingFeatureModules.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ModernLayout.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ParallaxScrolling.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ParallaxScrolling.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ProfessionalLogo.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ProfessionalLogo.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ProfessionalLogo.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ProfessionalLogo.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ProfessionalLogo.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ProfessionalLogo.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ProfessionalLogo.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ProfessionalLogo.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreatingButton.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreatingButton.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreatingButton.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreatingButton.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreatingButton.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreatingButton.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreatingButton.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreationButton.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreationButton.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\StartCreationButton.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ThemeSwitcher.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ThemeSwitcher.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\ThemeSwitcher.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\UnifiedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\UnifiedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\UnifiedBackground.tsx",
+      "description": "使用了禁止的内联样式: backgroundImage:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\UnifiedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\UnifiedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\components\\UnifiedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: backgroundImage:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "使用了禁止的内联样式: background:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\components\\NewIsolatedModule.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\components\\NewIsolatedModule.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\isolation\\ModuleMonitor.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    },
+    {
+      "category": "内联背景样式",
+      "file": "src\\core\\isolation\\ModuleMonitor.tsx",
+      "description": "使用了禁止的内联样式: backgroundColor:",
+      "severity": "error"
+    }
+  ],
+  "warnings": [
+    {
+      "category": "CSS背景类",
+      "file": "src\\app\\enterprise-page.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\app\\page.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\app\\test-page.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedFeatureCards.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedFeatureCards.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedFeatureCards.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedFeatureCards.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedLogo.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedLogo.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedNavigation.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedNavigation.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedNavigation.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedNavigation.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedNavigation.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedNavigation.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedNavigation.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedNavigation.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedSubtitle.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedSubtitle.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedSubtitle.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\EnhancedSubtitle.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\FloatingFeatureModules.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\FloatingFeatureModules.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\InteractiveSlogan.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\InteractiveSlogan.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ModuleWrapper.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ModuleWrapper.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\navigation\\MobileMenuModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\navigation\\MobileMenuModule.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\navigation\\MobileMenuModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\navigation\\MobileMenuModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\navigation\\MobileMenuModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\navigation\\NavigationMenuModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\navigation\\UserActionsModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\navigation\\UserActionsModule.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ParallaxScrolling.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ParallaxScrolling.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ParallaxScrolling.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ProfessionalLogo.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSpecificElements.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSwitcher.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSwitcher.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSwitcher.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\components\\ThemeSwitcher.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\bootstrap\\ApplicationBootstrap.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\bootstrap\\ApplicationBootstrap.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\bootstrap\\ApplicationBootstrap.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\bootstrap\\ApplicationBootstrap.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\bootstrap\\ApplicationBootstrap.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\bootstrap\\ApplicationBootstrap.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\bootstrap\\ApplicationBootstrap.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\bootstrap\\ApplicationBootstrap.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\EnterpriseErrorBoundary.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\EnterpriseErrorBoundary.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\EnterpriseErrorBoundary.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\EnterpriseErrorBoundary.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\EnterpriseErrorBoundary.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\EnterpriseErrorBoundary.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\IsolatedEnhancedBackground.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\IsolatedReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\IsolatedReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\IsolatedReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\IsolatedReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\IsolatedReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\IsolatedReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\IsolatedReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\IsolatedReaderBarrage.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\NewIsolatedModule.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\NewIsolatedModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\NewIsolatedModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\NewIsolatedModule.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\core\\components\\NewIsolatedModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\community\\CommunityModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\hero\\HeroModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\hero\\HeroModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\hero\\HeroModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\hero\\HeroModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\hero\\HeroModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\hero\\HeroModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\navigation\\NavigationModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-green-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-green-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\pricing\\PricingModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-purple-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\works-showcase\\WorksShowcaseModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-guide\\WritingGuideModule.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-tools\\WritingToolsModule.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-tools\\WritingToolsModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-tools\\WritingToolsModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-tools\\WritingToolsModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-tools\\WritingToolsModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-tools\\WritingToolsModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-tools\\WritingToolsModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-tools\\WritingToolsModule.tsx",
+      "description": "可能使用了背景类: bg-white",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\modules\\writing-tools\\WritingToolsModule.tsx",
+      "description": "可能使用了背景类: bg-gradient-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-black",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-green-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-red-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-blue-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "CSS背景类",
+      "file": "src\\tests\\isolation-test-component.tsx",
+      "description": "可能使用了背景类: bg-gray-",
+      "severity": "warning"
+    },
+    {
+      "category": "UnifiedBackground使用",
+      "file": "src\\app\\page.tsx",
+      "description": "页面未使用UnifiedBackground",
+      "severity": "warning"
+    }
+  ],
+  "passed": [
+    {
+      "description": "z-index检查通过",
+      "timestamp": "2025-09-02T03:21:07.295Z"
+    }
+  ],
+  "conclusion": "发现规范违规，需要修复"
+}
