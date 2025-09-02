@@ -28,6 +28,27 @@ import {
 } from 'lucide-react';
 
 import { writingToolsModuleConfig, AI_TOOLS_CONFIG, TOOL_CATEGORIES, QUICK_START_TEMPLATES } from './WritingToolsConfig';
+
+// 🧪 模块隔离测试 - 新增功能
+export const ISOLATION_TEST_FEATURE = {
+  name: '模块隔离测试功能',
+  version: '1.0.0',
+  description: '验证模块隔离系统的有效性',
+  addedAt: new Date().toISOString()
+};
+
+// 🧪 新增测试组件
+export const IsolationTestComponent: React.FC = () => {
+  return (
+    <div className="isolation-test-component p-4 bg-blue-50 border border-blue-200 rounded-lg">
+      <h3 className="text-lg font-semibold text-blue-800">模块隔离测试</h3>
+      <p className="text-blue-600">这是一个测试组件，用于验证模块隔离系统</p>
+      <div className="mt-2 text-sm text-blue-500">
+        添加时间: {ISOLATION_TEST_FEATURE.addedAt}
+      </div>
+    </div>
+  );
+};
 import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 import { UnifiedBackground } from '@/components/UnifiedBackground';
 import { AIToolType, WritingStage, TextType } from './types';
@@ -327,6 +348,11 @@ export const WritingToolsModule: React.FC = () => {
             <ArrowRight className="w-5 h-5" />
           </motion.button>
         </motion.div>
+      </div>
+
+      {/* 🧪 模块隔离测试区域 */}
+      <div className="mt-8">
+        <IsolationTestComponent />
       </div>
     </section>
   );

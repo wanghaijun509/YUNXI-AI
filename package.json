@@ -15,6 +15,8 @@
     "quality-check": "node scripts/quality-check.js",
     "quality-check:export": "node scripts/quality-check.js --export json",
     "quality-check:full": "npm run type-check && npm run lint && npm run quality-check && node isolation-check.js",
+    "isolation:check": "node isolation-check.js",
+    "isolation:verify": "node scripts/module-isolation-verification.js",
     "security-check": "node extract-errors.js",
     "pre-commit": "npm run quality-check:full",
     "lint:fix": "next lint --fix",
