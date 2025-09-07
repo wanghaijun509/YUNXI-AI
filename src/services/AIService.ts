@@ -144,7 +144,7 @@ export class AIService {
   async generateText(request: AIRequest): Promise<AIResponse> {
     const startTime = Date.now();
     const provider = request.provider || this.config.defaultProvider;
-    const timeout = Math.min(request.timeout || this.config.timeout, 3000); // 强制3秒超时
+    const timeout = request.timeout || this.config.timeout || 10000; // 给DeepSeek API更多时间
 
     try {
       console.log('🚀 尝试调用DeepSeek原生API，无提示词干预');
