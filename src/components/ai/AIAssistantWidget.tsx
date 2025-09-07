@@ -152,6 +152,18 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
   return (
     <div className={`fixed right-6 top-1/2 -translate-y-1/2 z-40 ${className}`}>
+      {/* 调试按钮 */}
+      <button
+        onClick={() => {
+          console.log('🧪 调试按钮点击');
+          setIsOpen(!isOpen);
+        }}
+        className="absolute -top-16 left-0 bg-red-500 text-white px-2 py-1 text-xs rounded"
+        style={{ zIndex: 9999 }}
+      >
+        Debug: {isOpen ? 'Open' : 'Closed'}
+      </button>
+
       <AnimatePresence>
         {isOpen && (
           <motion.div
