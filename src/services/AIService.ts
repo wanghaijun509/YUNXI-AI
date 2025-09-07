@@ -264,24 +264,24 @@ export class AIService {
       // 创作写作类
       if (lowerPrompt.includes('write') || lowerPrompt.includes('创作') || lowerPrompt.includes('写')) {
         if (lowerPrompt.includes('ai') || lowerPrompt.includes('artificial intelligence') || lowerPrompt.includes('人工智能')) {
-          return `Artificial Intelligence represents one of humanity's most ambitious technological frontiers. At its core, AI systems are designed to perceive, reason, learn, and act in ways that traditionally required human intelligence. From machine learning algorithms that recognize patterns in vast datasets to neural networks that can generate human-like text and images, AI is reshaping how we interact with technology.
+          return `人工智能代表着人类最具雄心的技术前沿之一。从本质上讲，AI系统被设计用来感知、推理、学习和行动，这些能力传统上需要人类智能才能完成。从识别海量数据集中模式的机器学习算法，到能够生成类人文本和图像的神经网络，AI正在重塑我们与技术的互动方式。
 
-The transformative power of AI lies not just in its computational capabilities, but in its potential to augment human creativity and problem-solving. Modern AI systems can assist doctors in diagnosing diseases, help scientists discover new materials, enable artists to explore novel forms of expression, and support educators in personalizing learning experiences.
+AI的变革力量不仅在于其计算能力，更在于其增强人类创造力和解决问题能力的潜力。现代AI系统可以协助医生诊断疾病，帮助科学家发现新材料，使艺术家探索新的表达形式，并支持教育工作者个性化学习体验。
 
-However, this technological revolution also brings important considerations about ethics, privacy, and the future of work. As AI becomes more sophisticated, we must thoughtfully navigate questions about transparency, fairness, and the responsible development of these powerful tools.
+然而，这场技术革命也带来了关于伦理、隐私和工作未来的重要考量。随着AI变得更加复杂，我们必须深思熟虑地处理透明度、公平性和负责任地开发这些强大工具的问题。
 
-The journey of AI is ultimately a story of human ingenuity—our endless quest to create machines that can think, learn, and perhaps even understand the world as we do.`;
+AI的旅程最终是人类智慧的故事——我们永无止境地追求创造能够思考、学习，甚至可能像我们一样理解世界的机器。`;
         }
 
-        return `I'd be happy to help you with your writing project. To provide the most relevant assistance, could you share more details about:
+        return `我很乐意帮助您完成写作项目。为了提供最相关的帮助，您能否分享更多详细信息：
 
-• **Genre or style**: What type of writing are you working on? (fiction, non-fiction, academic, creative, etc.)
-• **Purpose**: Is this for entertainment, education, professional use, or personal expression?
-• **Tone**: Should it be formal, casual, persuasive, descriptive, or something else?
-• **Length**: Are you looking for a brief piece or something more substantial?
-• **Specific focus**: Any particular themes, topics, or elements you'd like to emphasize?
+• **体裁或风格**：您正在创作什么类型的作品？（小说、散文、学术论文、创意写作等）
+• **目的**：这是用于娱乐、教育、专业用途还是个人表达？
+• **语调**：应该是正式的、随意的、说服性的、描述性的，还是其他风格？
+• **长度**：您希望是简短的作品还是更实质性的内容？
+• **具体重点**：有什么特定的主题、话题或元素您希望强调？
 
-With these details, I can craft content that matches your vision and meets your specific needs. I'm experienced in various writing styles and can adapt my approach accordingly.`;
+有了这些详细信息，我可以创作符合您愿景并满足您具体需求的内容。我在各种写作风格方面都有经验，可以相应地调整我的方法。`;
       }
 
       // 问候类
