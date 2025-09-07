@@ -98,4 +98,4 @@ try {
     Write-Host "❌ 性能测试失败: $($_.Exception.Message)" -ForegroundColor Red
 }
 
-Write-Host "`n🎉 AI API测试完成！" -ForegroundColor Cyan
+Write-Host "`nAI API测试完成！" -ForegroundColor Cyan
