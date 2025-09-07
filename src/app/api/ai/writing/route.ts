@@ -88,11 +88,11 @@ export async function POST(request: NextRequest) {
       fullPrompt = `${context}\n\n${prompt}`;
     }
 
-    // 根据长度设置token限制 - 优化响应速度
+    // 根据长度设置token限制 - 保持原生回复质量
     const maxTokensMap = {
-      short: 300,
-      medium: 800,
-      long: 1500
+      short: 1000,
+      medium: 2000,
+      long: 4000
     };
 
     // 初始化AI服务
