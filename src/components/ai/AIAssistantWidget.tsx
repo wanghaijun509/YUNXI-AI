@@ -316,16 +316,17 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
       {/* AI助手触发按钮 - 符合平台风格 */}
       <motion.button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          console.log('🔥 AI助手按钮被点击，当前状态:', isOpen);
+          setIsOpen(!isOpen);
+        }}
         className="
           relative w-16 h-16 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500
           rounded-full shadow-xl hover:shadow-2xl
           flex items-center justify-center text-white
           transition-all duration-300 hover:scale-110
           border-2 border-white/20 backdrop-blur-sm
-          before:absolute before:inset-0 before:rounded-full
-          before:bg-gradient-to-br before:from-white/20 before:to-transparent
-          before:opacity-0 hover:before:opacity-100 before:transition-opacity
+          cursor-pointer
         "
         whileHover={{ scale: 1.1, rotate: 5 }}
         whileTap={{ scale: 0.95 }}
