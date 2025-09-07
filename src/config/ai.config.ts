@@ -75,12 +75,14 @@ export const aiConfig: AIConfig = {
     }
   },
   
-  // 性能配置 - DeepSeek原生API，确保连接成功
+  // 性能配置 - DeepSeek原生API，8秒内响应
   performance: {
-    timeout: 10000, // 10秒超时，确保DeepSeek API连接成功
-    maxRetries: 1, // 允许1次重试
+    timeout: 8000, // 8秒超时，平衡速度和成功率
+    maxRetries: 0, // 不重试，直接响应
     enableStreaming: false, // 禁用流式以确保快速响应
-    targetResponseTime: 8000 // 目标响应时间8秒
+    targetResponseTime: 8000, // 目标响应时间8秒
+    enableCaching: true, // 启用智能缓存
+    cacheTimeout: 300000 // 缓存5分钟
   },
   
   // 阿里云部署配置
