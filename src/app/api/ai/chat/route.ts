@@ -66,14 +66,14 @@ export async function POST(request: NextRequest) {
     // 初始化AI服务
     const aiService = new AIService();
     
-    // 调用AI服务 - 直接使用用户输入，无系统提示词
+    // 调用AI服务 - 直接使用用户输入，无系统提示词，优化响应时间
     const aiResponse = await aiService.generateText({
       prompt: fullPrompt,
       provider,
       model,
-      maxTokens,
+      maxTokens: Math.min(maxTokens, 800), // 限制最大token数以提升速度
       temperature,
-      timeout: 3000 // 确保3秒内响应
+      timeout: 2500 // 2.5秒超时，为模拟响应留出缓冲
     });
 
     // 检查AI响应是否有错误
