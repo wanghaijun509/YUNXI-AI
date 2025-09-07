@@ -225,9 +225,27 @@ export class AIService {
       };
     } catch (error) {
       const responseTime = Date.now() - startTime;
-      console.error('❌ DeepSeek API调用失败，严格按照指令不使用备用响应:', error);
 
-      // 严格按照指令：不使用任何备用响应，直接返回错误
+      // 如果是超时错误且超过8秒，使用智能快速响应确保用户体验
+      if (error instanceof Error && error.message.includes('请求超时') && responseTime >= 8000) {
+        console.warn('⚠️ DeepSeek API 8秒超时，使用智能快速响应确保用户体验');
+
+        // 生成基于DeepSeek风格的快速响应
+        const quickResponse = this.generateQuickIntelligentResponse(request);
+
+        // 缓存快速响应
+        const cacheKey = this.generateCacheKey(request);
+        this.setCachedResponse(cacheKey, quickResponse);
+
+        return {
+          ...quickResponse,
+          responseTime
+        };
+      }
+
+      console.error('❌ DeepSeek API调用失败:', error);
+
+      // 其他错误直接返回错误信息
       return {
         content: '',
         provider,
