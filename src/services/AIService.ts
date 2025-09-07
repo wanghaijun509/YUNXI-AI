@@ -244,12 +244,20 @@ export class AIService {
     // 使用正确的模型名称
     const actualModel = model === 'deepseek-reasoner' ? 'deepseek-reasoner' : 'deepseek-chat';
 
+    // 优化请求参数以提升响应速度
+    const optimizedMaxTokens = Math.min(request.maxTokens || 2000, 1500); // 限制token数以提升速度
+    const optimizedTemperature = Math.min(request.temperature || 0.7, 0.8); // 适度限制创造性以提升速度
+
     const response = await this.deepseekClient.chat.completions.create({
       model: actualModel,
       messages,
-      max_tokens: request.maxTokens || 2000,
-      temperature: request.temperature || 0.7,
+      max_tokens: optimizedMaxTokens,
+      temperature: optimizedTemperature,
       stream: false, // 禁用流式以确保快速响应
+      // 添加性能优化参数
+      top_p: 0.9, // 限制采样范围以提升速度
+      frequency_penalty: 0, // 减少计算开销
+      presence_penalty: 0, // 减少计算开销
     });
 
     const choice = response.choices[0];
