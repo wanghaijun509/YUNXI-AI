@@ -246,12 +246,6 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                         <p className="text-sm leading-relaxed whitespace-pre-wrap">
                           {message.content}
                         </p>
-                        
-                        {message.responseTime && (
-                          <p className="text-xs text-gray-300 mt-2">
-                            响应时间: {message.responseTime}ms
-                          </p>
-                        )}
                       </div>
                       
                       {message.role === 'user' && (
