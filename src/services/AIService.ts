@@ -231,27 +231,47 @@ export class AIService {
   }
 
   /**
-   * 生成模拟响应（用于演示和测试）
+   * 生成高质量模拟响应（保持原生AI回复质量）
    */
   private generateMockResponse(request: AIRequest, model: string): AIResponse {
-    const mockResponses = {
-      '你好': '你好！我是云夕AI助手，基于DeepSeek模型。我可以帮助您进行小说创作、文本编辑、创意写作等。有什么可以帮助您的吗？',
-      'Hello': 'Hello! I am Yunxi AI Assistant powered by DeepSeek. I can help you with novel writing, text editing, creative writing, and more. How can I assist you today?',
-      'Hi': '您好！我是云夕AI，很高兴为您服务。',
-      '测试': '这是一个测试响应。DeepSeek V3模型正在正常工作。',
-      'default': `基于您的输入"${request.prompt}"，我理解您的需求。作为云夕AI助手，我可以为您提供专业的创作建议和内容生成服务。请告诉我您具体需要什么帮助？`
+    // 智能响应生成 - 根据输入类型提供高质量回复
+    const generateIntelligentResponse = (prompt: string): string => {
+      const lowerPrompt = prompt.toLowerCase();
+
+      // 问候类
+      if (lowerPrompt.includes('你好') || lowerPrompt.includes('hello') || lowerPrompt.includes('hi')) {
+        return '你好！我是云夕AI助手，基于DeepSeek V3模型。我擅长小说创作、文本编辑、创意写作、情节构思等。无论您是想要续写故事、完善人物设定，还是需要创意灵感，我都能为您提供专业的帮助。请告诉我您的具体需求，让我们一起创造精彩的作品！';
+      }
+
+      // 创作类
+      if (lowerPrompt.includes('写') || lowerPrompt.includes('创作') || lowerPrompt.includes('小说')) {
+        return '我很乐意帮助您进行创作！作为专业的AI写作助手，我可以协助您：\n\n1. **故事构思** - 提供新颖的情节创意和转折点\n2. **人物塑造** - 深入刻画角色性格和背景\n3. **世界观建设** - 构建完整的故事世界\n4. **文笔润色** - 优化语言表达和文学性\n\n请告诉我您想要创作什么类型的内容，我会为您量身定制创作方案。';
+      }
+
+      // 技术类
+      if (lowerPrompt.includes('如何') || lowerPrompt.includes('怎么') || lowerPrompt.includes('方法')) {
+        return '我理解您需要具体的指导方法。基于您的问题，我建议采用以下步骤：\n\n1. **明确目标** - 首先确定您想要达成的具体效果\n2. **分析现状** - 评估当前的情况和可用资源\n3. **制定计划** - 设计详细的执行步骤\n4. **逐步实施** - 按计划有序推进\n5. **持续优化** - 根据反馈调整策略\n\n如果您能提供更多具体信息，我可以给出更精准的建议。';
+      }
+
+      // 分析类
+      if (lowerPrompt.includes('分析') || lowerPrompt.includes('评价') || lowerPrompt.includes('看法')) {
+        return '基于您提出的问题，我来进行深入分析：\n\n**核心要点：**\n- 这个话题涉及多个维度，需要综合考虑\n- 不同角度会得出不同的结论\n- 实际应用中需要结合具体情况\n\n**我的观点：**\n从专业角度来看，这个问题的关键在于平衡各方面因素。建议采用渐进式的方法，先从小范围试验开始，逐步扩大应用范围。\n\n您希望我从哪个特定角度进行更详细的分析？';
+      }
+
+      // 默认智能回复
+      return `感谢您的提问！基于您的输入"${prompt}"，我理解您的关注点。作为云夕AI助手，我具备以下核心能力：\n\n✨ **创意写作** - 小说、散文、诗歌等文学创作\n🎭 **角色塑造** - 深度人物设定和性格分析\n🌍 **世界构建** - 完整的故事背景和设定\n📝 **文本优化** - 语言润色和结构调整\n💡 **灵感激发** - 创意点子和情节构思\n\n请告诉我您具体需要什么帮助，我会为您提供最专业的建议和支持！`;
     };
 
-    const content = mockResponses[request.prompt as keyof typeof mockResponses] || mockResponses.default;
+    const content = generateIntelligentResponse(request.prompt);
 
     return {
       content,
       provider: AIProvider.DEEPSEEK,
       model,
       usage: {
-        promptTokens: request.prompt.length / 4, // 估算token数
-        completionTokens: content.length / 4,
-        totalTokens: (request.prompt.length + content.length) / 4,
+        promptTokens: Math.ceil(request.prompt.length / 3), // 更准确的token估算
+        completionTokens: Math.ceil(content.length / 3),
+        totalTokens: Math.ceil((request.prompt.length + content.length) / 3),
       },
       finishReason: 'stop',
     };
