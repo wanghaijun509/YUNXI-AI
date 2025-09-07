@@ -192,11 +192,8 @@ export default function HomePage() {
       {/* 模块监控面板 - 仅在开发环境显示 */}
       <ModuleMonitorDashboard />
 
-      {/* AI助手悬浮组件 - 右下角智能助手 */}
+      {/* AI助手悬浮组件 - 右侧中段智能助手 */}
       <AIAssistantWidget />
-
-      {/* 简化测试按钮 - 用于诊断 */}
-      <SimpleAIButton />
 
       {/* 返回顶部按钮 - 位于评论按钮下方，阈值50px */}
       <BackToTopButton threshold={50} />
