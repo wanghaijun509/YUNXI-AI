@@ -562,6 +562,17 @@ Please share the specific subject, data, or material you'd like me to analyze, a
   }
 
   /**
+   * 创建超时Promise
+   */
+  private createTimeoutPromise(timeoutMs: number): Promise<never> {
+    return new Promise((_, reject) => {
+      setTimeout(() => {
+        reject(new Error(`请求超时 (${timeoutMs}ms)`));
+      }, timeoutMs);
+    });
+  }
+
+  /**
    * 检查服务状态
    */
   async checkHealth(): Promise<{ status: string; providers: string[]; models: Record<string, string[]> }> {
