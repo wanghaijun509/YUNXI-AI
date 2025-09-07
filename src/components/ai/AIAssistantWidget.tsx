@@ -38,6 +38,9 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
+
+  // 调试信息
+  console.log('🔍 AI助手组件渲染，isOpen:', isOpen);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
