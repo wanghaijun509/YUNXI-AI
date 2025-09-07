@@ -146,52 +146,52 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
               </motion.button>
 
               {/* 工作台模块选项 */}
-            {navigationItems.map((item, index) => {
-              const Icon = item.icon;
-              const isActive = activeModule === item.id;
+              {navigationItems.map((item, index) => {
+                const Icon = item.icon;
+                const isActive = activeModule === item.id;
 
-              return (
-                <motion.button
-                  key={item.id}
-                  onClick={() => onModuleChange(item.id)}
-                  className={`
-                    relative flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 whitespace-nowrap
-                    ${isActive 
-                      ? 'bg-gradient-to-r from-blue-500/30 to-purple-500/30 text-white border border-blue-400/50' 
-                      : 'bg-white/5 hover:bg-white/15 text-white/80 hover:text-white'
-                    }
-                  `}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 + index * 0.05 }}
-                  title={item.description}
-                >
-                  {/* 活跃指示器 */}
-                  {isActive && (
+                return (
+                  <motion.button
+                    key={item.id}
+                    onClick={() => onModuleChange(item.id)}
+                    className={`
+                      relative flex items-center gap-2 px-3 py-2 rounded-lg font-medium transition-all duration-300 whitespace-nowrap text-sm
+                      ${isActive
+                        ? 'bg-gradient-to-r from-blue-500/40 to-purple-500/40 text-white border border-blue-400/50 shadow-lg'
+                        : 'bg-transparent hover:bg-white/10 text-white/80 hover:text-white'
+                      }
+                    `}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.1 + index * 0.03 }}
+                    title={item.description}
+                  >
+                    {/* 活跃指示器 */}
+                    {isActive && (
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg"
+                        layoutId="activeWorkspaceTab"
+                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                      />
+                    )}
+
+                    {/* 图标 */}
+                    <Icon size={14} className="relative z-10" />
+
+                    {/* 文字 */}
+                    <span className="relative z-10">{item.label}</span>
+
+                    {/* 悬停光效 */}
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg"
-                      layoutId="activeTab"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 rounded-lg"
+                      whileHover={{ opacity: 1 }}
+                      transition={{ duration: 0.3 }}
                     />
-                  )}
-
-                  {/* 图标 */}
-                  <Icon size={16} className="relative z-10" />
-                  
-                  {/* 文字 */}
-                  <span className="relative z-10 text-sm">{item.label}</span>
-
-                  {/* 悬停光效 */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 rounded-lg"
-                    whileHover={{ opacity: 1, x: ['-100%', '100%'] }}
-                    transition={{ duration: 0.6 }}
-                  />
-                </motion.button>
-              );
-            })}
+                  </motion.button>
+                );
+              })}
           </div>
         </div>
       </div>
