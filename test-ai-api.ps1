@@ -6,7 +6,7 @@ Write-Host "测试云夕AI平台 DeepSeek API..." -ForegroundColor Cyan
 Write-Host "`n1. 测试AI服务状态..." -ForegroundColor Yellow
 try {
     $statusResponse = Invoke-RestMethod -Uri 'http://localhost:3000/api/ai/status' -Method Get -ContentType 'application/json'
-    Write-Host "✅ AI服务状态: $($statusResponse.status)" -ForegroundColor Green
+    Write-Host "AI服务状态: $($statusResponse.status)" -ForegroundColor Green
     Write-Host "   提供商: $($statusResponse.configuration.provider)" -ForegroundColor Gray
     Write-Host "   模型: $($statusResponse.configuration.model)" -ForegroundColor Gray
     Write-Host "   API已配置: $($statusResponse.configuration.apiConfigured)" -ForegroundColor Gray
