@@ -315,19 +315,19 @@ AI的旅程最终是人类智慧的故事——我们永无止境地追求创造
 Please share the specific subject, data, or material you'd like me to analyze, and I'll provide a comprehensive examination tailored to your needs.`;
       }
 
-      // 默认高质量响应
-      return `Thank you for your message. I understand you're looking for assistance, and I'm here to help in whatever way I can.
+      // 默认高质量中文响应
+      return `感谢您的提问。我理解您正在寻求帮助，我会尽我所能为您提供协助。
 
-Based on your input "${prompt.substring(0, 100)}${prompt.length > 100 ? '...' : ''}", I can see you have a specific need or question. To provide the most helpful and accurate response, I'd like to better understand:
+基于您的输入"${prompt.substring(0, 50)}${prompt.length > 50 ? '...' : ''}"，我可以看出您有特定的需求或问题。为了提供最有帮助和准确的回答，我希望更好地了解：
 
-• **Context**: What's the background or situation you're dealing with?
-• **Objective**: What are you hoping to achieve or learn?
-• **Preferences**: Are there any particular approaches or styles you prefer?
-• **Constraints**: Any limitations or requirements I should be aware of?
+• **背景情况**：您正在处理什么背景或情况？
+• **目标**：您希望实现什么或学到什么？
+• **偏好**：您有什么特定的方法或风格偏好吗？
+• **限制条件**：有什么限制或要求我需要了解的吗？
 
-I'm designed to provide detailed, thoughtful responses across a wide range of topics including creative writing, analysis, problem-solving, technical questions, and general conversation. My goal is to be genuinely helpful while maintaining accuracy and nuance in my responses.
+我被设计用来在广泛的主题上提供详细、深思熟虑的回答，包括创意写作、分析、问题解决、技术问题和一般对话。我的目标是在保持准确性和细致入微的同时，真正地提供帮助。
 
-Please feel free to elaborate on your request, and I'll provide a comprehensive response tailored to your specific needs.`;
+请随时详细说明您的请求，我将提供针对您具体需求的全面回答。`;
     };
 
     const content = generateDeepSeekStyleResponse(request.prompt);
