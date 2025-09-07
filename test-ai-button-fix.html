@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI按钮修复测试</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 25%, #2c3e50 50%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .test-button {
+            position: fixed;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            z-index: 9999;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .test-button:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .test-button:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .test-panel {
+            position: fixed;
+            right: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            z-index: 9998;
+            display: none;
+        }
+        
+        .test-panel.open {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+        
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .status.success {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #22c55e;
+        }
+        
+        .status.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+        
+        .log {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 AI助手按钮修复测试</h1>
+        
+        <div class="status success">
+            ✅ 测试环境已准备就绪
+        </div>
+        
+        <h2>测试说明</h2>
+        <p>这是一个独立的测试页面，用于验证AI助手按钮的点击功能。</p>
+        
+        <h3>测试步骤：</h3>
+        <ol>
+            <li>查看右侧中段是否有AI助手按钮</li>
+            <li>点击按钮，观察是否有响应</li>
+            <li>检查是否弹出测试面板</li>
+            <li>验证点击计数是否增加</li>
+        </ol>
+        
+        <h3>预期结果：</h3>
+        <ul>
+            <li>按钮可见且位于正确位置</li>
+            <li>点击有视觉反馈（缩放效果）</li>
+            <li>点击后弹出测试面板</li>
+            <li>点击计数正常增加</li>
+        </ul>
+        
+        <div id="testLog" class="log">
+            <div>🔍 等待用户点击测试...</div>
+        </div>
+    </div>
+    
+    <!-- 测试按钮 -->
+    <button class="test-button" id="testButton" onclick="handleClick(event)">
+        ✨
+    </button>
+    
+    <!-- 测试面板 -->
+    <div class="test-panel" id="testPanel">
+        <h3>🧪 测试面板</h3>
+        <p>点击次数: <span id="clickCount">0</span></p>
+        <p>状态: <span id="status">关闭</span></p>
+        <p>最后点击: <span id="lastClick">-</span></p>
+        
+        <button onclick="closePanel()" style="
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        ">关闭面板</button>
+    </div>
+    
+    <script>
+        let clickCount = 0;
+        let isOpen = false;
+        
+        function log(message) {
+            const logElement = document.getElementById('testLog');
+            const timestamp = new Date().toLocaleTimeString();
+            logElement.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            logElement.scrollTop = logElement.scrollHeight;
+        }
+        
+        function handleClick(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            clickCount++;
+            isOpen = !isOpen;
+            
+            log(`🔥 按钮被点击 - 点击次数: ${clickCount}, 状态: ${isOpen ? '打开' : '关闭'}`);
+            
+            // 更新界面
+            document.getElementById('clickCount').textContent = clickCount;
+            document.getElementById('status').textContent = isOpen ? '打开' : '关闭';
+            document.getElementById('lastClick').textContent = new Date().toLocaleTimeString();
+            
+            // 切换面板显示
+            const panel = document.getElementById('testPanel');
+            if (isOpen) {
+                panel.classList.add('open');
+                log('✅ 测试面板已打开');
+            } else {
+                panel.classList.remove('open');
+                log('❌ 测试面板已关闭');
+            }
+        }
+        
+        function closePanel() {
+            isOpen = false;
+            document.getElementById('testPanel').classList.remove('open');
+            document.getElementById('status').textContent = '关闭';
+            log('❌ 手动关闭测试面板');
+        }
+        
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🚀 测试页面加载完成');
+            log('📍 AI助手按钮位置: 右侧中段');
+            log('🎯 请点击右侧的 ✨ 按钮进行测试');
+        });
+        
+        // 监听键盘事件
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closePanel();
+            }
+        });
+    </script>
+</body>
+</html>
