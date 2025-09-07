@@ -350,8 +350,6 @@ Please feel free to elaborate on your request, and I'll provide a comprehensive 
   private generateMockResponse(request: AIRequest, model: string): AIResponse {
     return this.generateHighQualityBackupResponse(request, model);
   }
-    // 智能响应生成 - 根据输入类型提供高质量回复
-    const generateIntelligentResponse = (prompt: string): string => {
       const lowerPrompt = prompt.toLowerCase();
 
       // 问候类
