@@ -313,43 +313,69 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
         )}
       </AnimatePresence>
 
-      {/* 触发按钮 */}
+      {/* AI助手触发按钮 - 符合平台风格 */}
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
         className="
-          w-14 h-14 bg-gradient-to-r from-blue-500 to-purple-600 
-          rounded-full shadow-lg hover:shadow-xl
+          relative w-16 h-16 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500
+          rounded-full shadow-xl hover:shadow-2xl
           flex items-center justify-center text-white
           transition-all duration-300 hover:scale-110
+          border-2 border-white/20 backdrop-blur-sm
+          before:absolute before:inset-0 before:rounded-full
+          before:bg-gradient-to-br before:from-white/20 before:to-transparent
+          before:opacity-0 hover:before:opacity-100 before:transition-opacity
         "
-        whileHover={{ scale: 1.1 }}
+        whileHover={{ scale: 1.1, rotate: 5 }}
         whileTap={{ scale: 0.95 }}
       >
+        {/* 背景光环效果 */}
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-400 via-purple-400 to-pink-400 opacity-20 blur-lg animate-pulse" />
+
         <AnimatePresence mode="wait">
           {isOpen ? (
             <motion.div
               key="close"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
+              animate={{ rotate: 0, opacity: 1, scale: 1 }}
+              exit={{ rotate: 90, opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.3, type: "spring" }}
+              className="relative z-10"
             >
-              <MessageCircle className="w-6 h-6" />
+              <MessageCircle className="w-7 h-7 drop-shadow-lg" />
             </motion.div>
           ) : (
             <motion.div
               key="open"
-              initial={{ rotate: 90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: -90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="relative"
+              initial={{ rotate: 90, opacity: 0, scale: 0.8 }}
+              animate={{ rotate: 0, opacity: 1, scale: 1 }}
+              exit={{ rotate: -90, opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.3, type: "spring" }}
+              className="relative z-10"
             >
-              <Sparkles className="w-6 h-6" />
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full animate-pulse" />
+              <Sparkles className="w-7 h-7 drop-shadow-lg" />
+              {/* 在线状态指示器 */}
+              <motion.div
+                className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white shadow-lg"
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
+              {/* 小光点效果 */}
+              <div className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-white rounded-full opacity-80 animate-ping" />
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* AI标识文字 */}
+        <motion.div
+          className="absolute -bottom-8 left-1/2 transform -translate-x-1/2
+                     bg-black/80 text-white text-xs px-2 py-1 rounded-md
+                     opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap"
+          initial={{ opacity: 0, y: 5 }}
+          whileHover={{ opacity: 1, y: 0 }}
+        >
+          云夕AI助手
+        </motion.div>
       </motion.button>
     </div>
   );
