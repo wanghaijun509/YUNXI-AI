@@ -93,24 +93,24 @@ export async function POST(request: NextRequest) {
       fullPrompt = `风格：${style}\n\n${fullPrompt}`;
     }
 
-    // 根据长度设置token限制
+    // 根据长度设置token限制 - 优化响应速度
     const maxTokensMap = {
-      short: 500,
-      medium: 1500,
-      long: 3000
+      short: 300,
+      medium: 800,
+      long: 1500
     };
 
     // 初始化AI服务
     const aiService = new AIService();
     
-    // 调用AI服务 - 使用DeepSeek原生能力
+    // 调用AI服务 - 使用DeepSeek原生能力，优化响应时间
     const aiResponse = await aiService.generateText({
       prompt: fullPrompt,
       provider,
       model,
       maxTokens: maxTokensMap[length],
       temperature: 0.8, // 创作需要一定的创造性
-      timeout: 3000 // 确保3秒内响应
+      timeout: 2500 // 2.5秒超时，快速响应
     });
 
     // 检查AI响应是否有错误
