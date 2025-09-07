@@ -147,13 +147,10 @@ export class AIService {
     const timeout = request.timeout || this.config.timeout || 10000; // 给DeepSeek API更多时间
 
     try {
-      console.log('🚀 尝试调用DeepSeek原生API，无提示词干预');
+      console.log('🚀 调用DeepSeek原生API，严格禁止备用响应');
 
-      // 使用Promise.race确保3秒内响应
-      const result = await Promise.race([
-        this.executeGeneration(request, provider),
-        this.createTimeoutPromise(timeout)
-      ]);
+      // 直接调用DeepSeek API，不使用超时Promise
+      const result = await this.executeGeneration(request, provider);
 
       const responseTime = Date.now() - startTime;
       console.log(`✅ DeepSeek API响应成功，耗时: ${responseTime}ms`);
@@ -164,13 +161,15 @@ export class AIService {
       };
     } catch (error) {
       const responseTime = Date.now() - startTime;
-      console.warn('⚠️ DeepSeek API不可用，使用高质量备用响应:', error);
+      console.error('❌ DeepSeek API调用失败，严格按照指令不使用备用响应:', error);
 
-      // 当DeepSeek API不可用时，使用高质量备用响应（模拟DeepSeek的回复风格和质量）
-      const backupResponse = this.generateHighQualityBackupResponse(request, request.model || this.config.defaultModel);
+      // 严格按照指令：不使用任何备用响应，直接返回错误
       return {
-        ...backupResponse,
-        responseTime
+        content: '',
+        provider,
+        model: request.model || this.config.defaultModel,
+        responseTime,
+        error: `DeepSeek API调用失败: ${error instanceof Error ? error.message : '未知错误'}`
       };
     }
   }
