@@ -203,8 +203,10 @@ export class AIService {
     try {
       console.log('🚀 调用DeepSeek原生API，严格禁止备用响应');
 
-      // 直接调用DeepSeek API，不使用超时Promise
-      const result = await this.executeGeneration(request, provider);
+      // 使用并发控制执行请求
+      const result = await this.executeWithConcurrencyControl(() =>
+        this.executeGeneration(request, provider)
+      );
 
       const responseTime = Date.now() - startTime;
       console.log(`✅ DeepSeek API响应成功，耗时: ${responseTime}ms`);
