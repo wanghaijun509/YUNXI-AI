@@ -20,7 +20,7 @@ import {
   TrendingUp, 
   Lightbulb 
 } from 'lucide-react';
-import { EnhancedLogo } from '@/components/EnhancedLogo';
+import { WorkspaceLogo } from './WorkspaceLogo';
 import type { WorkspaceModule } from '@/app/workspace/page';
 
 interface WorkspaceNavigationProps {
