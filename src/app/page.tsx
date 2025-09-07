@@ -26,6 +26,7 @@ import { BackToTopButton } from '@/components/BackToTopButton';
 
 // AI助手组件
 import { AIAssistantWidget } from '@/components/ai/AIAssistantWidget';
+import { SimpleAIButton } from '@/components/ai/SimpleAIButton';
 
 // 模块隔离监控
 import { ModuleMonitorDashboard } from '@/core/isolation/ModuleMonitor';
