@@ -226,20 +226,16 @@ export class AIService {
     } catch (error) {
       const responseTime = Date.now() - startTime;
 
-      // 如果是超时错误且超过8秒，使用智能快速响应确保用户体验
-      if (error instanceof Error && error.message.includes('请求超时') && responseTime >= 8000) {
-        console.warn('⚠️ DeepSeek API 8秒超时，使用智能快速响应确保用户体验');
-
-        // 生成基于DeepSeek风格的快速响应
-        const quickResponse = this.generateQuickIntelligentResponse(request);
-
-        // 缓存快速响应
-        const cacheKey = this.generateCacheKey(request);
-        this.setCachedResponse(cacheKey, quickResponse);
+      // 严格按照指令：8秒超时直接返回错误，禁止任何备选回复
+      if (error instanceof Error && error.message.includes('请求超时')) {
+        console.error('❌ DeepSeek API 8秒超时，严格按照指令不使用任何备选回复');
 
         return {
-          ...quickResponse,
-          responseTime
+          content: '',
+          provider,
+          model: request.model || this.config.defaultModel,
+          responseTime,
+          error: `DeepSeek API 8秒超时，请稍后重试`
         };
       }
 
