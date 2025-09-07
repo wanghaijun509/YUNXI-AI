@@ -104,9 +104,11 @@ export async function POST(request: NextRequest) {
 
   } catch (error) {
     console.error('AI聊天API错误:', error);
-    
+    console.error('错误详情:', error instanceof Error ? error.stack : error);
+
     const errorResponse = {
-      error: '服务器内部错误',
+      error: error instanceof Error ? error.message : '服务器内部错误',
+      details: error instanceof Error ? error.stack : undefined,
       responseTime: Date.now() - startTime,
       timestamp: new Date().toISOString()
     };
