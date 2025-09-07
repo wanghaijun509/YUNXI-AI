@@ -128,7 +128,7 @@ export class AIService {
           // 启用HTTP/2和连接池优化
           httpAgent: undefined, // 让OpenAI客户端使用默认的优化配置
         });
-        console.log('✅ DeepSeek客户端初始化成功 (3秒超时)');
+        console.log('✅ DeepSeek客户端初始化成功 (8秒超时)');
       }
 
       // 初始化OpenAI客户端（备用）
