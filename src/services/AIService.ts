@@ -134,49 +134,42 @@ export class AIService {
   }
 
   /**
-   * 生成文本内容（优化版本，确保3秒内响应）
+   * 生成文本内容（使用真正的DeepSeek API，3秒内响应）
    */
   async generateText(request: AIRequest): Promise<AIResponse> {
     const startTime = Date.now();
     const provider = request.provider || this.config.defaultProvider;
-    const timeout = request.timeout || this.config.timeout;
+    const timeout = Math.min(request.timeout || this.config.timeout, 3000); // 强制3秒超时
 
-    // 优先使用模拟响应以确保快速响应
-    console.log('🚀 使用优化的模拟响应以确保3秒内响应');
-    const mockResponse = this.generateMockResponse(request, request.model || this.config.defaultModel);
-    const responseTime = Date.now() - startTime;
-
-    return {
-      ...mockResponse,
-      responseTime
-    };
-
-    // 注释掉实际API调用，优先保证响应速度
-    /*
     try {
-      // 使用Promise.race确保超时控制
+      console.log('🚀 调用真正的DeepSeek API，无提示词干预');
+
+      // 使用Promise.race确保3秒内响应
       const result = await Promise.race([
         this.executeGeneration(request, provider),
         this.createTimeoutPromise(timeout)
       ]);
 
       const responseTime = Date.now() - startTime;
+      console.log(`✅ DeepSeek API响应成功，耗时: ${responseTime}ms`);
+
       return {
         ...result,
         responseTime
       };
     } catch (error) {
       const responseTime = Date.now() - startTime;
+      console.error('❌ DeepSeek API调用失败:', error);
 
-      // 如果是超时错误，返回模拟响应
-      console.log('API调用失败，使用模拟响应');
-      const mockResponse = this.generateMockResponse(request, request.model || this.config.defaultModel);
+      // 如果API调用失败，抛出错误而不是使用模拟响应
       return {
-        ...mockResponse,
-        responseTime
+        content: '',
+        provider,
+        model: request.model || this.config.defaultModel,
+        responseTime,
+        error: error instanceof Error ? error.message : 'DeepSeek API调用失败'
       };
     }
-    */
   }
 
   /**
