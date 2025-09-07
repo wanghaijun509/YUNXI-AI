@@ -83,8 +83,9 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
           message: inputValue.trim(),
           model: currentModel,
           provider: AIProvider.DEEPSEEK,
-          maxTokens: 2000,
-          temperature: 0.7
+          maxTokens: 800, // 减少token数量以提升响应速度
+          temperature: 0.7,
+          timeout: 2500 // 2.5秒超时
         }),
       });
 
