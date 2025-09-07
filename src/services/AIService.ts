@@ -519,6 +519,40 @@ Please share the specific subject, data, or material you'd like me to analyze, a
   }
 
   /**
+   * 并发控制执行
+   */
+  private async executeWithConcurrencyControl<T>(fn: () => Promise<T>): Promise<T> {
+    return new Promise((resolve, reject) => {
+      const executeRequest = async () => {
+        if (this.activeRequests >= this.MAX_CONCURRENT_REQUESTS) {
+          // 如果达到最大并发数，加入队列
+          this.requestQueue.push(executeRequest);
+          return;
+        }
+
+        this.activeRequests++;
+        try {
+          const result = await fn();
+          resolve(result);
+        } catch (error) {
+          reject(error);
+        } finally {
+          this.activeRequests--;
+          // 处理队列中的下一个请求
+          if (this.requestQueue.length > 0) {
+            const nextRequest = this.requestQueue.shift();
+            if (nextRequest) {
+              nextRequest();
+            }
+          }
+        }
+      };
+
+      executeRequest();
+    });
+  }
+
+  /**
    * 检查服务状态
    */
   async checkHealth(): Promise<{ status: string; providers: string[]; models: Record<string, string[]> }> {
