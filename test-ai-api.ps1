@@ -1,6 +1,6 @@
 # 云夕AI平台 - AI API测试脚本
 
-Write-Host "🤖 测试云夕AI平台 DeepSeek API..." -ForegroundColor Cyan
+Write-Host "测试云夕AI平台 DeepSeek API..." -ForegroundColor Cyan
 
 # 测试1: AI服务状态
 Write-Host "`n1. 测试AI服务状态..." -ForegroundColor Yellow
