@@ -80,6 +80,7 @@ export class AIService {
 
     this.config = this.loadConfig();
     this.initializeClients();
+    this.warmupConnections(); // 预热连接
   }
 
   /**
