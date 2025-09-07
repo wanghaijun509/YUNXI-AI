@@ -464,6 +464,56 @@ Please share the specific subject, data, or material you'd like me to analyze, a
   }
 
   /**
+   * 生成缓存键
+   */
+  private generateCacheKey(request: AIRequest): string {
+    const key = `${request.provider || 'deepseek'}_${request.model || 'deepseek-chat'}_${request.prompt}_${request.maxTokens || 2000}_${request.temperature || 0.7}`;
+    return Buffer.from(key).toString('base64').substring(0, 64); // 限制键长度
+  }
+
+  /**
+   * 获取缓存响应
+   */
+  private getCachedResponse(cacheKey: string): AIResponse | null {
+    const cached = this.responseCache.get(cacheKey);
+    if (!cached) return null;
+
+    // 检查是否过期
+    if (Date.now() - cached.timestamp > this.CACHE_TTL) {
+      this.responseCache.delete(cacheKey);
+      return null;
+    }
+
+    return cached.response;
+  }
+
+  /**
+   * 设置缓存响应
+   */
+  private setCachedResponse(cacheKey: string, response: AIResponse): void {
+    // 清理过期缓存
+    this.cleanExpiredCache();
+
+    // 设置新缓存
+    this.responseCache.set(cacheKey, {
+      response,
+      timestamp: Date.now()
+    });
+  }
+
+  /**
+   * 清理过期缓存
+   */
+  private cleanExpiredCache(): void {
+    const now = Date.now();
+    for (const [key, cached] of this.responseCache.entries()) {
+      if (now - cached.timestamp > this.CACHE_TTL) {
+        this.responseCache.delete(key);
+      }
+    }
+  }
+
+  /**
    * 检查服务状态
    */
   async checkHealth(): Promise<{ status: string; providers: string[]; models: Record<string, string[]> }> {
