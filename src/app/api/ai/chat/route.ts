@@ -72,8 +72,8 @@ export async function POST(request: NextRequest) {
       provider,
       model,
       maxTokens, // 不限制token数，保持原生回复质量
-      temperature,
-      timeout: 10000 // 10秒超时，确保DeepSeek API连接成功
+      temperature
+      // 移除timeout参数，让DeepSeek API有足够时间响应
     });
 
     // 检查AI响应是否有错误
