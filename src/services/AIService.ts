@@ -235,7 +235,8 @@ export class AIService {
   }
 
   /**
-   * 生成高质量模拟响应（保持原生AI回复质量）
+   * 注意：已移除模拟响应，严格使用DeepSeek原生API
+   * 此函数保留仅用于类型兼容，实际不会被调用
    */
   private generateMockResponse(request: AIRequest, model: string): AIResponse {
     // 智能响应生成 - 根据输入类型提供高质量回复
