@@ -115,10 +115,12 @@ export class AIService {
         this.deepseekClient = new OpenAI({
           apiKey: this.config.deepseekApiKey,
           baseURL: this.config.deepseekBaseUrl,
-          timeout: 10000, // 10秒超时，给DeepSeek API更多时间
-          maxRetries: 1, // 允许1次重试
+          timeout: 30000, // 30秒超时，确保DeepSeek API连接成功
+          maxRetries: 2, // 允许2次重试
           defaultHeaders: {
             'User-Agent': 'Yunxi-AI-Platform/1.0',
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
           },
         });
         console.log('✅ DeepSeek客户端初始化成功 (3秒超时)');
