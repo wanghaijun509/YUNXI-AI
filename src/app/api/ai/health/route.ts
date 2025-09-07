@@ -143,14 +143,14 @@ async function checkDeepSeekHealth(aiService: AIService) {
   const startTime = Date.now();
   
   try {
-    // 发送测试请求
+    // 发送测试请求 - 使用更短的超时时间
     const testResponse = await aiService.generateText({
-      prompt: '测试',
+      prompt: 'Hi',
       provider: AIProvider.DEEPSEEK,
       model: DeepSeekModel.V3,
-      maxTokens: 10,
+      maxTokens: 5,
       temperature: 0.1,
-      timeout: 5000
+      timeout: 3000
     });
 
     const responseTime = Date.now() - startTime;
