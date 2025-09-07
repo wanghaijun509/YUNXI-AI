@@ -205,13 +205,15 @@ export class AIService {
 
     console.log(`🔥 调用DeepSeek ${model}，用户输入: "${request.prompt.substring(0, 50)}..."`);
 
+    // 使用正确的模型名称
+    const actualModel = model === 'deepseek-reasoner' ? 'deepseek-reasoner' : 'deepseek-chat';
+
     const response = await this.deepseekClient.chat.completions.create({
-      model,
+      model: actualModel,
       messages,
       max_tokens: request.maxTokens || 2000,
       temperature: request.temperature || 0.7,
       stream: false, // 禁用流式以确保快速响应
-      timeout: 3000, // 3秒超时
     });
 
     const choice = response.choices[0];
