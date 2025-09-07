@@ -147,17 +147,17 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
   };
 
   return (
-    <div className={`fixed bottom-6 right-6 z-50 ${className}`}>
+    <div className={`fixed right-6 top-1/2 -translate-y-1/2 z-45 ${className}`}>
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
+            initial={{ opacity: 0, scale: 0.8, x: 20 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            exit={{ opacity: 0, scale: 0.8, x: 20 }}
             className={`
-              bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl
+              bg-black/80 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl
               ${isMinimized ? 'w-80 h-16' : 'w-96 h-[600px]'}
-              transition-all duration-300 mb-4
+              transition-all duration-300 mr-4
             `}
           >
             {/* 头部 */}
