@@ -103,19 +103,13 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
         <div className="flex items-center justify-between w-full">
           {/* 左侧：LOGO和首页链接 */}
           <div className="flex items-center gap-8">
-            {/* 平台LOGO - 引用主页LOGO */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+            {/* 平台LOGO - 与主页完全一致 */}
+            <div
               onClick={handleGoHome}
               className="cursor-pointer"
             >
-              <EnhancedLogo
-                size="md"
-                showText={true}
-              />
-            </motion.div>
+              <WorkspaceLogo />
+            </div>
 
             {/* 首页链接 */}
             <motion.button
