@@ -98,14 +98,14 @@ export async function POST(request: NextRequest) {
     // 初始化AI服务
     const aiService = new AIService();
     
-    // 调用AI服务 - 使用DeepSeek原生能力，优化响应时间
+    // 调用DeepSeek原生API - 严格按照指令：保持原生回复质量
     const aiResponse = await aiService.generateText({
-      prompt: fullPrompt,
+      prompt: fullPrompt, // 直接使用用户输入，无任何提示词干预
       provider,
       model,
-      maxTokens: maxTokensMap[length],
+      maxTokens: maxTokensMap[length], // 保持足够的token数以确保回复质量
       temperature: 0.8, // 创作需要一定的创造性
-      timeout: 2500 // 2.5秒超时，快速响应
+      timeout: 3000 // 严格3秒超时
     });
 
     // 检查AI响应是否有错误
