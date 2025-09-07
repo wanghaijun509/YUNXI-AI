@@ -69,6 +69,8 @@ export class AIService {
   private openaiClient?: OpenAI;
   private config: AIServiceConfig;
   private environmentService: IEnvironmentService | null = null;
+  private responseCache: Map<string, { response: AIResponse; timestamp: number }> = new Map();
+  private readonly CACHE_TTL = 5 * 60 * 1000; // 5分钟缓存
 
   constructor() {
     // 尝试获取环境服务
