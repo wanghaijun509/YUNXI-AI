@@ -183,7 +183,19 @@ export class AIService {
   async generateText(request: AIRequest): Promise<AIResponse> {
     const startTime = Date.now();
     const provider = request.provider || this.config.defaultProvider;
-    // 移除超时限制，让DeepSeek API有足够时间响应
+
+    // 生成缓存键
+    const cacheKey = this.generateCacheKey(request);
+
+    // 检查缓存
+    const cachedResponse = this.getCachedResponse(cacheKey);
+    if (cachedResponse) {
+      console.log('🚀 使用缓存响应，瞬时返回');
+      return {
+        ...cachedResponse,
+        responseTime: Date.now() - startTime
+      };
+    }
 
     try {
       console.log('🚀 调用DeepSeek原生API，严格禁止备用响应');
@@ -193,6 +205,11 @@ export class AIService {
 
       const responseTime = Date.now() - startTime;
       console.log(`✅ DeepSeek API响应成功，耗时: ${responseTime}ms`);
+
+      // 缓存响应（仅缓存成功的响应）
+      if (!result.error) {
+        this.setCachedResponse(cacheKey, result);
+      }
 
       return {
         ...result,
