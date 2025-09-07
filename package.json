@@ -15,7 +15,7 @@
     "quality-check": "node scripts/quality-check.js",
     "quality-check:export": "node scripts/quality-check.js --export json",
     "quality-check:full": "npm run type-check && npm run lint && npm run quality-check && node isolation-check.js",
-    "isolation:check": "node isolation-check.js",
+    "isolation:check": "node scripts/isolation-check.js",
     "isolation:verify": "node scripts/module-isolation-verification.js",
     "background:check": "node scripts/background-compliance-check.js",
     "background:verify": "npm run background:check",
@@ -64,7 +64,6 @@
     "dev:fix": "node scripts/dev-environment-monitor.js fix",
     "dev:watch": "node scripts/dev-environment-monitor.js watch",
     "dev:start": "start-full-development.bat",
-    "isolation:check": "node scripts/isolation-check.js",
     "isolation:report": "node -e \"const { moduleIsolationManager } = require('./src/core/isolation/ModuleIsolationArchitecture.ts'); console.log(JSON.stringify(moduleIsolationManager.generateIsolationReport(), null, 2));\""
   },
   "dependencies": {
@@ -78,6 +77,7 @@
     "framer-motion": "^10.16.0",
     "lucide-react": "^0.292.0",
     "next": "^14.0.0",
+    "openai": "^5.19.1",
     "postcss": "^8.4.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
