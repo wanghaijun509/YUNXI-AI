@@ -286,11 +286,11 @@ AI的旅程最终是人类智慧的故事——我们永无止境地追求创造
 
       // 问候类
       if (lowerPrompt.includes('hello') || lowerPrompt.includes('hi') || lowerPrompt.includes('你好')) {
-        return `Hello! It's great to meet you. I'm DeepSeek, and I'm here to help with whatever you need assistance with today.
+        return `你好！很高兴见到您。我是DeepSeek，今天我在这里帮助您解决任何需要协助的问题。
 
-Whether you're looking for help with creative projects, need analysis or explanations, want to brainstorm ideas, or just feel like having an engaging conversation, I'm ready to assist. I aim to provide thoughtful, detailed responses that are genuinely useful.
+无论您是在寻求创意项目的帮助，需要分析或解释，想要头脑风暴，还是只是想进行一次有趣的对话，我都准备好为您提供帮助。我致力于提供深思熟虑、详细且真正有用的回答。
 
-What would you like to explore or work on together?`;
+您希望我们一起探索或处理什么问题呢？`;
       }
 
       // 分析类
