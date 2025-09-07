@@ -290,7 +290,10 @@ export class AIService {
     const choice = response.choices[0];
     const content = choice.message.content || '';
 
-    console.log(`✅ DeepSeek原生回复长度: ${content.length}字符`);
+    // 仅在开发环境输出详细日志
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`✅ DeepSeek原生回复长度: ${content.length}字符`);
+    }
 
     return {
       content, // 直接返回DeepSeek原生回复，不做任何修改
