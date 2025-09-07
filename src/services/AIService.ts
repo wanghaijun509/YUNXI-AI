@@ -71,6 +71,9 @@ export class AIService {
   private environmentService: IEnvironmentService | null = null;
   private responseCache: Map<string, { response: AIResponse; timestamp: number }> = new Map();
   private readonly CACHE_TTL = 5 * 60 * 1000; // 5分钟缓存
+  private requestQueue: Array<() => Promise<any>> = [];
+  private activeRequests = 0;
+  private readonly MAX_CONCURRENT_REQUESTS = 3; // 最大并发请求数
 
   constructor() {
     // 尝试获取环境服务
