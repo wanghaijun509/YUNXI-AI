@@ -83,12 +83,12 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          message: inputValue.trim(),
+          message: inputValue.trim(), // 直接使用用户输入，不添加任何提示词
           model: currentModel,
           provider: AIProvider.DEEPSEEK,
-          maxTokens: 800, // 减少token数量以提升响应速度
+          maxTokens: 2000, // 保持足够的token数以确保原生回复质量
           temperature: 0.7,
-          timeout: 2500 // 2.5秒超时
+          timeout: 3000 // 严格3秒超时
         }),
       });
 
