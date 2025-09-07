@@ -245,21 +245,20 @@ export class AIService {
     const generateDeepSeekStyleResponse = (prompt: string): string => {
       const lowerPrompt = prompt.toLowerCase();
 
-      // 自我介绍类 - 模拟DeepSeek的专业回复
-      if (lowerPrompt.includes('introduce yourself') || lowerPrompt.includes('你自己') || lowerPrompt.includes('介绍')) {
-        return `Hello! I'm DeepSeek, an AI assistant developed by DeepSeek. I'm designed to be helpful, harmless, and honest in my interactions.
+      // 自我介绍类 - DeepSeek中文回复
+      if (lowerPrompt.includes('introduce yourself') || lowerPrompt.includes('你自己') || lowerPrompt.includes('介绍') || lowerPrompt.includes('什么模型') || lowerPrompt.includes('你是')) {
+        return `我是DeepSeek，由深度求索（DeepSeek）开发的人工智能助手。我基于先进的大语言模型技术，致力于为用户提供准确、有用、无害的信息和服务。
 
-I can assist you with a wide variety of tasks, including:
+我的主要能力包括：
 
-• **Creative Writing**: Helping with stories, novels, poetry, and other creative content
-• **Analysis & Research**: Breaking down complex topics and providing detailed explanations
-• **Problem Solving**: Working through challenges step-by-step with logical reasoning
-• **Code & Technical Tasks**: Programming, debugging, and technical documentation
-• **General Conversation**: Engaging in thoughtful discussions on various topics
+• **文本创作**：小说写作、诗歌创作、文章撰写等各类创意内容
+• **知识问答**：回答各领域问题，提供详细解释和分析
+• **逻辑推理**：帮助分析复杂问题，提供逻辑清晰的解决方案
+• **代码编程**：编程指导、代码调试、技术文档编写
+• **语言翻译**：多语言翻译和语言学习辅导
+• **创意思维**：头脑风暴、创意策划、方案设计
 
-I aim to provide accurate, nuanced responses while being transparent about my capabilities and limitations. I'm particularly good at understanding context and providing detailed, well-structured answers.
-
-How can I help you today?`;
+我会根据您的具体需求，提供个性化、专业化的回答。请告诉我您需要什么帮助？`;
       }
 
       // 创作写作类
