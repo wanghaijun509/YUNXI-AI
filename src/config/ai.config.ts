@@ -91,11 +91,11 @@ export const aiConfig: AIConfig = {
     enableLoadBalancing: true
   },
   
-  // 默认设置 - 优先使用DeepSeek V3
+  // 默认设置 - 优先使用DeepSeek V3，优化响应速度
   defaults: {
     provider: AIProvider.DEEPSEEK,
     model: DeepSeekModel.V3,
-    maxTokens: 2000,
+    maxTokens: 800, // 减少默认token数以提升响应速度
     temperature: 0.7
   }
 };
