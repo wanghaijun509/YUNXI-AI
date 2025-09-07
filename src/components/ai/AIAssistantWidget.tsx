@@ -333,8 +333,14 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
           flex items-center justify-center text-white
           transition-all duration-300 hover:scale-110
           border-2 border-white/20 backdrop-blur-sm
-          cursor-pointer
+          cursor-pointer z-50
         "
+        style={{
+          position: 'relative',
+          zIndex: 9999,
+          pointerEvents: 'auto',
+          userSelect: 'none'
+        }}
         whileHover={{ scale: 1.1, rotate: 5 }}
         whileTap={{ scale: 0.95 }}
       >
