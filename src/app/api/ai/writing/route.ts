@@ -105,7 +105,7 @@ export async function POST(request: NextRequest) {
       model,
       maxTokens: maxTokensMap[length], // 保持足够的token数以确保回复质量
       temperature: 0.8, // 创作需要一定的创造性
-      timeout: 3000 // 严格3秒超时
+      timeout: 10000 // 10秒超时，确保DeepSeek API连接成功
     });
 
     // 检查AI响应是否有错误
