@@ -87,8 +87,8 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
           model: currentModel,
           provider: AIProvider.DEEPSEEK,
           maxTokens: 2000, // 保持足够的token数以确保原生回复质量
-          temperature: 0.7,
-          timeout: 10000 // 10秒超时，确保DeepSeek API连接成功
+          temperature: 0.7
+          // 移除timeout参数，让DeepSeek API有足够时间响应
         }),
       });
 
