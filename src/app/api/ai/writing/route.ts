@@ -80,17 +80,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 构建写作请求 - 直接使用用户输入，不添加系统提示词
-    let fullPrompt = prompt;
-    
-    // 如果有上下文，添加到提示中
+    // 严格按照指令：禁止添加任何提示词，直接使用用户原始输入
+    let fullPrompt = prompt; // 直接使用用户输入，不做任何修改
+
+    // 如果有上下文，仅作为信息提供，不添加指导性文字
     if (context) {
-      fullPrompt = `上下文：\n${context}\n\n写作要求：\n${prompt}`;
-    }
-    
-    // 如果指定了风格，添加风格说明
-    if (style && style !== '网络小说') {
-      fullPrompt = `风格：${style}\n\n${fullPrompt}`;
+      fullPrompt = `${context}\n\n${prompt}`;
     }
 
     // 根据长度设置token限制 - 优化响应速度
