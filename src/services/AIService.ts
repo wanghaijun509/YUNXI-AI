@@ -187,7 +187,7 @@ export class AIService {
   }
 
   /**
-   * 使用DeepSeek生成文本
+   * 使用DeepSeek生成文本 - 直接调用原生API，无提示词干预
    */
   private async generateWithDeepSeek(request: AIRequest): Promise<AIResponse> {
     if (!this.deepseekClient) {
@@ -195,38 +195,38 @@ export class AIService {
     }
 
     const model = request.model || this.config.defaultModel;
+    const messages: OpenAI.Chat.ChatCompletionMessageParam[] = [];
 
-    try {
-      const messages: OpenAI.Chat.ChatCompletionMessageParam[] = [];
+    // 严格按照指令：禁止任何系统提示词，直接使用用户原始输入
+    messages.push({ role: 'user', content: request.prompt });
 
-      // DeepSeek不使用系统提示词，直接使用用户输入
-      messages.push({ role: 'user', content: request.prompt });
+    console.log(`🔥 调用DeepSeek ${model}，用户输入: "${request.prompt.substring(0, 50)}..."`);
 
-      const response = await this.deepseekClient.chat.completions.create({
-        model,
-        messages,
-        max_tokens: request.maxTokens || 2000,
-        temperature: request.temperature || 0.7,
-        stream: false, // 禁用流式以确保快速响应
-      });
+    const response = await this.deepseekClient.chat.completions.create({
+      model,
+      messages,
+      max_tokens: request.maxTokens || 2000,
+      temperature: request.temperature || 0.7,
+      stream: false, // 禁用流式以确保快速响应
+      timeout: 3000, // 3秒超时
+    });
 
-      const choice = response.choices[0];
-      return {
-        content: choice.message.content || '',
-        provider: AIProvider.DEEPSEEK,
-        model,
-        usage: response.usage ? {
-          promptTokens: response.usage.prompt_tokens,
-          completionTokens: response.usage.completion_tokens,
-          totalTokens: response.usage.total_tokens,
-        } : undefined,
-        finishReason: choice.finish_reason || undefined,
-      };
-    } catch (error) {
-      // 如果DeepSeek API不可用，返回模拟响应
-      console.warn('DeepSeek API不可用，使用模拟响应:', error);
-      return this.generateMockResponse(request, model);
-    }
+    const choice = response.choices[0];
+    const content = choice.message.content || '';
+
+    console.log(`✅ DeepSeek原生回复长度: ${content.length}字符`);
+
+    return {
+      content, // 直接返回DeepSeek原生回复，不做任何修改
+      provider: AIProvider.DEEPSEEK,
+      model,
+      usage: response.usage ? {
+        promptTokens: response.usage.prompt_tokens,
+        completionTokens: response.usage.completion_tokens,
+        totalTokens: response.usage.total_tokens,
+      } : undefined,
+      finishReason: choice.finish_reason || undefined,
+    };
   }
 
   /**
