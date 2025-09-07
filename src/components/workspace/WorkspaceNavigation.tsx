@@ -100,34 +100,52 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
   return (
     <nav className="relative w-full bg-black/20 backdrop-blur-xl border-b border-white/10">
       <div className="w-full px-6 py-4">
-        <div className="flex items-center justify-between w-full">
-          {/* 左侧：LOGO和首页链接 */}
-          <div className="flex items-center gap-8">
-            {/* 平台LOGO - 与主页完全一致 */}
+        {/* 三栏布局：左侧LOGO，中间导航选项，右侧首页按钮 */}
+        <div className="grid grid-cols-3 items-center w-full">
+          {/* 左侧：平台LOGO */}
+          <div className="flex justify-start">
             <div
               onClick={handleGoHome}
               className="cursor-pointer"
             >
               <WorkspaceLogo />
             </div>
-
-            {/* 首页链接 */}
-            <motion.button
-              onClick={handleGoHome}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-all duration-300 text-white"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <Home size={18} />
-              <span className="font-medium">首页</span>
-            </motion.button>
           </div>
 
-          {/* 右侧：工作台模块导航 */}
-          <div className="flex items-center gap-2 overflow-x-auto">
+          {/* 中间：工作台模块导航 - 自适应居中 */}
+          <div className="flex items-center justify-center">
+            <div className="flex items-center gap-1 bg-black/30 rounded-xl p-1 backdrop-blur-sm border border-white/10">
+              {/* 首页选项 */}
+              <motion.button
+                onClick={handleGoHome}
+                className={`
+                  relative flex items-center gap-2 px-3 py-2 rounded-lg font-medium transition-all duration-300 whitespace-nowrap text-sm
+                  ${activeModule === 'home'
+                    ? 'bg-gradient-to-r from-blue-500/40 to-purple-500/40 text-white border border-blue-400/50 shadow-lg'
+                    : 'bg-transparent hover:bg-white/10 text-white/80 hover:text-white'
+                  }
+                `}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                title="返回首页"
+              >
+                {/* 活跃指示器 */}
+                {activeModule === 'home' && (
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg"
+                    layoutId="activeWorkspaceTab"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  />
+                )}
+
+                <Home size={14} className="relative z-10" />
+                <span className="relative z-10">首页</span>
+              </motion.button>
+
+              {/* 工作台模块选项 */}
             {navigationItems.map((item, index) => {
               const Icon = item.icon;
               const isActive = activeModule === item.id;
