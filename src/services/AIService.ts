@@ -227,16 +227,16 @@ export class AIService {
     } catch (error) {
       const responseTime = Date.now() - startTime;
 
-      // 严格按照指令：8秒超时直接返回错误，禁止任何备选回复
+      // 严格按照指令：6秒超时直接返回错误，禁止任何备选回复
       if (error instanceof Error && error.message.includes('请求超时')) {
-        console.error('❌ DeepSeek API 8秒超时，严格按照指令不使用任何备选回复');
+        console.error('❌ DeepSeek API 6秒超时，严格按照指令不使用任何备选回复');
 
         return {
           content: '',
           provider,
           model: request.model || this.config.defaultModel,
           responseTime,
-          error: `DeepSeek API 8秒超时，请稍后重试`
+          error: `DeepSeek API响应超时，请重新发送消息`
         };
       }
 
