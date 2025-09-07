@@ -319,9 +319,13 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
       {/* AI助手触发按钮 - 符合平台风格 */}
       <motion.button
-        onClick={() => {
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
           console.log('🔥 AI助手按钮被点击，当前状态:', isOpen);
-          setIsOpen(!isOpen);
+          const newState = !isOpen;
+          console.log('🔄 设置新状态:', newState);
+          setIsOpen(newState);
         }}
         className="
           relative w-16 h-16 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500
