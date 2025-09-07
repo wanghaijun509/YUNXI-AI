@@ -289,9 +289,9 @@ export class AIService {
       console.log(`🔥 调用DeepSeek ${actualModel}，输入长度: ${request.prompt.length}字符`);
     }
 
-    // 优化请求参数以提升响应速度
-    const optimizedMaxTokens = Math.min(request.maxTokens || 2000, 1500); // 限制token数以提升速度
-    const optimizedTemperature = Math.min(request.temperature || 0.7, 0.8); // 适度限制创造性以提升速度
+    // 激进优化请求参数以确保6秒内响应
+    const optimizedMaxTokens = Math.min(request.maxTokens || 2000, 800); // 大幅限制token数以提升速度
+    const optimizedTemperature = Math.min(request.temperature || 0.7, 0.5); // 降低创造性以提升速度
 
     const response = await this.deepseekClient.chat.completions.create({
       model: actualModel,
