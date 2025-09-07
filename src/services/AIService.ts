@@ -106,25 +106,30 @@ export class AIService {
   }
 
   /**
-   * 初始化AI客户端
+   * 初始化AI客户端 - 优化连接速度
    */
   private initializeClients(): void {
     try {
-      // 初始化DeepSeek客户端
+      // 初始化DeepSeek客户端 - 优化配置
       if (this.config.deepseekApiKey) {
         this.deepseekClient = new OpenAI({
           apiKey: this.config.deepseekApiKey,
           baseURL: this.config.deepseekBaseUrl,
-          timeout: this.config.timeout,
+          timeout: 3000, // 3秒超时
+          maxRetries: 0, // 不重试
+          defaultHeaders: {
+            'User-Agent': 'Yunxi-AI-Platform/1.0',
+          },
         });
-        console.log('✅ DeepSeek客户端初始化成功');
+        console.log('✅ DeepSeek客户端初始化成功 (3秒超时)');
       }
 
       // 初始化OpenAI客户端（备用）
       if (this.config.openaiApiKey) {
         this.openaiClient = new OpenAI({
           apiKey: this.config.openaiApiKey,
-          timeout: this.config.timeout,
+          timeout: 3000,
+          maxRetries: 0,
         });
         console.log('✅ OpenAI客户端初始化成功');
       }
