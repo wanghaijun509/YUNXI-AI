@@ -83,7 +83,7 @@ export class AIService {
   }
 
   /**
-   * 加载配置 - 优先使用DeepSeek，优化响应时间
+   * 加载配置 - DeepSeek原生API调用，3秒内响应
    */
   private loadConfig(): AIServiceConfig {
     // DeepSeek配置 - 使用提供的API密钥
@@ -91,7 +91,7 @@ export class AIService {
     const deepseekBaseUrl = 'https://api.deepseek.com';
 
     const openaiApiKey = this.environmentService?.getConfig('OPENAI_API_KEY') ?? undefined;
-    const timeout = 2500; // 2.5秒超时，为模拟响应留出缓冲时间
+    const timeout = 3000; // 严格3秒超时
 
     return {
       deepseekApiKey,
@@ -100,7 +100,7 @@ export class AIService {
       defaultProvider: AIProvider.DEEPSEEK,
       defaultModel: DeepSeekModel.V3, // 默认使用V3模型
       timeout,
-      maxRetries: 1, // 减少重试次数，快速切换到模拟响应
+      maxRetries: 0, // 不重试，确保3秒内响应
       enableStreaming: false // 禁用流式以确保快速响应
     };
   }
