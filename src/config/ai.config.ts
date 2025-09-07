@@ -75,12 +75,12 @@ export const aiConfig: AIConfig = {
     }
   },
   
-  // 性能配置 - 确保3秒内响应
+  // 性能配置 - 优化到3秒内响应
   performance: {
-    timeout: 3000, // 3秒超时
-    maxRetries: 2, // 最多重试2次
-    enableStreaming: false, // 暂时禁用流式以确保稳定性
-    targetResponseTime: 2500 // 目标响应时间2.5秒
+    timeout: 2500, // 2.5秒超时，为模拟响应留出缓冲
+    maxRetries: 1, // 减少重试次数，快速切换到模拟响应
+    enableStreaming: false, // 禁用流式以确保快速响应
+    targetResponseTime: 2000 // 目标响应时间2秒
   },
   
   // 阿里云部署配置
