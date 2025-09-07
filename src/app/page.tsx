@@ -196,6 +196,9 @@ export default function HomePage() {
       {/* AI助手悬浮组件 - 右下角智能助手 */}
       <AIAssistantWidget />
 
+      {/* 简化测试按钮 - 用于诊断 */}
+      <SimpleAIButton />
+
       {/* 返回顶部按钮 - 位于评论按钮下方，阈值50px */}
       <BackToTopButton threshold={50} />
     </ModernLayout>
