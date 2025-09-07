@@ -146,6 +146,36 @@ export class AIService {
   }
 
   /**
+   * 预热连接 - 建立持久连接以减少首次请求延迟
+   */
+  private async warmupConnections(): Promise<void> {
+    if (!this.deepseekClient) return;
+
+    try {
+      console.log('🔥 预热DeepSeek连接...');
+
+      // 发送一个轻量级请求来建立连接
+      const warmupPromise = this.deepseekClient.chat.completions.create({
+        model: 'deepseek-chat',
+        messages: [{ role: 'user', content: 'ping' }],
+        max_tokens: 1,
+        temperature: 0,
+      }).catch(() => {
+        // 忽略预热请求的错误，只是为了建立连接
+      });
+
+      // 不等待预热完成，让它在后台进行
+      warmupPromise.then(() => {
+        console.log('✅ DeepSeek连接预热完成');
+      });
+
+    } catch (error) {
+      // 预热失败不影响正常功能
+      console.log('⚠️ 连接预热失败，将在首次请求时建立连接');
+    }
+  }
+
+  /**
    * 生成文本内容（优先使用DeepSeek API，备用高质量响应）
    */
   async generateText(request: AIRequest): Promise<AIResponse> {
