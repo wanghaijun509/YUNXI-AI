@@ -263,10 +263,13 @@ export class AIService {
     // 严格按照指令：禁止任何系统提示词，直接使用用户原始输入
     messages.push({ role: 'user', content: request.prompt });
 
-    console.log(`🔥 调用DeepSeek ${model}，用户输入: "${request.prompt.substring(0, 50)}..."`);
-
     // 使用正确的模型名称
     const actualModel = model === 'deepseek-reasoner' ? 'deepseek-reasoner' : 'deepseek-chat';
+
+    // 仅在开发环境输出详细日志
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`🔥 调用DeepSeek ${actualModel}，输入长度: ${request.prompt.length}字符`);
+    }
 
     // 优化请求参数以提升响应速度
     const optimizedMaxTokens = Math.min(request.maxTokens || 2000, 1500); // 限制token数以提升速度
