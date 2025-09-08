@@ -24,10 +24,9 @@ export const EnhancedBackground: React.FC<EnhancedBackgroundProps> = ({ classNam
       const mouseEvent = e as MouseEvent;
       const windowSize = browserService.getWindowSize();
 
-      // 优化鼠标位置计算精确度
-      const rect = document.documentElement.getBoundingClientRect();
-      const x = ((mouseEvent.clientX - rect.left) / windowSize.width) * 100;
-      const y = ((mouseEvent.clientY - rect.top) / windowSize.height) * 100;
+      // 修复：直接使用clientX/Y相对于视口计算，确保精确对齐
+      const x = (mouseEvent.clientX / windowSize.width) * 100;
+      const y = (mouseEvent.clientY / windowSize.height) * 100;
 
       setMousePosition({
         x: Math.max(0, Math.min(100, x)), // 确保在0-100范围内
