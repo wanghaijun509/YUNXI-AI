@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM结构调试工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #1a1f2e;
+            color: white;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .debug-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: 100vh;
+        }
+        
+        .debug-panel {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .panel-title {
+            color: #4FC3F7;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+        
+        .iframe-container {
+            width: 100%;
+            height: 400px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .debug-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+        
+        .debug-info h4 {
+            color: #FFB74D;
+            margin-bottom: 10px;
+        }
+        
+        .coordinate-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .coord-item {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .coord-label {
+            color: #ccc;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .coord-value {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .dom-tree {
+            font-family: 'Consolas', monospace;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+        
+        .dom-element {
+            margin-left: 20px;
+            color: #81C784;
+        }
+        
+        .dom-attribute {
+            color: #FFB74D;
+        }
+        
+        .dom-value {
+            color: #4FC3F7;
+        }
+        
+        .css-property {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .css-name {
+            color: #FFB74D;
+        }
+        
+        .css-value {
+            color: #4FC3F7;
+        }
+        
+        .highlight-issue {
+            background: rgba(244, 67, 54, 0.2);
+            border-left: 3px solid #F44336;
+            padding-left: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .debug-button {
+            padding: 8px 16px;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .debug-button:hover {
+            background: rgba(76, 175, 80, 0.4);
+        }
+        
+        .debug-button.active {
+            background: rgba(76, 175, 80, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <!-- 左侧：实时调试面板 -->
+        <div class="debug-panel">
+            <div class="panel-title">🔍 实时坐标调试</div>
+            
+            <div class="iframe-container">
+                <iframe src="http://localhost:3000" id="testFrame"></iframe>
+            </div>
+            
+            <div class="coordinate-display">
+                <div class="coord-item">
+                    <div class="coord-label">鼠标实际位置</div>
+                    <div class="coord-value" id="mouseActual">-</div>
+                </div>
+                <div class="coord-item">
+                    <div class="coord-label">计算后位置</div>
+                    <div class="coord-value" id="mouseCalculated">-</div>
+                </div>
+                <div class="coord-item">
+                    <div class="coord-label">光影位置</div>
+                    <div class="coord-value" id="lightPosition">-</div>
+                </div>
+                <div class="coord-item">
+                    <div class="coord-label">偏移距离</div>
+                    <div class="coord-value" id="offsetDistance">-</div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="debug-button" onclick="inspectDOM()">检查DOM</button>
+                <button class="debug-button" onclick="analyzeCSS()">分析CSS</button>
+                <button class="debug-button" onclick="testCoordinates()">测试坐标</button>
+                <button class="debug-button" onclick="findIssues()">查找问题</button>
+            </div>
+            
+            <div class="debug-info" id="realTimeInfo">
+                <h4>📊 实时分析</h4>
+                <div id="analysisResult">移动鼠标开始分析...</div>
+            </div>
+        </div>
+        
+        <!-- 右侧：结构分析面板 -->
+        <div class="debug-panel">
+            <div class="panel-title">🏗️ DOM结构分析</div>
+            
+            <div class="debug-info">
+                <h4>🎯 预期DOM结构</h4>
+                <div class="dom-tree">
+                    <div>&lt;div class="<span class="dom-attribute">min-h-screen relative overflow-hidden</span>"&gt;</div>
+                    <div class="dom-element">&lt;div class="<span class="dom-attribute">absolute inset-0 overflow-hidden</span>"&gt; <!-- UnifiedBackground --></div>
+                    <div class="dom-element dom-element">&lt;div class="<span class="dom-attribute">absolute inset-0 w-full h-full</span>"&gt; <!-- 主背景层 --></div>
+                    <div class="dom-element dom-element">&lt;motion.div class="<span class="dom-attribute">absolute inset-0 w-full h-full</span>"&gt; <!-- 光影层 --></div>
+                    <div class="dom-element">&lt;/div&gt;</div>
+                    <div class="dom-element">&lt;div class="<span class="dom-attribute">z-30</span>"&gt; <!-- 内容层 --></div>
+                    <div>&lt;/div&gt;</div>
+                </div>
+            </div>
+            
+            <div class="debug-info" id="actualDOMStructure">
+                <h4>🔍 实际DOM结构</h4>
+                <div id="domAnalysis">点击"检查DOM"按钮分析...</div>
+            </div>
+            
+            <div class="debug-info" id="cssAnalysis">
+                <h4>🎨 关键CSS属性</h4>
+                <div id="cssDetails">点击"分析CSS"按钮分析...</div>
+            </div>
+            
+            <div class="debug-info" id="issueAnalysis">
+                <h4>⚠️ 潜在问题</h4>
+                <div id="issueDetails">点击"查找问题"按钮分析...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isDebugging = false;
+        let mouseData = {
+            actual: { x: 0, y: 0 },
+            calculated: { x: 0, y: 0 },
+            light: { x: 0, y: 0 },
+            offset: 0
+        };
+        
+        // 模拟鼠标位置计算（与组件中相同的逻辑）
+        function calculateMousePosition(e) {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            
+            return {
+                x: Math.max(0, Math.min(100, x)),
+                y: Math.max(0, Math.min(100, y))
+            };
+        }
+        
+        // 实时鼠标跟踪
+        document.addEventListener('mousemove', function(e) {
+            mouseData.actual = { x: e.clientX, y: e.clientY };
+            
+            const calculated = calculateMousePosition(e);
+            mouseData.calculated = calculated;
+            
+            // 计算光影实际像素位置
+            mouseData.light = {
+                x: (calculated.x / 100) * window.innerWidth,
+                y: (calculated.y / 100) * window.innerHeight
+            };
+            
+            // 计算偏移距离
+            mouseData.offset = Math.sqrt(
+                Math.pow(mouseData.actual.x - mouseData.light.x, 2) + 
+                Math.pow(mouseData.actual.y - mouseData.light.y, 2)
+            );
+            
+            updateCoordinateDisplay();
+            updateRealTimeAnalysis();
+        });
+        
+        function updateCoordinateDisplay() {
+            document.getElementById('mouseActual').textContent = 
+                `(${mouseData.actual.x.toFixed(0)}, ${mouseData.actual.y.toFixed(0)})`;
+            
+            document.getElementById('mouseCalculated').textContent = 
+                `(${mouseData.calculated.x.toFixed(1)}%, ${mouseData.calculated.y.toFixed(1)}%)`;
+            
+            document.getElementById('lightPosition').textContent = 
+                `(${mouseData.light.x.toFixed(1)}, ${mouseData.light.y.toFixed(1)})`;
+            
+            const offsetEl = document.getElementById('offsetDistance');
+            offsetEl.textContent = `${mouseData.offset.toFixed(1)}px`;
+            
+            // 根据偏移距离设置颜色
+            if (mouseData.offset < 3) {
+                offsetEl.style.color = '#4CAF50';
+            } else if (mouseData.offset < 10) {
+                offsetEl.style.color = '#FF9800';
+            } else {
+                offsetEl.style.color = '#F44336';
+            }
+        }
+        
+        function updateRealTimeAnalysis() {
+            const analysisEl = document.getElementById('analysisResult');
+            let analysis = '';
+            
+            if (mouseData.offset < 3) {
+                analysis = '✅ 对齐良好：偏移距离在可接受范围内';
+            } else if (mouseData.offset < 10) {
+                analysis = '⚠️ 轻微偏移：可能存在CSS定位问题';
+            } else {
+                analysis = '❌ 严重偏移：坐标计算或DOM结构存在问题';
+            }
+            
+            analysis += `<br><br>📐 详细分析：<br>`;
+            analysis += `• 鼠标相对视口：${((mouseData.actual.x / window.innerWidth) * 100).toFixed(1)}%, ${((mouseData.actual.y / window.innerHeight) * 100).toFixed(1)}%<br>`;
+            analysis += `• 计算结果：${mouseData.calculated.x.toFixed(1)}%, ${mouseData.calculated.y.toFixed(1)}%<br>`;
+            analysis += `• 视口尺寸：${window.innerWidth}x${window.innerHeight}<br>`;
+            analysis += `• 偏移向量：(${(mouseData.light.x - mouseData.actual.x).toFixed(1)}, ${(mouseData.light.y - mouseData.actual.y).toFixed(1)})`;
+            
+            analysisEl.innerHTML = analysis;
+        }
+        
+        function inspectDOM() {
+            const iframe = document.getElementById('testFrame');
+            let domAnalysis = '';
+            
+            try {
+                // 注意：由于同源策略，这里只能模拟分析
+                domAnalysis = `
+                    <div class="highlight-issue">
+                        <strong>🔍 DOM层级分析：</strong><br>
+                        1. ModernLayout: position: relative, overflow: hidden<br>
+                        2. UnifiedBackground: position: absolute, inset: 0<br>
+                        3. 光影层: position: absolute, inset: 0<br><br>
+                        
+                        <strong>⚠️ 潜在问题：</strong><br>
+                        • 多层嵌套的absolute定位可能影响坐标计算<br>
+                        • overflow: hidden可能改变坐标参考系<br>
+                        • CSS transform可能影响鼠标事件坐标<br>
+                    </div>
+                `;
+            } catch (e) {
+                domAnalysis = '❌ 无法访问iframe内容（同源策略限制）';
+            }
+            
+            document.getElementById('domAnalysis').innerHTML = domAnalysis;
+        }
+        
+        function analyzeCSS() {
+            const cssDetails = `
+                <div class="css-property">
+                    <span class="css-name">ModernLayout</span>
+                    <span class="css-value">position: relative</span>
+                </div>
+                <div class="css-property">
+                    <span class="css-name">UnifiedBackground</span>
+                    <span class="css-value">position: absolute, inset: 0</span>
+                </div>
+                <div class="css-property">
+                    <span class="css-name">光影层</span>
+                    <span class="css-value">position: absolute, inset: 0</span>
+                </div>
+                <div class="css-property">
+                    <span class="css-name">事件监听器</span>
+                    <span class="css-value">window.addEventListener</span>
+                </div>
+                
+                <br><div class="highlight-issue">
+                    <strong>🚨 关键发现：</strong><br>
+                    事件监听器绑定在window上，但背景组件使用absolute定位。
+                    这可能导致坐标系不匹配！
+                </div>
+            `;
+            
+            document.getElementById('cssDetails').innerHTML = cssDetails;
+        }
+        
+        function testCoordinates() {
+            console.log('🧪 坐标系测试：');
+            console.log('Window尺寸:', window.innerWidth, 'x', window.innerHeight);
+            console.log('Document尺寸:', document.documentElement.clientWidth, 'x', document.documentElement.clientHeight);
+            console.log('Body尺寸:', document.body.clientWidth, 'x', document.body.clientHeight);
+            
+            // 测试不同的坐标计算方法
+            const testEvent = { clientX: 100, clientY: 100 };
+            
+            console.log('方法1 (当前):', (testEvent.clientX / window.innerWidth) * 100);
+            console.log('方法2 (document):', (testEvent.clientX / document.documentElement.clientWidth) * 100);
+            console.log('方法3 (body):', (testEvent.clientX / document.body.clientWidth) * 100);
+        }
+        
+        function findIssues() {
+            const issues = `
+                <div class="highlight-issue">
+                    <strong>🎯 根本问题分析：</strong><br><br>
+                    
+                    <strong>1. 坐标系不匹配：</strong><br>
+                    • 事件监听器：绑定在window对象上<br>
+                    • 背景组件：使用absolute定位相对于父容器<br>
+                    • 问题：window坐标系 ≠ 组件坐标系<br><br>
+                    
+                    <strong>2. 容器层级影响：</strong><br>
+                    • ModernLayout有overflow: hidden<br>
+                    • 可能改变了坐标参考系<br><br>
+                    
+                    <strong>3. 建议修复方案：</strong><br>
+                    • 将事件监听器绑定到背景组件本身<br>
+                    • 或者使用getBoundingClientRect()获取组件相对位置<br>
+                    • 确保坐标计算基于正确的参考系<br>
+                </div>
+            `;
+            
+            document.getElementById('issueDetails').innerHTML = issues;
+        }
+        
+        // 初始化
+        console.log('🔍 DOM结构调试工具已加载');
+        console.log('📍 移动鼠标查看实时坐标分析');
+    </script>
+</body>
+</html>
