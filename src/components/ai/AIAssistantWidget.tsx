@@ -64,7 +64,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      content: '你好！我是云夕AI助手，基于DeepSeek V3模型。我可以帮助您进行小说创作、文本编辑、创意写作等。有什么可以帮助您的吗？',
+      content: '你好！我是云夕AI助手，我可以帮助您进行小说创作、文本编辑、创意写作等。有什么可以帮助您的吗？',
       role: 'assistant',
       timestamp: new Date()
     }
