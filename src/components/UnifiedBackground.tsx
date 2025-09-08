@@ -38,7 +38,7 @@ export const UnifiedBackground: React.FC<UnifiedBackgroundProps> = ({ className 
   }, []);
 
   return (
-    <div className={`absolute inset-0 overflow-hidden ${className}`}>
+    <div ref={containerRef} className={`absolute inset-0 overflow-hidden ${className}`}>
       {/* 主背景层 - 深邃星空基调 */}
       <div
         className="absolute inset-0 w-full h-full"
