@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鼠标光影对齐测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #0a0f1c;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            cursor: crosshair;
+        }
+        
+        .test-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .background-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .mouse-light {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            transition: background 0.1s ease-out;
+        }
+        
+        .info-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-family: monospace;
+            z-index: 1000;
+        }
+        
+        .crosshair {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%);
+        }
+        
+        .crosshair::before,
+        .crosshair::after {
+            content: '';
+            position: absolute;
+            background: #ff0000;
+        }
+        
+        .crosshair::before {
+            width: 20px;
+            height: 2px;
+            left: -10px;
+            top: -1px;
+        }
+        
+        .crosshair::after {
+            width: 2px;
+            height: 20px;
+            left: -1px;
+            top: -10px;
+        }
+        
+        .light-center {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #00ff00;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 998;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px #00ff00;
+        }
+        
+        .test-methods {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 300px;
+        }
+        
+        .method-button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .method-button:hover {
+            background: rgba(76, 175, 80, 0.4);
+        }
+        
+        .method-button.active {
+            background: rgba(76, 175, 80, 0.6);
+            border-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <!-- 背景层 -->
+        <div class="background-layer" style="background: radial-gradient(ellipse at center, #0a0f1c 0%, #000510 100%);">
+        </div>
+        
+        <!-- 鼠标光影层 -->
+        <div class="mouse-light" id="mouseLight"></div>
+        
+        <!-- 鼠标十字线（红色） -->
+        <div class="crosshair" id="crosshair"></div>
+        
+        <!-- 光影中心点（绿色） -->
+        <div class="light-center" id="lightCenter"></div>
+    </div>
+    
+    <!-- 信息面板 -->
+    <div class="info-panel">
+        <h3 style="color: #4FC3F7; margin-bottom: 10px;">🎯 鼠标对齐测试</h3>
+        <div>鼠标位置: <span id="mousePos">-</span></div>
+        <div>光影位置: <span id="lightPos">-</span></div>
+        <div>偏移距离: <span id="offset">-</span></div>
+        <div>计算方法: <span id="method">方法1</span></div>
+        <div style="margin-top: 10px; font-size: 12px; color: #ccc;">
+            红色十字：鼠标实际位置<br>
+            绿色圆点：光影中心位置<br>
+            目标：两者完全重合
+        </div>
+    </div>
+    
+    <!-- 测试方法选择 -->
+    <div class="test-methods">
+        <h3 style="color: #4FC3F7; margin-bottom: 10px;">📐 计算方法测试</h3>
+        <button class="method-button active" onclick="setMethod(1)">方法1: clientX/Y + innerWidth/Height</button>
+        <button class="method-button" onclick="setMethod(2)">方法2: 直接clientX/Y</button>
+        <button class="method-button" onclick="setMethod(3)">方法3: pageX/Y</button>
+        <button class="method-button" onclick="setMethod(4)">方法4: 视口相对位置</button>
+    </div>
+
+    <script>
+        let currentMethod = 1;
+        let mouseX = 0, mouseY = 0;
+        let lightX = 0, lightY = 0;
+        
+        const mouseLight = document.getElementById('mouseLight');
+        const crosshair = document.getElementById('crosshair');
+        const lightCenter = document.getElementById('lightCenter');
+        const mousePosSpan = document.getElementById('mousePos');
+        const lightPosSpan = document.getElementById('lightPos');
+        const offsetSpan = document.getElementById('offset');
+        const methodSpan = document.getElementById('method');
+        
+        function setMethod(method) {
+            currentMethod = method;
+            document.querySelectorAll('.method-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.method-button')[method - 1].classList.add('active');
+            methodSpan.textContent = `方法${method}`;
+        }
+        
+        function calculateMousePosition(e) {
+            let x, y;
+            
+            switch(currentMethod) {
+                case 1: // 当前使用的方法
+                    const rect = document.documentElement.getBoundingClientRect();
+                    x = ((e.clientX - rect.left) / window.innerWidth) * 100;
+                    y = ((e.clientY - rect.top) / window.innerHeight) * 100;
+                    break;
+                    
+                case 2: // 直接使用clientX/Y
+                    x = (e.clientX / window.innerWidth) * 100;
+                    y = (e.clientY / window.innerHeight) * 100;
+                    break;
+                    
+                case 3: // 使用pageX/Y
+                    x = (e.pageX / window.innerWidth) * 100;
+                    y = (e.pageY / window.innerHeight) * 100;
+                    break;
+                    
+                case 4: // 视口相对位置
+                    const viewportRect = document.body.getBoundingClientRect();
+                    x = ((e.clientX - viewportRect.left) / viewportRect.width) * 100;
+                    y = ((e.clientY - viewportRect.top) / viewportRect.height) * 100;
+                    break;
+            }
+            
+            return {
+                x: Math.max(0, Math.min(100, x)),
+                y: Math.max(0, Math.min(100, y))
+            };
+        }
+        
+        document.addEventListener('mousemove', function(e) {
+            // 记录鼠标实际位置
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // 计算光影位置
+            const pos = calculateMousePosition(e);
+            lightX = (pos.x / 100) * window.innerWidth;
+            lightY = (pos.y / 100) * window.innerHeight;
+            
+            // 更新十字线位置（鼠标实际位置）
+            crosshair.style.left = mouseX + 'px';
+            crosshair.style.top = mouseY + 'px';
+            
+            // 更新光影中心点位置
+            lightCenter.style.left = lightX + 'px';
+            lightCenter.style.top = lightY + 'px';
+            
+            // 更新光影效果
+            mouseLight.style.background = `
+                radial-gradient(circle 300px at ${pos.x}% ${pos.y}%,
+                    rgba(255, 215, 0, 0.2) 0%,
+                    rgba(220, 20, 60, 0.15) 25%,
+                    rgba(138, 43, 226, 0.1) 50%,
+                    rgba(30, 144, 255, 0.08) 75%,
+                    transparent 100%)
+            `;
+            
+            // 计算偏移距离
+            const offsetDistance = Math.sqrt(
+                Math.pow(mouseX - lightX, 2) + Math.pow(mouseY - lightY, 2)
+            );
+            
+            // 更新信息显示
+            mousePosSpan.textContent = `(${mouseX.toFixed(0)}, ${mouseY.toFixed(0)})`;
+            lightPosSpan.textContent = `(${lightX.toFixed(0)}, ${lightY.toFixed(0)})`;
+            offsetSpan.textContent = `${offsetDistance.toFixed(1)}px`;
+            
+            // 根据偏移距离改变颜色
+            if (offsetDistance < 5) {
+                offsetSpan.style.color = '#4CAF50'; // 绿色：很好
+            } else if (offsetDistance < 15) {
+                offsetSpan.style.color = '#FF9800'; // 橙色：一般
+            } else {
+                offsetSpan.style.color = '#F44336'; // 红色：差
+            }
+        });
+        
+        // 初始化
+        console.log('🎯 鼠标对齐测试页面已加载');
+        console.log('📍 移动鼠标观察红色十字线和绿色圆点的对齐情况');
+        console.log('🔧 尝试不同的计算方法找到最精确的对齐方式');
+    </script>
+</body>
+</html>
