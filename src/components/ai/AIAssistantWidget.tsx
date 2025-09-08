@@ -185,10 +185,12 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
    */
   const handleMouseEnter = () => {
     setIsHovering(true);
+    // 清除任何现有的关闭定时器
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
       hoverTimeoutRef.current = null;
     }
+    // 如果对话框未打开，则打开它
     if (!isOpen) {
       setIsOpen(true);
     }
@@ -196,15 +198,15 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
   const handleMouseLeave = () => {
     setIsHovering(false);
+    // 清除任何现有的定时器
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
     }
+    // 设置延时关闭
     hoverTimeoutRef.current = setTimeout(() => {
-      if (!isHovering) {
-        setIsOpen(false);
-        setShowModelDropdown(false);
-      }
-    }, 1000); // 1秒延时
+      setIsOpen(false);
+      setShowModelDropdown(false);
+    }, 1200); // 1.2秒延时，给用户足够时间
   };
 
   /**
