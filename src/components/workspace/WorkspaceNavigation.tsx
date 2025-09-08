@@ -179,34 +179,29 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
                         1px 1px 1px rgba(0, 0, 0, 0.7)
                       `,
                     }}
-                    whileHover={{ scale: 1.02 }}
+                    whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.1 + index * 0.03 }}
                     title={item.description}
                   >
-                    {/* 活跃指示器 */}
-                    {isActive && (
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg"
-                        layoutId="activeWorkspaceTab"
-                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                      />
-                    )}
-
                     {/* 图标 */}
-                    <Icon size={14} className="relative z-10" />
+                    <Icon size={14} />
 
                     {/* 文字 */}
-                    <span className="relative z-10">{item.label}</span>
+                    <span>{item.label}</span>
 
-                    {/* 悬停光效 */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 rounded-lg"
-                      whileHover={{ opacity: 1 }}
-                      transition={{ duration: 0.3 }}
-                    />
+                    {/* 动态下划线 - 与主页一致 */}
+                    {isActive && (
+                      <motion.div
+                        className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600"
+                        layoutId="activeWorkspaceIndicator"
+                        initial={{ width: 0 }}
+                        animate={{ width: '100%' }}
+                        transition={{ duration: 0.2 }}
+                      />
+                    )}
                   </motion.button>
                 );
               })}
