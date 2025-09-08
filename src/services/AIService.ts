@@ -23,6 +23,36 @@ export enum DeepSeekModel {
   R1 = 'deepseek-reasoner'
 }
 
+// 模型配置接口
+export interface ModelConfig {
+  name: string;
+  description: string;
+  maxTokens: number;
+  temperature: number;
+  features: string[];
+  recommendedFor: string[];
+}
+
+// 模型配置映射
+export const MODEL_CONFIGS: Record<DeepSeekModel, ModelConfig> = {
+  [DeepSeekModel.V3]: {
+    name: 'DeepSeek V3',
+    description: '通用对话模型，快速响应，适合日常对话和创作',
+    maxTokens: 2000,
+    temperature: 0.7,
+    features: ['快速响应', '通用对话', '创意写作', '多语言支持'],
+    recommendedFor: ['日常对话', '文本创作', '问答咨询', '创意写作']
+  },
+  [DeepSeekModel.R1]: {
+    name: 'DeepSeek R1',
+    description: '推理专用模型，深度思考，适合复杂问题分析',
+    maxTokens: 3000,
+    temperature: 0.6,
+    features: ['深度推理', '逻辑分析', '复杂问题', '思维链条'],
+    recommendedFor: ['逻辑推理', '数学问题', '代码分析', '复杂决策']
+  }
+};
+
 // AI请求接口
 export interface AIRequest {
   prompt: string;
