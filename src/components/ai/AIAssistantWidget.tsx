@@ -199,7 +199,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                 <div>
                   <h3 className="text-white font-semibold">AI助手</h3>
                   <p className="text-xs text-gray-300">
-                    {currentModel === DeepSeekModel.V3 ? 'DeepSeek V3' : 'DeepSeek R1'}
+                    {modelConfigs[currentModel].name} - {modelConfigs[currentModel].description}
                   </p>
                 </div>
               </div>
