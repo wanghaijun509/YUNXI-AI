@@ -112,15 +112,15 @@ export const THEME_CONFIGS = {
   },
 };
 
-// 设备亮度检测
+// 设备亮度检测 - 优化：保持适当亮度，避免过度暗淡
 const getBrightness = (): number => {
   if (typeof window === 'undefined') return 100;
 
-  // 模拟亮度检测（实际项目中可以使用设备API）
+  // 优化亮度检测：保持更高的基础亮度，确保视觉效果
   const hour = new Date().getHours();
-  if (hour >= 22 || hour <= 6) return 20; // 夜间模式
-  if (hour >= 18 || hour <= 8) return 50; // 黄昏/清晨
-  return 100; // 白天
+  if (hour >= 23 || hour <= 5) return 85; // 深夜模式：保持85%亮度
+  if (hour >= 19 || hour <= 7) return 90; // 黄昏/清晨：保持90%亮度
+  return 100; // 白天：100%亮度
 };
 
 // 主题Hook
