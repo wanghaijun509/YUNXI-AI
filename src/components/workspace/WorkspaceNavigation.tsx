@@ -119,12 +119,20 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
               <motion.button
                 onClick={handleGoHome}
                 className={`
-                  relative flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all duration-300 whitespace-nowrap text-base
-                  ${activeModule === 'home'
-                    ? 'bg-gradient-to-r from-blue-500/40 to-purple-500/40 text-white border border-blue-400/50 shadow-lg'
-                    : 'bg-transparent hover:bg-white/10 text-white/80 hover:text-white'
-                  }
+                  relative flex items-center gap-2 px-3 py-2 font-medium transition-colors duration-200 whitespace-nowrap text-sm
+                  text-white/90 hover:text-white
                 `}
+                style={{
+                  color: '#FFFFFF',
+                  textShadow: `
+                    0 0 8px rgba(22, 93, 255, 0.8),
+                    0 0 16px rgba(22, 93, 255, 0.6),
+                    0 0 24px rgba(255, 215, 0, 0.4),
+                    2px 2px 4px rgba(0, 0, 0, 0.8),
+                    -1px -1px 1px rgba(0, 0, 0, 0.7),
+                    1px 1px 1px rgba(0, 0, 0, 0.7)
+                  `,
+                }}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 initial={{ opacity: 0, y: -10 }}
