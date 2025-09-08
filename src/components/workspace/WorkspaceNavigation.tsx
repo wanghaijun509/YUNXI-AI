@@ -155,7 +155,7 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
                     key={item.id}
                     onClick={() => onModuleChange(item.id)}
                     className={`
-                      relative flex items-center gap-2 px-3 py-2 rounded-lg font-medium transition-all duration-300 whitespace-nowrap text-sm
+                      relative flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all duration-300 whitespace-nowrap text-base
                       ${isActive
                         ? 'bg-gradient-to-r from-blue-500/40 to-purple-500/40 text-white border border-blue-400/50 shadow-lg'
                         : 'bg-transparent hover:bg-white/10 text-white/80 hover:text-white'
