@@ -75,7 +75,7 @@ export default function WorkspacePage() {
         />
 
         {/* 工作台主内容区域 */}
-        <main className="relative">
+        <main className="relative pt-20">
           <motion.div
             key={activeModule}
             initial={{ opacity: 0, y: 20 }}
