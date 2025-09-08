@@ -14,13 +14,15 @@ interface UnifiedBackgroundProps {
 
 export const UnifiedBackground: React.FC<UnifiedBackgroundProps> = ({ className = '' }) => {
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
+  const containerRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      if (typeof window !== 'undefined') {
-        // 修复：直接使用clientX/Y相对于视口计算，确保精确对齐
-        const x = (e.clientX / window.innerWidth) * 100;
-        const y = (e.clientY / window.innerHeight) * 100;
+      if (typeof window !== 'undefined' && containerRef.current) {
+        // 关键修复：使用容器的getBoundingClientRect获取精确坐标
+        const rect = containerRef.current.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
 
         setMousePosition({
           x: Math.max(0, Math.min(100, x)), // 确保在0-100范围内
