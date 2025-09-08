@@ -18,15 +18,20 @@ export const UnifiedBackground: React.FC<UnifiedBackgroundProps> = ({ className 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (typeof window !== 'undefined') {
+        // 优化鼠标位置计算精确度
+        const rect = document.documentElement.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / window.innerWidth) * 100;
+        const y = ((e.clientY - rect.top) / window.innerHeight) * 100;
+
         setMousePosition({
-          x: (e.clientX / window.innerWidth) * 100,
-          y: (e.clientY / window.innerHeight) * 100,
+          x: Math.max(0, Math.min(100, x)), // 确保在0-100范围内
+          y: Math.max(0, Math.min(100, y)), // 确保在0-100范围内
         });
       }
     };
 
     if (typeof window !== 'undefined') {
-      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
       return () => window.removeEventListener('mousemove', handleMouseMove);
     }
   }, []);
