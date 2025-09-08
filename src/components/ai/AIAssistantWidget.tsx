@@ -235,6 +235,8 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
             initial={{ opacity: 0, scale: 0.8, x: 20 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.8, x: 20 }}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
             className={`
               bg-black/80 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl
               ${isMinimized ? 'w-80 h-16' : 'w-96 h-[600px]'}
