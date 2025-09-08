@@ -95,8 +95,8 @@ export async function POST(request: NextRequest) {
       long: 4000
     };
 
-    // 初始化AI服务
-    const aiService = new AIService();
+    // 获取AI服务单例实例
+    const aiService = AIService.getInstance();
     
     // 调用DeepSeek原生API - 严格按照指令：保持原生回复质量
     const aiResponse = await aiService.generateText({
