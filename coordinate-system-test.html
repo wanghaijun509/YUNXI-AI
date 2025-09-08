@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坐标系统精确测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Consolas', monospace;
+            background: #0a0f1c;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        /* 模拟实际的组件结构 */
+        .modern-layout {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+        }
+        
+        .unified-background {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        
+        .background-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #0a0f1c 0%, #000510 100%);
+        }
+        
+        .mouse-light {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            transition: background 0.05s ease-out;
+        }
+        
+        .content-zone {
+            position: relative;
+            z-index: 30;
+            padding: 20px;
+        }
+        
+        /* 测试工具 */
+        .test-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .crosshair {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        
+        .crosshair::before,
+        .crosshair::after {
+            content: '';
+            position: absolute;
+            background: #ff0000;
+            box-shadow: 0 0 3px #ff0000;
+        }
+        
+        .crosshair::before {
+            width: 20px;
+            height: 2px;
+            left: 0;
+            top: 9px;
+        }
+        
+        .crosshair::after {
+            width: 2px;
+            height: 20px;
+            left: 9px;
+            top: 0;
+        }
+        
+        .light-center {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            box-shadow: 0 0 8px #00ff00;
+        }
+        
+        .debug-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 10000;
+            font-size: 12px;
+            line-height: 1.4;
+            max-width: 400px;
+        }
+        
+        .method-test {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .method-title {
+            color: #4FC3F7;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .coord-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .coord-label {
+            color: #ccc;
+        }
+        
+        .coord-value {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .offset-bad {
+            color: #F44336 !important;
+        }
+        
+        .offset-ok {
+            color: #FF9800 !important;
+        }
+        
+        .offset-good {
+            color: #4CAF50 !important;
+        }
+        
+        .test-button {
+            padding: 8px 16px;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            margin: 5px 5px 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .test-button:hover {
+            background: rgba(76, 175, 80, 0.4);
+        }
+        
+        .test-button.active {
+            background: rgba(76, 175, 80, 0.6);
+        }
+        
+        .best-method {
+            border: 2px solid #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 模拟实际组件结构 -->
+    <div class="modern-layout">
+        <div class="unified-background" id="backgroundContainer">
+            <div class="background-layer"></div>
+            <div class="mouse-light" id="mouseLight"></div>
+        </div>
+        
+        <div class="content-zone">
+            <h1 style="color: #4FC3F7; text-align: center; margin-top: 100px;">
+                坐标系统精确测试
+            </h1>
+            <p style="text-align: center; color: #ccc; margin-top: 20px;">
+                移动鼠标测试不同的坐标计算方法
+            </p>
+        </div>
+    </div>
+    
+    <!-- 测试覆盖层 -->
+    <div class="test-overlay">
+        <div class="crosshair" id="mouseCrosshair"></div>
+        <div class="light-center" id="lightCenter"></div>
+    </div>
+    
+    <!-- 调试面板 -->
+    <div class="debug-panel">
+        <h3 style="color: #4FC3F7; margin-bottom: 15px;">🎯 坐标计算方法测试</h3>
+        
+        <div class="method-test" id="method1">
+            <div class="method-title">方法1: 当前实现 (window坐标)</div>
+            <div class="coord-row">
+                <span class="coord-label">计算结果:</span>
+                <span class="coord-value" id="method1-calc">-</span>
+            </div>
+            <div class="coord-row">
+                <span class="coord-label">偏移距离:</span>
+                <span class="coord-value" id="method1-offset">-</span>
+            </div>
+        </div>
+        
+        <div class="method-test" id="method2">
+            <div class="method-title">方法2: 容器相对坐标</div>
+            <div class="coord-row">
+                <span class="coord-label">计算结果:</span>
+                <span class="coord-value" id="method2-calc">-</span>
+            </div>
+            <div class="coord-row">
+                <span class="coord-label">偏移距离:</span>
+                <span class="coord-value" id="method2-offset">-</span>
+            </div>
+        </div>
+        
+        <div class="method-test" id="method3">
+            <div class="method-title">方法3: getBoundingClientRect</div>
+            <div class="coord-row">
+                <span class="coord-label">计算结果:</span>
+                <span class="coord-value" id="method3-calc">-</span>
+            </div>
+            <div class="coord-row">
+                <span class="coord-label">偏移距离:</span>
+                <span class="coord-value" id="method3-offset">-</span>
+            </div>
+        </div>
+        
+        <div style="margin-top: 15px;">
+            <button class="test-button active" onclick="setActiveMethod(1)">使用方法1</button>
+            <button class="test-button" onclick="setActiveMethod(2)">使用方法2</button>
+            <button class="test-button" onclick="setActiveMethod(3)">使用方法3</button>
+        </div>
+        
+        <div style="margin-top: 15px; font-size: 11px; color: #ccc;">
+            <div>🔴 红色十字: 鼠标实际位置</div>
+            <div>🟢 绿色圆点: 光影计算位置</div>
+            <div>最佳方法将自动高亮显示</div>
+        </div>
+    </div>
+
+    <script>
+        let activeMethod = 1;
+        let mouseX = 0, mouseY = 0;
+        let backgroundContainer = document.getElementById('backgroundContainer');
+        let mouseLight = document.getElementById('mouseLight');
+        let mouseCrosshair = document.getElementById('mouseCrosshair');
+        let lightCenter = document.getElementById('lightCenter');
+        
+        // 三种不同的坐标计算方法
+        function calculateMethod1(e) {
+            // 当前实现：直接使用window坐标
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            return { x, y };
+        }
+        
+        function calculateMethod2(e) {
+            // 方法2：相对于背景容器
+            const rect = backgroundContainer.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            return { x, y };
+        }
+        
+        function calculateMethod3(e) {
+            // 方法3：使用document坐标
+            const rect = document.documentElement.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / document.documentElement.clientWidth) * 100;
+            const y = ((e.clientY - rect.top) / document.documentElement.clientHeight) * 100;
+            return { x, y };
+        }
+        
+        function calculateOffset(method, mouseX, mouseY) {
+            const lightX = (method.x / 100) * window.innerWidth;
+            const lightY = (method.y / 100) * window.innerHeight;
+            
+            return Math.sqrt(
+                Math.pow(mouseX - lightX, 2) + 
+                Math.pow(mouseY - lightY, 2)
+            );
+        }
+        
+        function updateDisplay(e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // 更新鼠标十字线位置
+            mouseCrosshair.style.left = mouseX + 'px';
+            mouseCrosshair.style.top = mouseY + 'px';
+            
+            // 计算三种方法的结果
+            const method1 = calculateMethod1(e);
+            const method2 = calculateMethod2(e);
+            const method3 = calculateMethod3(e);
+            
+            const offset1 = calculateOffset(method1, mouseX, mouseY);
+            const offset2 = calculateOffset(method2, mouseX, mouseY);
+            const offset3 = calculateOffset(method3, mouseX, mouseY);
+            
+            // 更新显示
+            updateMethodDisplay(1, method1, offset1);
+            updateMethodDisplay(2, method2, offset2);
+            updateMethodDisplay(3, method3, offset3);
+            
+            // 使用当前激活的方法更新光影
+            let activeMethodResult;
+            switch(activeMethod) {
+                case 1: activeMethodResult = method1; break;
+                case 2: activeMethodResult = method2; break;
+                case 3: activeMethodResult = method3; break;
+            }
+            
+            // 更新光影效果
+            mouseLight.style.background = `
+                radial-gradient(circle 300px at ${activeMethodResult.x}% ${activeMethodResult.y}%,
+                    rgba(255, 215, 0, 0.2) 0%,
+                    rgba(220, 20, 60, 0.15) 25%,
+                    rgba(138, 43, 226, 0.1) 50%,
+                    rgba(30, 144, 255, 0.08) 75%,
+                    transparent 100%)
+            `;
+            
+            // 更新光影中心指示器
+            const lightX = (activeMethodResult.x / 100) * window.innerWidth;
+            const lightY = (activeMethodResult.y / 100) * window.innerHeight;
+            lightCenter.style.left = lightX + 'px';
+            lightCenter.style.top = lightY + 'px';
+            
+            // 找出最佳方法（偏移最小）
+            const offsets = [offset1, offset2, offset3];
+            const bestMethodIndex = offsets.indexOf(Math.min(...offsets)) + 1;
+            
+            // 高亮最佳方法
+            for (let i = 1; i <= 3; i++) {
+                const methodEl = document.getElementById(`method${i}`);
+                if (i === bestMethodIndex) {
+                    methodEl.classList.add('best-method');
+                } else {
+                    methodEl.classList.remove('best-method');
+                }
+            }
+        }
+        
+        function updateMethodDisplay(methodNum, result, offset) {
+            const calcEl = document.getElementById(`method${methodNum}-calc`);
+            const offsetEl = document.getElementById(`method${methodNum}-offset`);
+            
+            calcEl.textContent = `(${result.x.toFixed(1)}%, ${result.y.toFixed(1)}%)`;
+            offsetEl.textContent = `${offset.toFixed(1)}px`;
+            
+            // 根据偏移距离设置颜色
+            if (offset < 3) {
+                offsetEl.className = 'coord-value offset-good';
+            } else if (offset < 10) {
+                offsetEl.className = 'coord-value offset-ok';
+            } else {
+                offsetEl.className = 'coord-value offset-bad';
+            }
+        }
+        
+        function setActiveMethod(method) {
+            activeMethod = method;
+            
+            // 更新按钮状态
+            document.querySelectorAll('.test-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.test-button')[method - 1].classList.add('active');
+        }
+        
+        // 事件监听
+        document.addEventListener('mousemove', updateDisplay);
+        
+        // 初始化
+        console.log('🎯 坐标系统精确测试已加载');
+        console.log('📍 移动鼠标查看不同计算方法的效果');
+        console.log('🔧 点击按钮切换不同的计算方法');
+        
+        // 输出容器信息用于调试
+        setTimeout(() => {
+            const rect = backgroundContainer.getBoundingClientRect();
+            console.log('📐 背景容器信息:');
+            console.log('位置:', rect.left, rect.top);
+            console.log('尺寸:', rect.width, rect.height);
+            console.log('窗口尺寸:', window.innerWidth, window.innerHeight);
+        }, 1000);
+    </script>
+</body>
+</html>
