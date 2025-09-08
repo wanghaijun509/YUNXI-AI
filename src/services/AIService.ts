@@ -243,12 +243,9 @@ export class AIService {
     try {
       console.log('🚀 调用DeepSeek原生API，严格禁止备用响应');
 
-      // 使用并发控制和6秒超时执行请求，确保8秒内完成
+      // 使用并发控制执行请求，依赖客户端超时
       const result = await this.executeWithConcurrencyControl(() =>
-        Promise.race([
-          this.executeGeneration(request, provider),
-          this.createTimeoutPromise(6000) // 6秒硬超时，为处理留出2秒缓冲
-        ])
+        this.executeGeneration(request, provider)
       );
 
       const responseTime = Date.now() - startTime;
