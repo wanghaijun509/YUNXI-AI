@@ -114,7 +114,7 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
 
           {/* 中间：工作台模块导航 - 自适应拉宽 */}
           <div className="flex-1 flex items-center justify-center mx-6">
-            <div className="flex items-center gap-2 bg-black/30 rounded-xl p-1 backdrop-blur-sm border border-white/10 flex-wrap justify-center">
+            <div className="flex items-center gap-8 flex-wrap justify-center">
               {/* 首页选项 */}
               <motion.button
                 onClick={handleGoHome}
