@@ -253,8 +253,8 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                             <button
                               key={model}
                               onClick={() => switchModel(model)}
-                              className={`w-full p-3 text-left hover:bg-gray-700 transition-colors first:rounded-t-lg last:rounded-b-lg ${
-                                isSelected ? 'bg-gray-700' : ''
+                              className={`w-full p-3 text-left hover:bg-gray-600 transition-colors first:rounded-t-lg last:rounded-b-lg ${
+                                isSelected ? 'bg-gray-600' : ''
                               }`}
                             >
                               <div className="flex items-start gap-3">
