@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作台导航栏结构调试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #0a0f1c;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .debug-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #4FC3F7;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .nav-demo {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .demo-title {
+            color: #4FC3F7;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        /* 当前导航栏样式 */
+        .current-nav {
+            position: relative;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .current-nav-content {
+            width: 100%;
+            padding: 16px 24px;
+        }
+        
+        .current-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .current-logo {
+            display: flex;
+            justify-content: flex-start;
+        }
+        
+        .current-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .current-nav-items {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 4px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .current-nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 14px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.8);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .current-nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .current-nav-item.active {
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.4), rgba(147, 51, 234, 0.4));
+            color: white;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .current-right {
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .current-decoration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6, #3b82f6);
+        }
+        
+        /* 优化后导航栏样式 */
+        .optimized-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+        }
+        
+        .optimized-nav-content {
+            width: 100%;
+            padding: 16px 24px;
+        }
+        
+        .optimized-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+        
+        .optimized-logo {
+            flex-shrink: 0;
+        }
+        
+        .optimized-center {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 20px;
+        }
+        
+        .optimized-nav-items {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 4px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .optimized-nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 16px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.8);
+            border: none;
+            cursor: pointer;
+            min-width: fit-content;
+        }
+        
+        .optimized-nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: scale(1.02);
+        }
+        
+        .optimized-nav-item.active {
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.4), rgba(147, 51, 234, 0.4));
+            color: white;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .optimized-right {
+            flex-shrink: 0;
+            width: 80px;
+        }
+        
+        .demo-content {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            text-align: center;
+            color: #ccc;
+        }
+        
+        .problem-list {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .solution-list {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .list-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .problem-title {
+            color: #F44336;
+        }
+        
+        .solution-title {
+            color: #4CAF50;
+        }
+        
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .list-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .problem-icon {
+            background: #F44336;
+            color: white;
+        }
+        
+        .solution-icon {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .code-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        
+        .code-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .code-before {
+            border-left: 4px solid #F44336;
+        }
+        
+        .code-before .code-title {
+            color: #F44336;
+        }
+        
+        .code-after {
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .code-after .code-title {
+            color: #4CAF50;
+        }
+        
+        .highlight {
+            color: #4FC3F7;
+            font-weight: bold;
+        }
+        
+        .comment {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <div class="header">
+            <h1>🔧 工作台导航栏结构调试</h1>
+            <p style="color: #ccc;">分析当前问题并展示优化方案</p>
+        </div>
+
+        <!-- 问题分析 -->
+        <div class="problem-list">
+            <div class="list-title problem-title">❌ 当前问题分析</div>
+            
+            <div class="list-item">
+                <div class="icon problem-icon">1</div>
+                <div>
+                    <strong>定位问题</strong>：使用 <code>relative</code> 定位，不是固定式导航栏
+                </div>
+            </div>
+            
+            <div class="list-item">
+                <div class="icon problem-icon">2</div>
+                <div>
+                    <strong>装饰线问题</strong>：底部有蓝紫色渐变装饰线，需要移除
+                </div>
+            </div>
+            
+            <div class="list-item">
+                <div class="icon problem-icon">3</div>
+                <div>
+                    <strong>布局问题</strong>：使用 <code>grid-cols-3</code> 限制了自适应拉宽
+                </div>
+            </div>
+            
+            <div class="list-item">
+                <div class="icon problem-icon">4</div>
+                <div>
+                    <strong>间距问题</strong>：导航项间距 <code>gap-1</code> (4px) 太小，空白区域多
+                </div>
+            </div>
+            
+            <div class="list-item">
+                <div class="icon problem-icon">5</div>
+                <div>
+                    <strong>字体问题</strong>：使用 <code>text-sm</code> (14px) 字体偏小
+                </div>
+            </div>
+        </div>
+
+        <!-- 解决方案 -->
+        <div class="solution-list">
+            <div class="list-title solution-title">✅ 优化解决方案</div>
+            
+            <div class="list-item">
+                <div class="icon solution-icon">1</div>
+                <div>
+                    <strong>固定定位</strong>：改为 <code>fixed top-0 left-0 right-0</code> 实现固定式导航栏
+                </div>
+            </div>
+            
+            <div class="list-item">
+                <div class="icon solution-icon">2</div>
+                <div>
+                    <strong>移除装饰线</strong>：删除底部蓝紫色渐变装饰线
+                </div>
+            </div>
+            
+            <div class="list-item">
+                <div class="icon solution-icon">3</div>
+                <div>
+                    <strong>弹性布局</strong>：改为 <code>flex justify-between</code> 实现自适应拉宽
+                </div>
+            </div>
+            
+            <div class="list-item">
+                <div class="icon solution-icon">4</div>
+                <div>
+                    <strong>优化间距</strong>：导航项间距改为 <code>gap-2</code> (8px)，减少空白区域
+                </div>
+            </div>
+            
+            <div class="list-item">
+                <div class="icon solution-icon">5</div>
+                <div>
+                    <strong>放大字体</strong>：字体改为 <code>text-base</code> (16px) 提升可读性
+                </div>
+            </div>
+        </div>
+
+        <!-- 对比演示 -->
+        <div class="comparison-grid">
+            <!-- 当前导航栏 -->
+            <div class="nav-demo">
+                <div class="demo-title">❌ 当前导航栏</div>
+                
+                <nav class="current-nav">
+                    <div class="current-nav-content">
+                        <div class="current-grid">
+                            <div class="current-logo">
+                                <div style="color: #4FC3F7; font-weight: bold;">云夕AI</div>
+                            </div>
+                            
+                            <div class="current-center">
+                                <div class="current-nav-items">
+                                    <button class="current-nav-item">首页</button>
+                                    <button class="current-nav-item active">创作指引</button>
+                                    <button class="current-nav-item">我的作品</button>
+                                    <button class="current-nav-item">流水式创作</button>
+                                    <button class="current-nav-item">仿写成篇</button>
+                                </div>
+                            </div>
+                            
+                            <div class="current-right">
+                                <div style="width: 80px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="current-decoration"></div>
+                </nav>
+                
+                <div class="demo-content">
+                    <p><strong>问题</strong>：relative定位、有装饰线、间距小、字体小</p>
+                </div>
+            </div>
+
+            <!-- 优化后导航栏 -->
+            <div class="nav-demo">
+                <div class="demo-title">✅ 优化后导航栏</div>
+                
+                <div style="position: relative; height: 80px; overflow: hidden;">
+                    <nav class="optimized-nav">
+                        <div class="optimized-nav-content">
+                            <div class="optimized-flex">
+                                <div class="optimized-logo">
+                                    <div style="color: #4FC3F7; font-weight: bold;">云夕AI</div>
+                                </div>
+                                
+                                <div class="optimized-center">
+                                    <div class="optimized-nav-items">
+                                        <button class="optimized-nav-item">首页</button>
+                                        <button class="optimized-nav-item active">创作指引</button>
+                                        <button class="optimized-nav-item">我的作品</button>
+                                        <button class="optimized-nav-item">流水式创作</button>
+                                        <button class="optimized-nav-item">仿写成篇</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="optimized-right"></div>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+                
+                <div class="demo-content">
+                    <p><strong>优化</strong>：fixed定位、无装饰线、间距适中、字体放大</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 代码对比 -->
+        <div class="code-comparison">
+            <div class="code-block code-before">
+                <div class="code-title">修复前代码</div>
+                <pre><code><span class="comment">// 问题：relative定位，不是固定式</span>
+&lt;nav className="<span class="highlight">relative</span> w-full bg-black/20 backdrop-blur-xl border-b border-white/10"&gt;
+  &lt;div className="w-full px-6 py-4"&gt;
+    <span class="comment">// 问题：grid布局限制自适应</span>
+    &lt;div className="<span class="highlight">grid grid-cols-3</span> items-center w-full"&gt;
+      &lt;div className="flex items-center <span class="highlight">gap-1</span>"&gt;
+        <span class="comment">// 问题：字体太小</span>
+        &lt;button className="... <span class="highlight">text-sm</span>"&gt;
+          {item.label}
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  <span class="comment">// 问题：底部装饰线</span>
+  &lt;motion.div className="absolute bottom-0 left-0 h-0.5 <span class="highlight">bg-gradient-to-r from-blue-500 via-purple-500 to-blue-500</span>" /&gt;
+&lt;/nav&gt;</code></pre>
+            </div>
+            
+            <div class="code-block code-after">
+                <div class="code-title">修复后代码</div>
+                <pre><code><span class="comment">// 解决：fixed定位，实现固定式导航栏</span>
+&lt;nav className="<span class="highlight">fixed top-0 left-0 right-0</span> w-full bg-black/20 backdrop-blur-xl <span class="highlight">z-50</span>"&gt;
+  &lt;div className="w-full px-6 py-4"&gt;
+    <span class="comment">// 解决：flex布局，支持自适应拉宽</span>
+    &lt;div className="<span class="highlight">flex items-center justify-between</span> w-full"&gt;
+      &lt;div className="flex items-center <span class="highlight">gap-2</span>"&gt;
+        <span class="comment">// 解决：字体放大</span>
+        &lt;button className="... <span class="highlight">text-base</span>"&gt;
+          {item.label}
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  <span class="comment">// 解决：移除装饰线</span>
+&lt;/nav&gt;</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('🔧 工作台导航栏结构调试工具已加载');
+        console.log('📋 发现的主要问题：');
+        console.log('   1. relative定位 → 需要改为fixed');
+        console.log('   2. 底部装饰线 → 需要移除');
+        console.log('   3. grid布局 → 需要改为flex');
+        console.log('   4. gap-1间距 → 需要改为gap-2');
+        console.log('   5. text-sm字体 → 需要改为text-base');
+        console.log('✅ 优化方案已在右侧演示');
+    </script>
+</body>
+</html>
