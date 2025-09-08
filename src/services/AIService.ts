@@ -65,6 +65,7 @@ export interface AIServiceConfig {
 
 @Injectable()
 export class AIService {
+  private static instance: AIService | null = null;
   private deepseekClient?: OpenAI;
   private openaiClient?: OpenAI;
   private config: AIServiceConfig;
@@ -74,18 +75,61 @@ export class AIService {
   private requestQueue: Array<() => Promise<any>> = [];
   private activeRequests = 0;
   private readonly MAX_CONCURRENT_REQUESTS = 3; // 最大并发请求数
+  private isInitialized = false;
+  private initializationPromise: Promise<void> | null = null;
 
-  constructor() {
-    // 尝试获取环境服务
-    try {
-      this.environmentService = container.resolve<IEnvironmentService>(SERVICE_IDENTIFIERS.ENVIRONMENT_SERVICE);
-    } catch {
-      this.environmentService = null;
+  private constructor() {
+    // 私有构造函数，防止直接实例化
+  }
+
+  /**
+   * 获取单例实例
+   */
+  public static getInstance(): AIService {
+    if (!AIService.instance) {
+      AIService.instance = new AIService();
+    }
+    return AIService.instance;
+  }
+
+  /**
+   * 确保服务已初始化
+   */
+  private async ensureInitialized(): Promise<void> {
+    if (this.isInitialized) {
+      return;
     }
 
-    this.config = this.loadConfig();
-    this.initializeClients();
-    this.warmupConnections(); // 预热连接
+    if (this.initializationPromise) {
+      return this.initializationPromise;
+    }
+
+    this.initializationPromise = this.initialize();
+    return this.initializationPromise;
+  }
+
+  /**
+   * 初始化服务
+   */
+  private async initialize(): Promise<void> {
+    try {
+      // 尝试获取环境服务
+      try {
+        this.environmentService = container.resolve<IEnvironmentService>(SERVICE_IDENTIFIERS.ENVIRONMENT_SERVICE);
+      } catch {
+        this.environmentService = null;
+      }
+
+      this.config = this.loadConfig();
+      await this.initializeClients();
+      await this.warmupConnections(); // 等待预热完成
+
+      this.isInitialized = true;
+      console.log('✅ AI服务单例初始化完成');
+    } catch (error) {
+      console.error('❌ AI服务初始化失败:', error);
+      throw error;
+    }
   }
 
   /**
