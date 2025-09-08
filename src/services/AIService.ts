@@ -224,6 +224,9 @@ export class AIService {
    * 生成文本内容（优先使用DeepSeek API，备用高质量响应）
    */
   async generateText(request: AIRequest): Promise<AIResponse> {
+    // 确保服务已初始化
+    await this.ensureInitialized();
+
     const startTime = Date.now();
     const provider = request.provider || this.config.defaultProvider;
 
