@@ -18,20 +18,23 @@ export const EnhancedBackground: React.FC<EnhancedBackgroundProps> = ({ classNam
   const {} = useTheme(); // 保留hook调用但不使用返回值
   const browserService = useBrowserService();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const containerRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleMouseMove = (e: Event) => {
       const mouseEvent = e as MouseEvent;
-      const windowSize = browserService.getWindowSize();
 
-      // 修复：直接使用clientX/Y相对于视口计算，确保精确对齐
-      const x = (mouseEvent.clientX / windowSize.width) * 100;
-      const y = (mouseEvent.clientY / windowSize.height) * 100;
+      if (containerRef.current) {
+        // 关键修复：使用容器的getBoundingClientRect获取精确坐标
+        const rect = containerRef.current.getBoundingClientRect();
+        const x = ((mouseEvent.clientX - rect.left) / rect.width) * 100;
+        const y = ((mouseEvent.clientY - rect.top) / rect.height) * 100;
 
-      setMousePosition({
-        x: Math.max(0, Math.min(100, x)), // 确保在0-100范围内
-        y: Math.max(0, Math.min(100, y)), // 确保在0-100范围内
-      });
+        setMousePosition({
+          x: Math.max(0, Math.min(100, x)), // 确保在0-100范围内
+          y: Math.max(0, Math.min(100, y)), // 确保在0-100范围内
+        });
+      }
     };
 
     browserService.addEventListener('mousemove', handleMouseMove);
