@@ -43,6 +43,7 @@ export const EnhancedBackground: React.FC<EnhancedBackgroundProps> = ({ classNam
 
   return (
     <div
+      ref={containerRef}
       className={`fixed inset-0 enhanced-background ${className}`}
       style={{
         zIndex: -10,
