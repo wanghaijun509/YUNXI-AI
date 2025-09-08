@@ -130,18 +130,18 @@ export const useTheme = () => {
   const [displayMode, setDisplayMode] = useState<DisplayMode>('light');
   const [brightness, setBrightness] = useState<number>(100);
 
-  // 检测设备亮度
+  // 检测设备亮度 - 优化：减少暗淡模式的触发
   const detectBrightness = useCallback(() => {
     const detectedBrightness = getBrightness();
     setBrightness(detectedBrightness);
 
-    // 智能响应：亮度<30%时开启低饱和模式
-    if (detectedBrightness < 30) {
-      setColorMode('low-saturation');
-    } else if (detectedBrightness < 60) {
-      setColorMode('dark');
+    // 优化智能响应：提高阈值，减少暗淡效果
+    if (detectedBrightness < 70) {
+      setColorMode('light'); // 保持明亮模式，不启用低饱和度
+    } else if (detectedBrightness < 85) {
+      setColorMode('light'); // 保持明亮模式，不启用暗黑模式
     } else {
-      setColorMode('light');
+      setColorMode('light'); // 始终保持明亮模式
     }
   }, []);
 
