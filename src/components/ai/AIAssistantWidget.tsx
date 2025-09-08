@@ -35,6 +35,24 @@ interface AIAssistantWidgetProps {
   className?: string;
 }
 
+// 模型配置信息
+const modelConfigs = {
+  [DeepSeekModel.V3]: {
+    name: 'DeepSeek V3',
+    description: '通用对话模型',
+    icon: Sparkles,
+    color: 'blue',
+    features: ['快速响应', '通用对话', '创意写作']
+  },
+  [DeepSeekModel.R1]: {
+    name: 'DeepSeek R1',
+    description: '推理专用模型',
+    icon: Zap,
+    color: 'purple',
+    features: ['深度推理', '逻辑分析', '复杂问题']
+  }
+};
+
 export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
   className = ''
 }) => {
