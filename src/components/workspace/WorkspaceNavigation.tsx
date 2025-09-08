@@ -196,9 +196,8 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
           </div>
 
           {/* 右侧：占位区域，保持布局平衡 */}
-          <div className="flex justify-end">
+          <div className="flex-shrink-0 w-20">
             {/* 可以在这里添加其他功能按钮，如设置、用户头像等 */}
-            <div className="w-20"></div>
           </div>
         </div>
       </div>
