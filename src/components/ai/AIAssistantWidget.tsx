@@ -2,16 +2,18 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  MessageCircle, 
-  Send, 
-  Minimize2, 
-  Maximize2, 
-  Bot, 
+import {
+  MessageCircle,
+  Send,
+  Minimize2,
+  Maximize2,
+  Bot,
   User,
   Loader2,
   Sparkles,
-  Zap
+  Zap,
+  ChevronDown,
+  Check
 } from 'lucide-react';
 import { AIProvider, DeepSeekModel } from '@/services/AIService';
 
