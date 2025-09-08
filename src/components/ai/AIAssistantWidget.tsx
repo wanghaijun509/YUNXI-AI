@@ -73,7 +73,9 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [currentModel, setCurrentModel] = useState<DeepSeekModel>(DeepSeekModel.V3);
   const [showModelDropdown, setShowModelDropdown] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // 自动滚动到最新消息
   useEffect(() => {
