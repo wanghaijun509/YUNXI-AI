@@ -81,20 +81,36 @@ export const UnifiedBackground: React.FC<UnifiedBackgroundProps> = ({ className 
         }}
       />
 
-      {/* 交互式光晕层 - 跟随鼠标 */}
+      {/* 交互式光晕层 - 跟随鼠标 - 增强版 */}
       <motion.div
         className="absolute inset-0 w-full h-full"
         style={{
           background: `
-            radial-gradient(circle 400px at ${mousePosition.x}% ${mousePosition.y}%,
-              rgba(255, 215, 0, 0.08) 0%,
-              rgba(220, 20, 60, 0.06) 25%,
-              rgba(138, 43, 226, 0.04) 50%,
-              rgba(30, 144, 255, 0.03) 75%,
+            radial-gradient(circle 500px at ${mousePosition.x}% ${mousePosition.y}%,
+              rgba(255, 215, 0, 0.15) 0%,
+              rgba(220, 20, 60, 0.12) 20%,
+              rgba(138, 43, 226, 0.10) 40%,
+              rgba(30, 144, 255, 0.08) 60%,
+              rgba(255, 255, 255, 0.05) 80%,
               transparent 100%)
           `,
         }}
-        transition={{ type: 'spring', stiffness: 50, damping: 30 }}
+        transition={{ type: 'spring', stiffness: 60, damping: 25 }}
+      />
+
+      {/* 额外的精确光影层 - 更小范围的高亮效果 */}
+      <motion.div
+        className="absolute inset-0 w-full h-full"
+        style={{
+          background: `
+            radial-gradient(circle 200px at ${mousePosition.x}% ${mousePosition.y}%,
+              rgba(255, 255, 255, 0.12) 0%,
+              rgba(255, 215, 0, 0.08) 30%,
+              rgba(220, 20, 60, 0.06) 60%,
+              transparent 100%)
+          `,
+        }}
+        transition={{ type: 'spring', stiffness: 80, damping: 20 }}
       />
 
       {/* 高端几何网格层 - 四色科技感 */}
