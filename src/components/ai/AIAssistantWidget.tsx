@@ -446,6 +446,8 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
           console.log('🔄 设置新状态:', newState);
           setIsOpen(newState);
         }}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         className="
           relative w-16 h-16 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500
           rounded-full shadow-xl hover:shadow-2xl
