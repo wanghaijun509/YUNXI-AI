@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精确对齐测试 - 云夕AI平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #0a0f1c;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            cursor: none;
+        }
+        
+        .test-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* 模拟UnifiedBackground的结构 */
+        .unified-background {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        
+        .main-background {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #0a0f1c 0%, #000510 100%),
+                        linear-gradient(135deg, #0d1421 0%, #000000 100%);
+        }
+        
+        .mouse-light-large {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            transition: background 0.05s ease-out;
+        }
+        
+        .mouse-light-precise {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            transition: background 0.05s ease-out;
+        }
+        
+        /* 测试辅助元素 */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 1000;
+            transform: translate(-50%, -50%);
+        }
+        
+        .cursor-cross {
+            position: absolute;
+            inset: 0;
+        }
+        
+        .cursor-cross::before,
+        .cursor-cross::after {
+            content: '';
+            position: absolute;
+            background: #ff0000;
+            box-shadow: 0 0 3px #ff0000;
+        }
+        
+        .cursor-cross::before {
+            width: 20px;
+            height: 2px;
+            left: 0;
+            top: 9px;
+        }
+        
+        .cursor-cross::after {
+            width: 2px;
+            height: 20px;
+            left: 9px;
+            top: 0;
+        }
+        
+        .light-indicator {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 8px #00ff00;
+        }
+        
+        .info-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-family: 'Consolas', monospace;
+            z-index: 1001;
+            min-width: 300px;
+        }
+        
+        .status-good { color: #4CAF50; }
+        .status-ok { color: #FF9800; }
+        .status-bad { color: #F44336; }
+        
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 998;
+            opacity: 0.1;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .toggle-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1001;
+        }
+        
+        .toggle-button {
+            display: block;
+            width: 100%;
+            padding: 8px 12px;
+            margin: 3px 0;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-button:hover {
+            background: rgba(76, 175, 80, 0.4);
+        }
+        
+        .toggle-button.active {
+            background: rgba(76, 175, 80, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <!-- 模拟UnifiedBackground结构 -->
+        <div class="unified-background">
+            <div class="main-background"></div>
+            <div class="mouse-light-large" id="mouseLightLarge"></div>
+            <div class="mouse-light-precise" id="mouseLightPrecise"></div>
+        </div>
+        
+        <!-- 网格覆盖层 -->
+        <div class="grid-overlay" id="gridOverlay"></div>
+        
+        <!-- 自定义鼠标指针 -->
+        <div class="custom-cursor" id="customCursor">
+            <div class="cursor-cross"></div>
+        </div>
+        
+        <!-- 光影中心指示器 -->
+        <div class="light-indicator" id="lightIndicator"></div>
+    </div>
+    
+    <!-- 信息面板 -->
+    <div class="info-panel">
+        <h3 style="color: #4FC3F7; margin-bottom: 15px;">🎯 精确对齐测试</h3>
+        <div style="margin-bottom: 10px;">
+            <div>鼠标坐标: <span id="mouseCoords">-</span></div>
+            <div>光影坐标: <span id="lightCoords">-</span></div>
+            <div>偏移距离: <span id="offsetDistance" class="status-good">0.0px</span></div>
+            <div>对齐状态: <span id="alignmentStatus" class="status-good">完美</span></div>
+        </div>
+        <div style="font-size: 11px; color: #ccc; line-height: 1.4;">
+            <div>🔴 红色十字：鼠标实际位置</div>
+            <div>🟢 绿色圆点：光影中心位置</div>
+            <div>📏 偏移 &lt;3px：完美对齐</div>
+            <div>📏 偏移 3-10px：良好对齐</div>
+            <div>📏 偏移 &gt;10px：需要调整</div>
+        </div>
+    </div>
+    
+    <!-- 切换面板 -->
+    <div class="toggle-panel">
+        <h4 style="color: #4FC3F7; margin-bottom: 10px; font-size: 14px;">显示选项</h4>
+        <button class="toggle-button active" onclick="toggleGrid()">网格线</button>
+        <button class="toggle-button active" onclick="toggleLargeLight()">大范围光影</button>
+        <button class="toggle-button active" onclick="togglePreciseLight()">精确光影</button>
+    </div>
+
+    <script>
+        let mouseX = 0, mouseY = 0;
+        let lightX = 0, lightY = 0;
+        let showGrid = true;
+        let showLargeLight = true;
+        let showPreciseLight = true;
+        
+        const customCursor = document.getElementById('customCursor');
+        const lightIndicator = document.getElementById('lightIndicator');
+        const mouseLightLarge = document.getElementById('mouseLightLarge');
+        const mouseLightPrecise = document.getElementById('mouseLightPrecise');
+        const gridOverlay = document.getElementById('gridOverlay');
+        
+        const mouseCoordsSpan = document.getElementById('mouseCoords');
+        const lightCoordsSpan = document.getElementById('lightCoords');
+        const offsetDistanceSpan = document.getElementById('offsetDistance');
+        const alignmentStatusSpan = document.getElementById('alignmentStatus');
+        
+        function updateMousePosition(e) {
+            // 记录鼠标实际位置
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // 使用修复后的计算方法
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            
+            // 计算光影实际像素位置
+            lightX = (x / 100) * window.innerWidth;
+            lightY = (y / 100) * window.innerHeight;
+            
+            // 更新自定义鼠标位置
+            customCursor.style.left = mouseX + 'px';
+            customCursor.style.top = mouseY + 'px';
+            
+            // 更新光影指示器位置
+            lightIndicator.style.left = lightX + 'px';
+            lightIndicator.style.top = lightY + 'px';
+            
+            // 更新光影效果
+            if (showLargeLight) {
+                mouseLightLarge.style.background = `
+                    radial-gradient(circle 500px at ${x}% ${y}%,
+                        rgba(255, 215, 0, 0.15) 0%,
+                        rgba(220, 20, 60, 0.12) 20%,
+                        rgba(138, 43, 226, 0.10) 40%,
+                        rgba(30, 144, 255, 0.08) 60%,
+                        rgba(255, 255, 255, 0.05) 80%,
+                        transparent 100%)
+                `;
+            }
+            
+            if (showPreciseLight) {
+                mouseLightPrecise.style.background = `
+                    radial-gradient(circle 200px at ${x}% ${y}%,
+                        rgba(255, 255, 255, 0.12) 0%,
+                        rgba(255, 215, 0, 0.08) 30%,
+                        rgba(220, 20, 60, 0.06) 60%,
+                        transparent 100%)
+                `;
+            }
+            
+            // 计算偏移距离
+            const offsetDistance = Math.sqrt(
+                Math.pow(mouseX - lightX, 2) + Math.pow(mouseY - lightY, 2)
+            );
+            
+            // 更新信息显示
+            mouseCoordsSpan.textContent = `(${mouseX.toFixed(0)}, ${mouseY.toFixed(0)})`;
+            lightCoordsSpan.textContent = `(${lightX.toFixed(1)}, ${lightY.toFixed(1)})`;
+            offsetDistanceSpan.textContent = `${offsetDistance.toFixed(1)}px`;
+            
+            // 更新对齐状态
+            let status, className;
+            if (offsetDistance < 3) {
+                status = '完美对齐';
+                className = 'status-good';
+            } else if (offsetDistance < 10) {
+                status = '良好对齐';
+                className = 'status-ok';
+            } else {
+                status = '需要调整';
+                className = 'status-bad';
+            }
+            
+            offsetDistanceSpan.className = className;
+            alignmentStatusSpan.textContent = status;
+            alignmentStatusSpan.className = className;
+        }
+        
+        function toggleGrid() {
+            showGrid = !showGrid;
+            gridOverlay.style.display = showGrid ? 'block' : 'none';
+            event.target.classList.toggle('active');
+        }
+        
+        function toggleLargeLight() {
+            showLargeLight = !showLargeLight;
+            if (!showLargeLight) {
+                mouseLightLarge.style.background = 'transparent';
+            }
+            event.target.classList.toggle('active');
+        }
+        
+        function togglePreciseLight() {
+            showPreciseLight = !showPreciseLight;
+            if (!showPreciseLight) {
+                mouseLightPrecise.style.background = 'transparent';
+            }
+            event.target.classList.toggle('active');
+        }
+        
+        // 事件监听
+        document.addEventListener('mousemove', updateMousePosition);
+        
+        // 初始化
+        console.log('🎯 精确对齐测试页面已加载');
+        console.log('📍 移动鼠标观察红色十字线和绿色圆点的对齐情况');
+        console.log('🎛️ 使用右侧面板切换显示选项');
+    </script>
+</body>
+</html>
