@@ -262,29 +262,15 @@ export class AIService {
       };
     } catch (error) {
       const responseTime = Date.now() - startTime;
-
-      // 严格按照指令：6秒超时直接返回错误，禁止任何备选回复
-      if (error instanceof Error && error.message.includes('请求超时')) {
-        console.error('❌ DeepSeek API 6秒超时，严格按照指令不使用任何备选回复');
-
-        return {
-          content: '',
-          provider,
-          model: request.model || this.config.defaultModel,
-          responseTime,
-          error: `DeepSeek API响应超时，请重新发送消息`
-        };
-      }
-
       console.error('❌ DeepSeek API调用失败:', error);
 
-      // 其他错误直接返回错误信息
+      // 统一错误处理，不使用任何备选回复
       return {
         content: '',
         provider,
         model: request.model || this.config.defaultModel,
         responseTime,
-        error: `DeepSeek API调用失败: ${error instanceof Error ? error.message : '未知错误'}`
+        error: `DeepSeek API调用失败，请重新发送消息`
       };
     }
   }
