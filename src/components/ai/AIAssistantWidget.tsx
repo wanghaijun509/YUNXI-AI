@@ -172,6 +172,33 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
   };
 
   /**
+   * 鼠标悬停处理
+   */
+  const handleMouseEnter = () => {
+    setIsHovering(true);
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+    if (!isOpen) {
+      setIsOpen(true);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovering(false);
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+    hoverTimeoutRef.current = setTimeout(() => {
+      if (!isHovering) {
+        setIsOpen(false);
+        setShowModelDropdown(false);
+      }
+    }, 1000); // 1秒延时
+  };
+
+  /**
    * 切换模型
    */
   const switchModel = (model: DeepSeekModel) => {
