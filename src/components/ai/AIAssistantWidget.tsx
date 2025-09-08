@@ -205,32 +205,80 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
               </div>
               
               <div className="flex items-center gap-2">
-                {/* 模型切换 */}
-                <div className="flex bg-white/5 rounded-lg p-1">
+                {/* 模型选择下拉菜单 */}
+                <div className="relative">
                   <button
-                    onClick={() => switchModel(DeepSeekModel.V3)}
-                    className={`
-                      px-2 py-1 text-xs rounded transition-colors
-                      ${currentModel === DeepSeekModel.V3 
-                        ? 'bg-blue-500 text-white' 
-                        : 'text-gray-300 hover:text-white'
-                      }
-                    `}
+                    onClick={() => setShowModelDropdown(!showModelDropdown)}
+                    className="flex items-center gap-2 bg-white/5 hover:bg-white/10 rounded-lg px-3 py-1.5 text-xs transition-colors"
                   >
-                    V3
+                    <div className={`w-2 h-2 rounded-full ${
+                      modelConfigs[currentModel].color === 'blue' ? 'bg-blue-400' : 'bg-purple-400'
+                    }`} />
+                    <span className="text-white">{modelConfigs[currentModel].name}</span>
+                    <ChevronDown className={`w-3 h-3 text-gray-300 transition-transform ${
+                      showModelDropdown ? 'rotate-180' : ''
+                    }`} />
                   </button>
-                  <button
-                    onClick={() => switchModel(DeepSeekModel.R1)}
-                    className={`
-                      px-2 py-1 text-xs rounded transition-colors
-                      ${currentModel === DeepSeekModel.R1 
-                        ? 'bg-purple-500 text-white' 
-                        : 'text-gray-300 hover:text-white'
-                      }
-                    `}
-                  >
-                    R1
-                  </button>
+
+                  {/* 下拉菜单 */}
+                  <AnimatePresence>
+                    {showModelDropdown && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute top-full right-0 mt-2 w-64 bg-gray-800 border border-gray-700 rounded-lg shadow-xl z-50"
+                      >
+                        {Object.entries(modelConfigs).map(([modelKey, config]) => {
+                          const model = modelKey as DeepSeekModel;
+                          const IconComponent = config.icon;
+                          const isSelected = model === currentModel;
+
+                          return (
+                            <button
+                              key={model}
+                              onClick={() => switchModel(model)}
+                              className={`w-full p-3 text-left hover:bg-gray-700 transition-colors first:rounded-t-lg last:rounded-b-lg ${
+                                isSelected ? 'bg-gray-700' : ''
+                              }`}
+                            >
+                              <div className="flex items-start gap-3">
+                                <div className={`p-1.5 rounded-lg ${
+                                  config.color === 'blue' ? 'bg-blue-500/20' : 'bg-purple-500/20'
+                                }`}>
+                                  <IconComponent className={`w-4 h-4 ${
+                                    config.color === 'blue' ? 'text-blue-400' : 'text-purple-400'
+                                  }`} />
+                                </div>
+                                <div className="flex-1">
+                                  <div className="flex items-center gap-2">
+                                    <h4 className="text-white font-medium text-sm">{config.name}</h4>
+                                    {isSelected && <Check className="w-3 h-3 text-green-400" />}
+                                  </div>
+                                  <p className="text-gray-400 text-xs mt-0.5">{config.description}</p>
+                                  <div className="flex flex-wrap gap-1 mt-2">
+                                    {config.features.map((feature, index) => (
+                                      <span
+                                        key={index}
+                                        className={`px-1.5 py-0.5 text-xs rounded ${
+                                          config.color === 'blue'
+                                            ? 'bg-blue-500/10 text-blue-300'
+                                            : 'bg-purple-500/10 text-purple-300'
+                                        }`}
+                                      >
+                                        {feature}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
                 
                 <button
