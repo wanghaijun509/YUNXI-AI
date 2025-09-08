@@ -122,7 +122,7 @@ export async function POST(request: NextRequest) {
  */
 export async function GET() {
   try {
-    const aiService = new AIService();
+    const aiService = AIService.getInstance();
     const health = await aiService.checkHealth();
     const models = aiService.getAvailableModels();
 
