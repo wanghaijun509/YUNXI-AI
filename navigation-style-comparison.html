@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导航栏样式对比分析</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #0a0f1c;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .comparison-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #4FC3F7;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .nav-demo {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .demo-title {
+            color: #4FC3F7;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        /* 主页导航栏样式 */
+        .homepage-nav {
+            position: relative;
+            width: 100%;
+            background: transparent;
+            transition: all 0.3s;
+        }
+        
+        .homepage-nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .homepage-nav-content {
+            width: 100%;
+            padding: 0 16px;
+        }
+        
+        .homepage-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .homepage-logo {
+            flex-shrink: 0;
+            color: #4FC3F7;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .homepage-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .homepage-menu-item {
+            position: relative;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-shadow: 0 0 8px rgba(22, 93, 255, 0.8), 0 0 16px rgba(22, 93, 255, 0.6);
+        }
+        
+        .homepage-menu-item:hover {
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .homepage-menu-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+        
+        .homepage-actions {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .homepage-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .homepage-login {
+            color: rgba(255, 255, 255, 0.9);
+            background: transparent;
+        }
+        
+        .homepage-login:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .homepage-register {
+            color: white;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+        
+        .homepage-register:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 工作台导航栏样式 */
+        .workspace-nav {
+            position: relative;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .workspace-nav-content {
+            width: 100%;
+            padding: 16px 24px;
+        }
+        
+        .workspace-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+        
+        .workspace-logo {
+            flex-shrink: 0;
+            color: #4FC3F7;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .workspace-center {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 24px;
+        }
+        
+        .workspace-nav-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 4px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .workspace-nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 16px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.8);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .workspace-nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: scale(1.02);
+        }
+        
+        .workspace-nav-item.active {
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.4), rgba(147, 51, 234, 0.4));
+            color: white;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .workspace-right {
+            flex-shrink: 0;
+            width: 80px;
+        }
+        
+        .difference-table {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .table-title {
+            color: #4FC3F7;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            color: #4FC3F7;
+            font-weight: bold;
+        }
+        
+        .property {
+            color: #FFC107;
+            font-weight: 500;
+        }
+        
+        .homepage-value {
+            color: #4CAF50;
+        }
+        
+        .workspace-value {
+            color: #FF9800;
+        }
+        
+        .difference {
+            color: #F44336;
+            font-weight: bold;
+        }
+        
+        .same {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .problem-list {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .problem-title {
+            color: #F44336;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .problem-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .problem-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #F44336;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .solution-list {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+        }
+        
+        .solution-title {
+            color: #4CAF50;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .solution-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .solution-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4CAF50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="comparison-container">
+        <div class="header">
+            <h1>🔍 导航栏样式对比分析</h1>
+            <p style="color: #ccc;">详细对比主页与工作台导航栏的样式差异</p>
+        </div>
+
+        <!-- 视觉对比 -->
+        <div class="comparison-grid">
+            <!-- 主页导航栏 -->
+            <div class="nav-demo">
+                <div class="demo-title">🏠 主页导航栏</div>
+                
+                <nav class="homepage-nav">
+                    <div class="homepage-nav-content">
+                        <div class="homepage-flex">
+                            <div class="homepage-logo">云夕AI</div>
+                            
+                            <div class="homepage-menu">
+                                <button class="homepage-menu-item active">创作工具</button>
+                                <button class="homepage-menu-item">创作指南</button>
+                                <button class="homepage-menu-item">作品展示</button>
+                                <button class="homepage-menu-item">创作社区</button>
+                            </div>
+                            
+                            <div class="homepage-actions">
+                                <button class="homepage-btn homepage-login">登录</button>
+                                <button class="homepage-btn homepage-register">免费注册</button>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(76, 175, 80, 0.1); border-radius: 8px; font-size: 12px; color: #4CAF50;">
+                    ✅ 特点：透明背景、无边框、简洁布局
+                </div>
+            </div>
+
+            <!-- 工作台导航栏 -->
+            <div class="nav-demo">
+                <div class="demo-title">💼 工作台导航栏</div>
+                
+                <nav class="workspace-nav">
+                    <div class="workspace-nav-content">
+                        <div class="workspace-flex">
+                            <div class="workspace-logo">云夕AI</div>
+                            
+                            <div class="workspace-center">
+                                <div class="workspace-nav-container">
+                                    <button class="workspace-nav-item">首页</button>
+                                    <button class="workspace-nav-item active">创作指引</button>
+                                    <button class="workspace-nav-item">我的作品</button>
+                                    <button class="workspace-nav-item">流水式创作</button>
+                                </div>
+                            </div>
+                            
+                            <div class="workspace-right"></div>
+                        </div>
+                    </div>
+                </nav>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(244, 67, 54, 0.1); border-radius: 8px; font-size: 12px; color: #F44336;">
+                    ❌ 问题：有边框容器、背景不透明、样式不一致
+                </div>
+            </div>
+        </div>
+
+        <!-- 详细差异表格 -->
+        <div class="difference-table">
+            <div class="table-title">📊 样式属性详细对比</div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>样式属性</th>
+                        <th>主页导航栏</th>
+                        <th>工作台导航栏</th>
+                        <th>差异状态</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="property">背景样式</td>
+                        <td class="homepage-value">bg-transparent (透明)</td>
+                        <td class="workspace-value">bg-black/20 (半透明黑)</td>
+                        <td class="difference">不一致</td>
+                    </tr>
+                    <tr>
+                        <td class="property">导航容器</td>
+                        <td class="homepage-value">无额外容器</td>
+                        <td class="workspace-value">bg-black/30 rounded-xl border</td>
+                        <td class="difference">不一致</td>
+                    </tr>
+                    <tr>
+                        <td class="property">边框处理</td>
+                        <td class="homepage-value">无可见边框</td>
+                        <td class="workspace-value">border border-white/10</td>
+                        <td class="difference">不一致</td>
+                    </tr>
+                    <tr>
+                        <td class="property">布局方式</td>
+                        <td class="homepage-value">flex justify-between</td>
+                        <td class="workspace-value">flex justify-between</td>
+                        <td class="same">一致</td>
+                    </tr>
+                    <tr>
+                        <td class="property">导航项间距</td>
+                        <td class="homepage-value">space-x-8 (32px)</td>
+                        <td class="workspace-value">gap-2 (8px)</td>
+                        <td class="difference">不一致</td>
+                    </tr>
+                    <tr>
+                        <td class="property">字体大小</td>
+                        <td class="homepage-value">text-sm (14px)</td>
+                        <td class="workspace-value">text-base (16px)</td>
+                        <td class="difference">不一致</td>
+                    </tr>
+                    <tr>
+                        <td class="property">文字阴影</td>
+                        <td class="homepage-value">复杂文字阴影效果</td>
+                        <td class="workspace-value">无文字阴影</td>
+                        <td class="difference">不一致</td>
+                    </tr>
+                    <tr>
+                        <td class="property">活跃指示器</td>
+                        <td class="homepage-value">底部渐变下划线</td>
+                        <td class="workspace-value">背景渐变 + 边框</td>
+                        <td class="difference">不一致</td>
+                    </tr>
+                    <tr>
+                        <td class="property">悬停效果</td>
+                        <td class="homepage-value">translateY(-1px)</td>
+                        <td class="workspace-value">scale(1.02)</td>
+                        <td class="difference">不一致</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 问题分析 -->
+        <div class="problem-list">
+            <div class="problem-title">❌ 发现的主要问题</div>
+            
+            <div class="problem-item">
+                <div class="problem-icon">1</div>
+                <div>
+                    <strong>背景不一致</strong>：主页使用透明背景，工作台使用半透明黑色背景
+                </div>
+            </div>
+            
+            <div class="problem-item">
+                <div class="problem-icon">2</div>
+                <div>
+                    <strong>容器边框</strong>：工作台导航项有明显的容器边框，主页没有
+                </div>
+            </div>
+            
+            <div class="problem-item">
+                <div class="problem-icon">3</div>
+                <div>
+                    <strong>文字效果</strong>：主页有复杂的文字阴影效果，工作台没有
+                </div>
+            </div>
+            
+            <div class="problem-item">
+                <div class="problem-icon">4</div>
+                <div>
+                    <strong>活跃指示器</strong>：两者使用不同的活跃状态指示方式
+                </div>
+            </div>
+            
+            <div class="problem-item">
+                <div class="problem-icon">5</div>
+                <div>
+                    <strong>间距差异</strong>：导航项间距相差4倍（32px vs 8px）
+                </div>
+            </div>
+        </div>
+
+        <!-- 解决方案 -->
+        <div class="solution-list">
+            <div class="solution-title">✅ 统一样式解决方案</div>
+            
+            <div class="solution-item">
+                <div class="solution-icon">1</div>
+                <div>
+                    <strong>统一背景</strong>：工作台导航栏改为透明背景，与主页一致
+                </div>
+            </div>
+            
+            <div class="solution-item">
+                <div class="solution-icon">2</div>
+                <div>
+                    <strong>移除边框</strong>：删除工作台导航项的容器边框和背景
+                </div>
+            </div>
+            
+            <div class="solution-item">
+                <div class="solution-icon">3</div>
+                <div>
+                    <strong>添加文字阴影</strong>：为工作台导航项添加与主页一致的文字阴影
+                </div>
+            </div>
+            
+            <div class="solution-item">
+                <div class="solution-icon">4</div>
+                <div>
+                    <strong>统一指示器</strong>：工作台使用与主页一致的底部下划线指示器
+                </div>
+            </div>
+            
+            <div class="solution-item">
+                <div class="solution-icon">5</div>
+                <div>
+                    <strong>保持独立</strong>：确保两个组件完全独立，无修改联动关联
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('🔍 导航栏样式对比分析已加载');
+        console.log('📋 主要差异：');
+        console.log('   1. 背景样式：transparent vs bg-black/20');
+        console.log('   2. 容器边框：无 vs border border-white/10');
+        console.log('   3. 文字阴影：有 vs 无');
+        console.log('   4. 活跃指示器：下划线 vs 背景渐变');
+        console.log('   5. 导航间距：32px vs 8px');
+        console.log('✅ 需要统一为主页样式');
+    </script>
+</body>
+</html>
