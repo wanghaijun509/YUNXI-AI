@@ -133,24 +133,26 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
                     1px 1px 1px rgba(0, 0, 0, 0.7)
                   `,
                 }}
-                whileHover={{ scale: 1.02 }}
+                whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
                 title="返回首页"
               >
-                {/* 活跃指示器 */}
+                <Home size={14} />
+                <span>首页</span>
+
+                {/* 动态下划线 - 与主页一致 */}
                 {activeModule === 'home' && (
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg"
-                    layoutId="activeWorkspaceTab"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                    className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600"
+                    layoutId="activeWorkspaceIndicator"
+                    initial={{ width: 0 }}
+                    animate={{ width: '100%' }}
+                    transition={{ duration: 0.2 }}
                   />
                 )}
-
-                <Home size={14} className="relative z-10" />
-                <span className="relative z-10">首页</span>
               </motion.button>
 
               {/* 工作台模块选项 */}
