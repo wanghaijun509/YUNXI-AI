@@ -203,13 +203,7 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
         </div>
       </div>
 
-      {/* 底部装饰线 */}
-      <motion.div
-        className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 via-purple-500 to-blue-500"
-        initial={{ width: 0 }}
-        animate={{ width: '100%' }}
-        transition={{ duration: 1, delay: 0.5 }}
-      />
+
     </nav>
   );
 };
