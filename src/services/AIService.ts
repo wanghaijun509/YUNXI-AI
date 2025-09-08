@@ -158,7 +158,7 @@ export class AIService {
   /**
    * 初始化AI客户端 - 优化连接速度
    */
-  private initializeClients(): void {
+  private async initializeClients(): Promise<void> {
     try {
       // 初始化DeepSeek客户端 - 优化配置
       if (this.config.deepseekApiKey) {
