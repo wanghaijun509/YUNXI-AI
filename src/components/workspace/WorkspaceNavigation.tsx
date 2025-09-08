@@ -100,10 +100,10 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
   return (
     <nav className="fixed top-0 left-0 right-0 w-full bg-black/20 backdrop-blur-xl border-b border-white/10 z-50">
       <div className="w-full px-6 py-4">
-        {/* 三栏布局：左侧LOGO，中间导航选项，右侧首页按钮 */}
-        <div className="grid grid-cols-3 items-center w-full">
+        {/* 弹性布局：左侧LOGO，中间导航选项自适应拉宽，右侧占位 */}
+        <div className="flex items-center justify-between w-full">
           {/* 左侧：平台LOGO */}
-          <div className="flex justify-start">
+          <div className="flex-shrink-0">
             <div
               onClick={handleGoHome}
               className="cursor-pointer"
@@ -112,9 +112,9 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
             </div>
           </div>
 
-          {/* 中间：工作台模块导航 - 自适应居中 */}
-          <div className="flex items-center justify-center">
-            <div className="flex items-center gap-1 bg-black/30 rounded-xl p-1 backdrop-blur-sm border border-white/10">
+          {/* 中间：工作台模块导航 - 自适应拉宽 */}
+          <div className="flex-1 flex items-center justify-center mx-6">
+            <div className="flex items-center gap-2 bg-black/30 rounded-xl p-1 backdrop-blur-sm border border-white/10 flex-wrap justify-center">
               {/* 首页选项 */}
               <motion.button
                 onClick={handleGoHome}
