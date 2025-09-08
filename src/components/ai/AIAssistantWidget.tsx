@@ -96,6 +96,15 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
     };
   }, [showModelDropdown]);
 
+  // 清理定时器
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+      }
+    };
+  }, []);
+
   /**
    * 发送消息到AI
    */
