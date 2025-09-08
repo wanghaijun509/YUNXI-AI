@@ -63,8 +63,8 @@ export async function POST(request: NextRequest) {
       fullPrompt = [...context, message].join('\n\n');
     }
 
-    // 初始化AI服务
-    const aiService = new AIService();
+    // 获取AI服务单例实例
+    const aiService = AIService.getInstance();
     
     // 调用DeepSeek原生API - 严格按照指令：无系统提示词，直接使用原生回复
     const aiResponse = await aiService.generateText({
