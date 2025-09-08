@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { AIService, AIProvider, DeepSeekModel } from '@/services/AIService';
+import { AIService, AIProvider, DeepSeekModel, MODEL_CONFIGS } from '@/services/AIService';
 
 /**
  * 云夕AI平台 - 现代化AI聊天API路由
