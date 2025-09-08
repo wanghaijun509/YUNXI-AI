@@ -162,7 +162,7 @@ export class AIService {
     try {
       // 初始化DeepSeek客户端 - 优化配置
       if (this.config.deepseekApiKey) {
-        // 创建持久连接的DeepSeek客户端
+        // 创建优化的DeepSeek客户端
         this.deepseekClient = new OpenAI({
           apiKey: this.config.deepseekApiKey,
           baseURL: this.config.deepseekBaseUrl,
@@ -172,9 +172,7 @@ export class AIService {
             'User-Agent': 'Yunxi-AI-Platform/1.0',
             'Accept': 'application/json',
             'Content-Type': 'application/json',
-            'Connection': 'keep-alive', // 启用连接复用
             'Accept-Encoding': 'gzip, deflate, br', // 启用压缩
-            'Keep-Alive': 'timeout=60, max=100', // 保持连接60秒，最多100个请求
           },
         });
         console.log('✅ DeepSeek客户端初始化成功 (8秒超时)');
