@@ -159,15 +159,19 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
    * 切换模型
    */
   const switchModel = (model: DeepSeekModel) => {
+    if (model === currentModel) return;
+
     setCurrentModel(model);
-    
+    setShowModelDropdown(false);
+
+    const config = modelConfigs[model];
     const switchMessage: Message = {
       id: Date.now().toString(),
-      content: `已切换到 ${model === DeepSeekModel.V3 ? 'DeepSeek V3' : 'DeepSeek R1'} 模型`,
+      content: `已切换到 ${config.name} (${config.description})`,
       role: 'assistant',
       timestamp: new Date()
     };
-    
+
     setMessages(prev => [...prev, switchMessage]);
   };
 
