@@ -98,7 +98,7 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
   };
 
   return (
-    <nav className="relative w-full bg-black/20 backdrop-blur-xl border-b border-white/10">
+    <nav className="fixed top-0 left-0 right-0 w-full bg-black/20 backdrop-blur-xl border-b border-white/10 z-50">
       <div className="w-full px-6 py-4">
         {/* 三栏布局：左侧LOGO，中间导航选项，右侧首页按钮 */}
         <div className="grid grid-cols-3 items-center w-full">
