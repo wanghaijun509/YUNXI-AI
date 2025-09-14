@@ -40,11 +40,11 @@ export async function GET(request: NextRequest) {
   try {
     // 检查配置
     const apiConfigured = !!(aiConfig.deepseek.apiKey && aiConfig.deepseek.baseUrl);
-    
+
     // 初始化AI服务（不进行实际API调用）
-    const aiService = new AIService();
+    const aiService = AIService.getInstance();
     const availableModels = aiService.getAvailableModels();
-    
+
     // 构建状态响应
     const statusResponse: AIStatusResponse = {
       status: apiConfigured ? 'ready' : 'configured',
@@ -53,23 +53,23 @@ export async function GET(request: NextRequest) {
         provider: aiConfig.defaults.provider,
         model: aiConfig.defaults.model,
         apiConfigured,
-        baseUrl: aiConfig.deepseek.baseUrl
+        baseUrl: aiConfig.deepseek.baseUrl,
       },
       models: {
         available: availableModels.deepseek || [],
-        default: aiConfig.defaults.model
+        default: aiConfig.defaults.model,
       },
       performance: {
         timeout: aiConfig.performance.timeout,
         maxRetries: aiConfig.performance.maxRetries,
-        targetResponseTime: aiConfig.performance.targetResponseTime
+        targetResponseTime: aiConfig.performance.targetResponseTime,
       },
       features: {
         chatSupport: true,
         writingSupport: true,
         multiModel: true,
-        fastResponse: true
-      }
+        fastResponse: true,
+      },
     };
 
     // 设置响应头
@@ -79,14 +79,13 @@ export async function GET(request: NextRequest) {
     headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
 
     return NextResponse.json(statusResponse, { headers });
-
   } catch (error) {
     console.error('AI服务状态检查错误:', error);
-    
+
     const errorResponse = {
       status: 'error',
       error: error instanceof Error ? error.message : '未知错误',
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     };
 
     return NextResponse.json(errorResponse, { status: 500 });
@@ -102,8 +101,8 @@ export async function POST(request: NextRequest) {
     const { testMessage = 'Hello' } = body;
 
     // 初始化AI服务
-    const aiService = new AIService();
-    
+    const aiService = AIService.getInstance();
+
     // 进行快速测试
     const startTime = Date.now();
     const testResponse = await aiService.generateText({
@@ -112,17 +111,20 @@ export async function POST(request: NextRequest) {
       model: DeepSeekModel.V3,
       maxTokens: 10,
       temperature: 0.1,
-      timeout: 3000
+      timeout: 3000,
     });
     const responseTime = Date.now() - startTime;
 
     if (testResponse.error) {
-      return NextResponse.json({
-        status: 'error',
-        error: testResponse.error,
-        responseTime,
-        timestamp: new Date().toISOString()
-      }, { status: 503 });
+      return NextResponse.json(
+        {
+          status: 'error',
+          error: testResponse.error,
+          responseTime,
+          timestamp: new Date().toISOString(),
+        },
+        { status: 503 }
+      );
     }
 
     return NextResponse.json({
@@ -131,18 +133,20 @@ export async function POST(request: NextRequest) {
       testResponse: {
         content: testResponse.content,
         model: testResponse.model,
-        responseTime: testResponse.responseTime
+        responseTime: testResponse.responseTime,
       },
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
-
   } catch (error) {
     console.error('AI服务连接测试失败:', error);
-    
-    return NextResponse.json({
-      status: 'error',
-      error: error instanceof Error ? error.message : '连接测试失败',
-      timestamp: new Date().toISOString()
-    }, { status: 500 });
+
+    return NextResponse.json(
+      {
+        status: 'error',
+        error: error instanceof Error ? error.message : '连接测试失败',
+        timestamp: new Date().toISOString(),
+      },
+      { status: 500 }
+    );
   }
 }

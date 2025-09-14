@@ -34,14 +34,14 @@ import {
   Heart,
 } from 'lucide-react';
 
-import { 
-  writingGuideModuleConfig, 
-  GUIDE_CATEGORIES, 
-  LEARNING_PATHS, 
-  FEATURED_ARTICLES, 
+import {
+  writingGuideModuleConfig,
+  GUIDE_CATEGORIES,
+  LEARNING_PATHS,
+  FEATURED_ARTICLES,
   WRITING_TIPS,
   DIFFICULTY_LEVELS,
-  EXPERT_AUTHORS 
+  EXPERT_AUTHORS,
 } from './WritingGuideConfig';
 import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 import { GuideCategory, LearningDifficulty } from './types';
@@ -49,20 +49,20 @@ import { UnifiedBackground } from '@/components/UnifiedBackground';
 
 // 分类卡片组件
 const CategoryCard: React.FC<{
-  category: typeof GUIDE_CATEGORIES[0];
+  category: (typeof GUIDE_CATEGORIES)[0];
   onSelect: (categoryId: GuideCategory) => void;
 }> = ({ category, onSelect }) => {
   const getIcon = (iconName: string) => {
     const icons: Record<string, React.ElementType> = {
       'book-open': BookOpen,
-      'map': Map,
-      'users': Users,
+      map: Map,
+      users: Users,
       'message-square': MessageSquare,
-      'image': Image,
-      'feather': Feather,
-      'layers': Layers,
-      'upload': Upload,
-      'cpu': Cpu,
+      image: Image,
+      feather: Feather,
+      layers: Layers,
+      upload: Upload,
+      cpu: Cpu,
     };
     return icons[iconName] || BookOpen;
   };
@@ -76,22 +76,20 @@ const CategoryCard: React.FC<{
       onClick={() => onSelect(category.id)}
       className="p-6 glass-morphism rounded-xl border border-white/20 cursor-pointer hover:border-purple-400/50 transition-all duration-300 shadow-sm hover:shadow-lg bg-white/10 backdrop-blur-xl"
     >
-      <div className={`w-12 h-12 bg-${category.color}-100 dark:bg-${category.color}-900/30 rounded-lg flex items-center justify-center mb-4`}>
+      <div
+        className={`w-12 h-12 bg-${category.color}-100 dark:bg-${category.color}-900/30 rounded-lg flex items-center justify-center mb-4`}
+      >
         <Icon className={`w-6 h-6 text-${category.color}-600 dark:text-${category.color}-400`} />
       </div>
-      <h3 className="text-lg font-semibold text-white mb-2">
-        {category.name}
-      </h3>
-      <p className="text-sm text-white/80">
-        {category.description}
-      </p>
+      <h3 className="text-lg font-semibold text-white mb-2">{category.name}</h3>
+      <p className="text-sm text-white/80">{category.description}</p>
     </motion.div>
   );
 };
 
 // 学习路径卡片组件
 const LearningPathCard: React.FC<{
-  path: typeof LEARNING_PATHS[0];
+  path: (typeof LEARNING_PATHS)[0];
   onEnroll: (pathId: string) => void;
 }> = ({ path, onEnroll }) => {
   const getDifficultyColor = (difficulty: LearningDifficulty) => {
@@ -114,14 +112,12 @@ const LearningPathCard: React.FC<{
       {/* 路径头部 */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1">
-          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            {path.title}
-          </h3>
-          <p className="text-gray-600 dark:text-gray-300 text-sm mb-3">
-            {path.description}
-          </p>
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{path.title}</h3>
+          <p className="text-gray-600 dark:text-gray-300 text-sm mb-3">{path.description}</p>
         </div>
-        <div className={`px-3 py-1 bg-${difficultyColor}-100 dark:bg-${difficultyColor}-900/30 text-${difficultyColor}-700 dark:text-${difficultyColor}-300 text-xs font-medium rounded-full`}>
+        <div
+          className={`px-3 py-1 bg-${difficultyColor}-100 dark:bg-${difficultyColor}-900/30 text-${difficultyColor}-700 dark:text-${difficultyColor}-300 text-xs font-medium rounded-full`}
+        >
           {path.difficulty}
         </div>
       </div>
@@ -129,9 +125,7 @@ const LearningPathCard: React.FC<{
       {/* 路径统计 */}
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="text-center">
-          <div className="text-2xl font-bold text-gray-900 dark:text-white">
-            {path.moduleCount}
-          </div>
+          <div className="text-2xl font-bold text-gray-900 dark:text-white">{path.moduleCount}</div>
           <div className="text-xs text-gray-500 dark:text-gray-400">模块</div>
         </div>
         <div className="text-center">
@@ -166,7 +160,7 @@ const LearningPathCard: React.FC<{
           <span>{path.completionRate}%</span>
         </div>
         <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-          <div 
+          <div
             className="bg-blue-500 h-2 rounded-full transition-all duration-300"
             style={{ width: `${path.completionRate}%` }}
           />
@@ -207,7 +201,7 @@ const LearningPathCard: React.FC<{
 
 // 精选文章卡片组件
 const FeaturedArticleCard: React.FC<{
-  article: typeof FEATURED_ARTICLES[0];
+  article: (typeof FEATURED_ARTICLES)[0];
   onRead: (articleId: string) => void;
 }> = ({ article, onRead }) => (
   <motion.div
@@ -241,9 +235,7 @@ const FeaturedArticleCard: React.FC<{
       </div>
     </div>
     <div className="flex items-center justify-between">
-      <span className="text-xs text-gray-500 dark:text-gray-400">
-        by {article.author}
-      </span>
+      <span className="text-xs text-gray-500 dark:text-gray-400">by {article.author}</span>
       <div className="flex flex-wrap gap-1">
         {article.tags.slice(0, 2).map((tag, index) => (
           <span
@@ -260,7 +252,7 @@ const FeaturedArticleCard: React.FC<{
 
 // 写作技巧卡片组件
 const WritingTipCard: React.FC<{
-  tip: typeof WRITING_TIPS[0];
+  tip: (typeof WRITING_TIPS)[0];
 }> = ({ tip }) => (
   <motion.div
     whileHover={{ scale: 1.02 }}
@@ -271,12 +263,8 @@ const WritingTipCard: React.FC<{
         <Lightbulb className="w-4 h-4 text-white" />
       </div>
       <div className="flex-1">
-        <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
-          {tip.title}
-        </h4>
-        <p className="text-xs text-gray-600 dark:text-gray-300 mb-2">
-          {tip.content}
-        </p>
+        <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">{tip.title}</h4>
+        <p className="text-xs text-gray-600 dark:text-gray-300 mb-2">{tip.content}</p>
         {tip.examples.length > 0 && (
           <div className="text-xs text-gray-500 dark:text-gray-400">
             <span className="font-medium">示例：</span>
@@ -351,7 +339,7 @@ export const WritingGuideModule: React.FC = () => {
               type="text"
               placeholder="搜索写作指南、技巧、教程..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={e => setSearchQuery(e.target.value)}
               className="w-full pl-12 pr-4 py-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
             />
           </div>
@@ -377,10 +365,7 @@ export const WritingGuideModule: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <CategoryCard
-                  category={category}
-                  onSelect={handleCategorySelect}
-                />
+                <CategoryCard category={category} onSelect={handleCategorySelect} />
               </motion.div>
             ))}
           </div>
@@ -395,9 +380,7 @@ export const WritingGuideModule: React.FC = () => {
           className="mb-16"
         >
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-              推荐学习路径
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white">推荐学习路径</h3>
             <motion.button
               whileHover={{ scale: 1.05 }}
               className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-medium flex items-center space-x-1"
@@ -415,10 +398,7 @@ export const WritingGuideModule: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <LearningPathCard
-                  path={path}
-                  onEnroll={handlePathEnroll}
-                />
+                <LearningPathCard path={path} onEnroll={handlePathEnroll} />
               </motion.div>
             ))}
           </div>
@@ -434,9 +414,7 @@ export const WritingGuideModule: React.FC = () => {
             viewport={{ once: true }}
             className="lg:col-span-2"
           >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-              精选文章
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">精选文章</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {FEATURED_ARTICLES.slice(0, 4).map((article, index) => (
                 <motion.div
@@ -446,10 +424,7 @@ export const WritingGuideModule: React.FC = () => {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <FeaturedArticleCard
-                    article={article}
-                    onRead={handleArticleRead}
-                  />
+                  <FeaturedArticleCard article={article} onRead={handleArticleRead} />
                 </motion.div>
               ))}
             </div>
@@ -462,9 +437,7 @@ export const WritingGuideModule: React.FC = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-              每日技巧
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">每日技巧</h3>
             <div className="space-y-4">
               {WRITING_TIPS.slice(0, 4).map((tip, index) => (
                 <motion.div
@@ -498,8 +471,4 @@ export const writingGuideModule = {
 };
 
 // 应用严格隔离装饰器
-export default withStrictIsolation(
-  WritingGuideModule,
-  'writing-guide',
-  '创作指南模块'
-);
+export default withStrictIsolation(WritingGuideModule, 'writing-guide', '创作指南模块');

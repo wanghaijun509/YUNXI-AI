@@ -14,7 +14,7 @@ enum LoadingStatus {
   LOADING = 'loading',
   LOADED = 'loaded',
   ERROR = 'error',
-  TIMEOUT = 'timeout'
+  TIMEOUT = 'timeout',
 }
 
 // 模块加载配置接口
@@ -103,7 +103,7 @@ class ModuleLazyLoadManager {
   /**
    * 加载模块组件
    */
-  private async loadModuleComponent(moduleId: ModuleId): Promise<ComponentType<any>> {
+  async loadModuleComponent(moduleId: ModuleId): Promise<ComponentType<any>> {
     const startTime = performance.now();
 
     try {
@@ -147,15 +147,15 @@ class ModuleLazyLoadManager {
         payload: {
           moduleId,
           loadTime,
-          timestamp: new Date()
-        }
+          timestamp: new Date(),
+        },
       });
 
       return moduleComponent;
     } catch (error) {
       // 记录加载错误
       this.updateLoadStats(moduleId, performance.now() - startTime, true);
-      
+
       // 发送加载错误事件
       moduleEventBus.emit(EventType.MODULE_ERROR, {
         sourceModule: moduleId,
@@ -164,8 +164,8 @@ class ModuleLazyLoadManager {
         payload: {
           moduleId,
           error: error instanceof Error ? error.message : String(error),
-          timestamp: new Date()
-        }
+          timestamp: new Date(),
+        },
       });
 
       throw error;
@@ -177,7 +177,7 @@ class ModuleLazyLoadManager {
    */
   private updateLoadStats(moduleId: ModuleId, loadTime: number, isError: boolean) {
     let stats = this.loadStats.get(moduleId);
-    
+
     if (!stats) {
       stats = {
         moduleId,
@@ -186,19 +186,20 @@ class ModuleLazyLoadManager {
         lastLoadTime: new Date(),
         totalLoads: 0,
         errorCount: 0,
-        averageLoadTime: 0
+        averageLoadTime: 0,
       };
       this.loadStats.set(moduleId, stats);
     }
 
     stats.lastLoadTime = new Date();
     stats.totalLoads++;
-    
+
     if (isError) {
       stats.errorCount++;
     } else {
       stats.loadTime = loadTime;
-      stats.averageLoadTime = (stats.averageLoadTime * (stats.totalLoads - 1) + loadTime) / stats.totalLoads;
+      stats.averageLoadTime =
+        (stats.averageLoadTime * (stats.totalLoads - 1) + loadTime) / stats.totalLoads;
     }
 
     // 更新模块健康状态
@@ -206,7 +207,7 @@ class ModuleLazyLoadManager {
     if (health) {
       health.performance.loadTime = loadTime;
       health.lastCheck = new Date();
-      
+
       if (isError) {
         health.errorCount++;
         health.status = ModuleStatus.ERROR;
@@ -263,7 +264,7 @@ const DefaultLoadingComponent: React.FC = () => (
   <div className="module-loading">
     <div className="loading-spinner"></div>
     <p>模块加载中...</p>
-    
+
     <style jsx>{`
       .module-loading {
         display: flex;
@@ -279,15 +280,19 @@ const DefaultLoadingComponent: React.FC = () => (
         width: 40px;
         height: 40px;
         border: 4px solid rgba(255, 255, 255, 0.3);
-        border-top: 4px solid #4CAF50;
+        border-top: 4px solid #4caf50;
         border-radius: 50%;
         animation: spin 1s linear infinite;
         margin-bottom: 1rem;
       }
 
       @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
       }
 
       .module-loading p {
@@ -313,7 +318,7 @@ export const ModuleLazyLoader: React.FC<ModuleLoadConfig> = ({
   onLoadStart,
   onLoadSuccess,
   onLoadError,
-  onLoadTimeout
+  onLoadTimeout,
 }) => {
   const [loadingStatus, setLoadingStatus] = useState<LoadingStatus>(LoadingStatus.IDLE);
   const [retryCount, setRetryCount] = useState(0);
@@ -346,7 +351,7 @@ export const ModuleLazyLoader: React.FC<ModuleLoadConfig> = ({
 
       try {
         const moduleComponent = await moduleLazyLoadManager.loadModuleComponent(moduleId);
-        
+
         if (!isCancelled) {
           clearTimeout(timeoutId);
           setLazyComponent(() => moduleComponent);
@@ -361,12 +366,15 @@ export const ModuleLazyLoader: React.FC<ModuleLoadConfig> = ({
 
           // 自动重试
           if (retryCount < retryAttempts) {
-            setTimeout(() => {
-              if (!isCancelled) {
-                setRetryCount(prev => prev + 1);
-                loadModule();
-              }
-            }, retryDelay * Math.pow(2, retryCount)); // 指数退避
+            setTimeout(
+              () => {
+                if (!isCancelled) {
+                  setRetryCount(prev => prev + 1);
+                  loadModule();
+                }
+              },
+              retryDelay * Math.pow(2, retryCount)
+            ); // 指数退避
           }
         }
       }
@@ -389,19 +397,22 @@ export const ModuleLazyLoader: React.FC<ModuleLoadConfig> = ({
 
   // 渲染错误状态
   if (loadingStatus === LoadingStatus.ERROR || loadingStatus === LoadingStatus.TIMEOUT) {
-    const errorMessage = loadingStatus === LoadingStatus.TIMEOUT 
-      ? `模块 ${moduleName} 加载超时`
-      : `模块 ${moduleName} 加载失败`;
+    const errorMessage =
+      loadingStatus === LoadingStatus.TIMEOUT
+        ? `模块 ${moduleName} 加载超时`
+        : `模块 ${moduleName} 加载失败`;
 
     return (
       <div className="module-load-error">
         <div className="error-content">
           <div className="error-icon">⚠️</div>
           <h3>{errorMessage}</h3>
-          <p>重试次数: {retryCount}/{retryAttempts}</p>
-          
+          <p>
+            重试次数: {retryCount}/{retryAttempts}
+          </p>
+
           {retryCount >= retryAttempts && (
-            <button 
+            <button
               onClick={() => {
                 setRetryCount(0);
                 setLoadingStatus(LoadingStatus.IDLE);
@@ -448,7 +459,7 @@ export const ModuleLazyLoader: React.FC<ModuleLoadConfig> = ({
 
           .retry-button {
             padding: 0.5rem 1rem;
-            background: #4CAF50;
+            background: #4caf50;
             color: white;
             border: none;
             border-radius: 6px;
@@ -470,7 +481,7 @@ export const ModuleLazyLoader: React.FC<ModuleLoadConfig> = ({
       <ModuleErrorBoundary
         moduleId={moduleId}
         moduleName={moduleName}
-        fallbackComponent={fallbackComponent}
+        fallbackComponent={fallbackComponent ? React.createElement(fallbackComponent) : undefined}
         enableRetry={true}
         maxRetries={3}
         retryDelay={1000}

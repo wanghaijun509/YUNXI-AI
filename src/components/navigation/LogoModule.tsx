@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { SafeEnhancedLogo } from '../SafeEnhancedLogo';
+import StaticLogo from '../StaticLogo';
 
 interface LogoModuleProps {
   className?: string;
@@ -22,25 +22,23 @@ export const LogoModule: React.FC<LogoModuleProps> = ({ className = '' }) => {
       transition={{ duration: 0.6, ease: 'easeOut' }}
       style={{ marginLeft: 0, paddingLeft: 0 }}
     >
-      {/* 桌面端安全增强LOGO - 固定light变体 */}
+      {/* 桌面端静态LOGO - 固定light变体 */}
       <div className="hidden md:block">
-        <SafeEnhancedLogo
+        <StaticLogo
           size="medium"
           variant="light"
           showIcon={true}
           showSubtitle={true}
-          animated={true}
         />
       </div>
 
-      {/* 移动端安全增强LOGO - 固定light变体 */}
+      {/* 移动端静态LOGO - 固定light变体 */}
       <div className="block md:hidden">
-        <SafeEnhancedLogo
+        <StaticLogo
           size="small"
           variant="light"
           showIcon={true}
           showSubtitle={true}
-          animated={true}
         />
       </div>
     </motion.div>

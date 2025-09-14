@@ -11,14 +11,14 @@ export const formatDate = (date: Date): string => {
   return date.toLocaleDateString('zh-CN', {
     year: 'numeric',
     month: 'long',
-    day: 'numeric'
+    day: 'numeric',
   });
 };
 
 export const formatTime = (date: Date): string => {
   return date.toLocaleTimeString('zh-CN', {
     hour: '2-digit',
-    minute: '2-digit'
+    minute: '2-digit',
   });
 };
 
@@ -37,7 +37,7 @@ export const capitalizeFirst = (text: string): string => {
 };
 
 export const kebabToCamel = (str: string): string => {
-  return str.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
+  return str.replace(/-([a-z])/g, g => g[1].toUpperCase());
 };
 
 export const camelToKebab = (str: string): string => {
@@ -58,14 +58,17 @@ export const uniqueBy = <T>(array: T[], key: keyof T): T[] => {
 };
 
 export const groupBy = <T>(array: T[], key: keyof T): Record<string, T[]> => {
-  return array.reduce((groups, item) => {
-    const value = String(item[key]);
-    if (!groups[value]) {
-      groups[value] = [];
-    }
-    groups[value].push(item);
-    return groups;
-  }, {} as Record<string, T[]>);
+  return array.reduce(
+    (groups, item) => {
+      const value = String(item[key]);
+      if (!groups[value]) {
+        groups[value] = [];
+      }
+      groups[value].push(item);
+      return groups;
+    },
+    {} as Record<string, T[]>
+  );
 };
 
 // 对象工具
@@ -85,19 +88,13 @@ export const deepClone = <T>(obj: T): T => {
   return obj;
 };
 
-export const omit = <T extends object, K extends keyof T>(
-  obj: T,
-  keys: K[]
-): Omit<T, K> => {
+export const omit = <T extends object, K extends keyof T>(obj: T, keys: K[]): Omit<T, K> => {
   const result = { ...obj };
   keys.forEach(key => delete result[key]);
   return result;
 };
 
-export const pick = <T extends object, K extends keyof T>(
-  obj: T,
-  keys: K[]
-): Pick<T, K> => {
+export const pick = <T extends object, K extends keyof T>(obj: T, keys: K[]): Pick<T, K> => {
   const result = {} as Pick<T, K>;
   keys.forEach(key => {
     if (key in obj) {
@@ -148,7 +145,7 @@ export const throttle = <T extends (...args: any[]) => any>(
     if (!inThrottle) {
       func(...args);
       inThrottle = true;
-      setTimeout(() => inThrottle = false, limit);
+      setTimeout(() => (inThrottle = false), limit);
     }
   };
 };
@@ -197,14 +194,11 @@ export const safeLocalStorage = {
     } catch {
       return false;
     }
-  }
+  },
 };
 
 // 错误处理工具
-export const safeExecute = async <T>(
-  fn: () => Promise<T>,
-  fallback: T
-): Promise<T> => {
+export const safeExecute = async <T>(fn: () => Promise<T>, fallback: T): Promise<T> => {
   try {
     return await fn();
   } catch (error) {
@@ -219,7 +213,7 @@ export const retry = async <T>(
   delay: number = 1000
 ): Promise<T> => {
   let lastError: Error;
-  
+
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       return await fn();
@@ -230,6 +224,6 @@ export const retry = async <T>(
       }
     }
   }
-  
+
   throw lastError!;
 };

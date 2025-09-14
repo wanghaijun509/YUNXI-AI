@@ -8,17 +8,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import { 
-  Home, 
-  BookOpen, 
-  FileText, 
-  Zap, 
-  Copy, 
-  PenTool, 
-  Settings, 
-  Library, 
-  TrendingUp, 
-  Lightbulb 
+import {
+  Home,
+  BookOpen,
+  FileText,
+  Zap,
+  Copy,
+  PenTool,
+  Settings,
+  Library,
+  TrendingUp,
+  Lightbulb,
 } from 'lucide-react';
 import { WorkspaceLogo } from './WorkspaceLogo';
 import type { WorkspaceModule } from '@/app/workspace/page';
@@ -34,61 +34,61 @@ const navigationItems = [
     id: 'creation-guide' as WorkspaceModule,
     label: '创作指引',
     icon: BookOpen,
-    description: '新手指导和创作技巧'
+    description: '新手指导和创作技巧',
   },
   {
     id: 'my-works' as WorkspaceModule,
     label: '我的作品',
     icon: FileText,
-    description: '管理和编辑您的作品'
+    description: '管理和编辑您的作品',
   },
   {
     id: 'streamline-creation' as WorkspaceModule,
     label: '流水式创作小说',
     icon: Zap,
-    description: '高效的流水式创作流程'
+    description: '高效的流水式创作流程',
   },
   {
     id: 'imitation-writing' as WorkspaceModule,
     label: '仿写一键成篇',
     icon: Copy,
-    description: '基于范文的智能仿写'
+    description: '基于范文的智能仿写',
   },
   {
     id: 'ai-short-story' as WorkspaceModule,
     label: 'AI写短篇',
     icon: PenTool,
-    description: 'AI辅助短篇小说创作'
+    description: 'AI辅助短篇小说创作',
   },
   {
     id: 'ai-generator-tools' as WorkspaceModule,
     label: 'AI生成器工具集',
     icon: Settings,
-    description: '多种AI创作工具'
+    description: '多种AI创作工具',
   },
   {
     id: 'prompt-library' as WorkspaceModule,
     label: '提示词库',
     icon: Library,
-    description: '丰富的创作提示词'
+    description: '丰富的创作提示词',
   },
   {
     id: 'hot-rankings' as WorkspaceModule,
     label: '热榜扫榜',
     icon: TrendingUp,
-    description: '热门作品和趋势分析'
+    description: '热门作品和趋势分析',
   },
   {
     id: 'inspiration-collection' as WorkspaceModule,
     label: '灵感收集',
     icon: Lightbulb,
-    description: '收集和管理创作灵感'
-  }
+    description: '收集和管理创作灵感',
+  },
 ];
 
 export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
   activeModule,
-  onModuleChange
+  onModuleChange,
 }) => {
   const router = useRouter();
 
@@ -104,10 +104,7 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
         <div className="flex items-center justify-between w-full">
           {/* 左侧：平台LOGO */}
           <div className="flex-shrink-0">
-            <div
-              onClick={handleGoHome}
-              className="cursor-pointer"
-            >
+            <div onClick={handleGoHome} className="cursor-pointer">
               <WorkspaceLogo />
             </div>
           </div>
@@ -144,7 +141,7 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
                 <span>首页</span>
 
                 {/* 动态下划线 - 与主页一致 */}
-                {activeModule === 'home' && (
+                {false && (
                   <motion.div
                     className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600"
                     layoutId="activeWorkspaceIndicator"
@@ -214,8 +211,6 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
           </div>
         </div>
       </div>
-
-
     </nav>
   );
 };

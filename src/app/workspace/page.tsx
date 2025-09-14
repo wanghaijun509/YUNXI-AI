@@ -20,7 +20,7 @@ import { HotRankings } from '@/components/workspace/HotRankings';
 import { InspirationCollection } from '@/components/workspace/InspirationCollection';
 
 // 工作台模块类型
-export type WorkspaceModule = 
+export type WorkspaceModule =
   | 'creation-guide'
   | 'my-works'
   | 'streamline-creation'
@@ -69,10 +69,7 @@ export default function WorkspacePage() {
       {/* 工作台内容 */}
       <div className="relative z-10">
         {/* 工作台顶部导航栏 */}
-        <WorkspaceNavigation 
-          activeModule={activeModule}
-          onModuleChange={setActiveModule}
-        />
+        <WorkspaceNavigation activeModule={activeModule} onModuleChange={setActiveModule} />
 
         {/* 工作台主内容区域 */}
         <main className="relative pt-20">

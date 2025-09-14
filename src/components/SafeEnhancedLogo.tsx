@@ -18,6 +18,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { NoSSR } from './NoSSR';
 
 // 标准z-index系统
 const Z_INDEX = {
@@ -122,7 +123,7 @@ export const SafeEnhancedLogo: React.FC<SafeEnhancedLogoProps> = ({
   variant = 'light',
   showIcon = true,
   showSubtitle = true,
-  animated = true,
+  animated = false, // 禁用动画以防止hydration错误
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [, setPulsePhase] = useState(0);
@@ -510,4 +511,35 @@ export const SafeEnhancedLogo: React.FC<SafeEnhancedLogoProps> = ({
   );
 };
 
-export default SafeEnhancedLogo;
+// 用NoSSR包装以防止Hydration错误
+const SafeEnhancedLogoWithNoSSR: React.FC<SafeEnhancedLogoProps> = (props) => (
+  <NoSSR fallback={
+    <div className={`flex items-center gap-3 ${props.className || ''}`}>
+      <div
+        style={{
+          width: props.size === 'small' ? 36 : props.size === 'large' ? 72 : 52,
+          height: props.size === 'small' ? 36 : props.size === 'large' ? 72 : 52,
+          background: 'linear-gradient(135deg, #4FC3F7, #29B6F6)',
+          borderRadius: '12px',
+          flexShrink: 0,
+        }}
+      />
+      {props.showIcon !== false && (
+        <div className="flex flex-col">
+          <h1 className={`font-black ${props.size === 'small' ? 'text-xl' : props.size === 'large' ? 'text-5xl' : 'text-3xl'} text-white`}>
+            云夕AI
+          </h1>
+          {props.showSubtitle !== false && (
+            <p className={`${props.size === 'small' ? 'text-xs' : props.size === 'large' ? 'text-lg' : 'text-sm'} text-white/80`}>
+              智能创作平台
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  }>
+    <SafeEnhancedLogo {...props} />
+  </NoSSR>
+);
+
+export default SafeEnhancedLogoWithNoSSR;

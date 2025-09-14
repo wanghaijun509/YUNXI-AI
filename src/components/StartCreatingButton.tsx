@@ -22,20 +22,29 @@ const GRADIENT_ANIMATIONS = {
 };
 
 const SHADOW_ANIMATIONS = {
-  frame1: '0 0 40px rgba(220, 20, 60, 0.4), 0 0 80px rgba(255, 215, 0, 0.3), 0 0 120px rgba(30, 144, 255, 0.2)',
-  frame2: '0 0 60px rgba(255, 215, 0, 0.5), 0 0 100px rgba(30, 144, 255, 0.4), 0 0 140px rgba(220, 20, 60, 0.3)',
-  frame3: '0 0 50px rgba(30, 144, 255, 0.4), 0 0 90px rgba(220, 20, 60, 0.3), 0 0 130px rgba(255, 215, 0, 0.2)',
-  frame4: '0 0 40px rgba(220, 20, 60, 0.4), 0 0 80px rgba(255, 215, 0, 0.3), 0 0 120px rgba(30, 144, 255, 0.2)',
+  frame1:
+    '0 0 40px rgba(220, 20, 60, 0.4), 0 0 80px rgba(255, 215, 0, 0.3), 0 0 120px rgba(30, 144, 255, 0.2)',
+  frame2:
+    '0 0 60px rgba(255, 215, 0, 0.5), 0 0 100px rgba(30, 144, 255, 0.4), 0 0 140px rgba(220, 20, 60, 0.3)',
+  frame3:
+    '0 0 50px rgba(30, 144, 255, 0.4), 0 0 90px rgba(220, 20, 60, 0.3), 0 0 130px rgba(255, 215, 0, 0.2)',
+  frame4:
+    '0 0 40px rgba(220, 20, 60, 0.4), 0 0 80px rgba(255, 215, 0, 0.3), 0 0 120px rgba(30, 144, 255, 0.2)',
 };
 
 const TEXT_SHADOWS = {
-  hover: '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(220, 20, 60, 0.6), 0 0 15px rgba(255, 215, 0, 0.5)',
+  hover:
+    '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(220, 20, 60, 0.6), 0 0 15px rgba(255, 215, 0, 0.5)',
   normal: '0 0 10px rgba(255, 255, 255, 0.3)',
   animation: {
-    frame1: '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(220, 20, 60, 0.6), 0 0 15px rgba(255, 215, 0, 0.5)',
-    frame2: '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 215, 0, 0.6), 0 0 15px rgba(30, 144, 255, 0.5)',
-    frame3: '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(30, 144, 255, 0.6), 0 0 15px rgba(220, 20, 60, 0.5)',
-    frame4: '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(220, 20, 60, 0.6), 0 0 15px rgba(255, 215, 0, 0.5)',
+    frame1:
+      '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(220, 20, 60, 0.6), 0 0 15px rgba(255, 215, 0, 0.5)',
+    frame2:
+      '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 215, 0, 0.6), 0 0 15px rgba(30, 144, 255, 0.5)',
+    frame3:
+      '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(30, 144, 255, 0.6), 0 0 15px rgba(220, 20, 60, 0.5)',
+    frame4:
+      '0 0 30px rgba(255, 255, 255, 0.8), 0 0 20px rgba(220, 20, 60, 0.6), 0 0 15px rgba(255, 215, 0, 0.5)',
   },
 };
 
@@ -112,8 +121,10 @@ const StartCreatingButton: React.FC = () => {
           }
           transition={{ duration: 6, repeat: isHovered ? Infinity : 0, ease: 'linear' }}
         >
-          <div className={`w-full h-full rounded-3xl bg-gradient-to-br from-slate-900/80
-            via-slate-800/70 to-slate-900/80 backdrop-blur-xl relative z-0`} />
+          <div
+            className={`w-full h-full rounded-3xl bg-gradient-to-br from-slate-900/80
+            via-slate-800/70 to-slate-900/80 backdrop-blur-xl relative z-0`}
+          />
         </motion.div>
 
         {/* 注意：移除了快速闪烁的内部光效层和粒子效果层，避免产生快速闪烁效果 */}
@@ -193,11 +204,7 @@ const StartCreatingButton: React.FC = () => {
             >
               开始创作
             </h3>
-            <p
-              className="text-sm font-medium relative z-30 text-gray-300"
-            >
-              AI赋能，让创作更简单
-            </p>
+            <p className="text-sm font-medium relative z-30 text-gray-300">AI赋能，让创作更简单</p>
           </div>
 
           {/* 右侧装饰箭头 - 移除了闪烁动画 */}
@@ -209,13 +216,7 @@ const StartCreatingButton: React.FC = () => {
               }}
             >
               <div className="absolute inset-[1px] rounded-full bg-slate-900/90 flex items-center justify-center">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="text-white"
-                >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-white">
                   <path
                     d="M5 12h14m-7-7l7 7-7 7"
                     stroke="currentColor"

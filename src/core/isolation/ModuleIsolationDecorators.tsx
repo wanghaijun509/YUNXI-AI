@@ -4,7 +4,11 @@
  */
 
 import React, { ComponentType, useEffect, useState, useRef } from 'react';
-import { ModuleId, moduleIsolationManager, IsolationLevel } from './ModuleIsolationArchitecture';
+import {
+  ModuleId,
+  EnterpriseModuleIsolationManager,
+  IsolationLevel,
+} from './ModuleIsolationArchitecture';
 import { moduleEventBus, EventType, EventPriority } from '../communication/ModuleEventBus';
 import ModuleErrorBoundary from './ModuleErrorBoundary';
 import ModuleLazyLoader from './ModuleLazyLoader';
@@ -33,14 +37,15 @@ const usePerformanceMonitoring = (moduleId: ModuleId, enabled: boolean) => {
     if (!enabled) return;
 
     mountTimeRef.current = performance.now();
-    
+
     return () => {
       const unmountTime = performance.now();
       const totalMountTime = unmountTime - mountTimeRef.current;
-      
+
       // 更新性能指标
+      const moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
       moduleIsolationManager.updateModulePerformance(moduleId, {
-        renderTime: totalMountTime / renderCountRef.current || 0
+        renderTime: totalMountTime / renderCountRef.current || 0,
       });
     };
   }, [moduleId, enabled]);
@@ -58,6 +63,7 @@ const useDependencyChecking = (moduleId: ModuleId, enabled: boolean) => {
     if (!enabled) return;
 
     // 检查模块配置
+    const moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
     const config = moduleIsolationManager.getModuleConfig(moduleId);
     if (!config) {
       console.warn(`模块 ${moduleId} 未注册隔离配置`);
@@ -72,8 +78,8 @@ const useDependencyChecking = (moduleId: ModuleId, enabled: boolean) => {
       payload: {
         moduleId,
         timestamp: new Date(),
-        config
-      }
+        config,
+      },
     });
 
     return () => {
@@ -84,8 +90,8 @@ const useDependencyChecking = (moduleId: ModuleId, enabled: boolean) => {
         priority: EventPriority.NORMAL,
         payload: {
           moduleId,
-          timestamp: new Date()
-        }
+          timestamp: new Date(),
+        },
       });
     };
   }, [moduleId, enabled]);
@@ -102,24 +108,24 @@ const ModuleIsolationContainer: React.FC<{
     moduleId,
     moduleName,
     enablePerformanceMonitoring = true,
-    enableDependencyChecking = true
+    enableDependencyChecking = true,
   } = config;
 
   // 启用性能监控
   usePerformanceMonitoring(moduleId, enablePerformanceMonitoring);
-  
+
   // 启用依赖检查
   useDependencyChecking(moduleId, enableDependencyChecking);
 
   return (
-    <div 
+    <div
       className="module-isolation-container"
       data-module-id={moduleId}
       data-module-name={moduleName}
       data-isolation-level={config.isolationLevel}
     >
       {children}
-      
+
       <style jsx>{`
         .module-isolation-container {
           isolation: isolate;
@@ -139,7 +145,8 @@ const ModuleIsolationContainer: React.FC<{
         }
 
         /* 开发环境下的可视化边界 */
-        ${process.env.NODE_ENV === 'development' ? `
+        ${process.env.NODE_ENV === 'development'
+          ? `
           .module-isolation-container {
             border: 1px dashed rgba(33, 150, 243, 0.3);
             position: relative;
@@ -158,7 +165,8 @@ const ModuleIsolationContainer: React.FC<{
             pointer-events: none;
             z-index: 1000;
           }
-        ` : ''}
+        `
+          : ''}
       `}</style>
     </div>
   );
@@ -180,7 +188,7 @@ export function withModuleIsolation<P extends object>(
       fallbackComponent,
       loadingComponent,
       maxRetries = 3,
-      retryDelay = 1000
+      retryDelay = 1000,
     } = config;
 
     // 如果启用懒加载，使用懒加载组件
@@ -191,8 +199,7 @@ export function withModuleIsolation<P extends object>(
           moduleName={moduleName}
           fallbackComponent={fallbackComponent}
           loadingComponent={loadingComponent}
-          enableRetry={true}
-          maxRetries={maxRetries}
+          retryAttempts={maxRetries}
           retryDelay={retryDelay}
         />
       );
@@ -201,7 +208,7 @@ export function withModuleIsolation<P extends object>(
     // 包装组件
     let WrappedComponent = (
       <ModuleIsolationContainer config={config}>
-        <Component {...props} ref={ref} />
+        <Component {...(props as P)} ref={ref} />
       </ModuleIsolationContainer>
     );
 
@@ -211,7 +218,7 @@ export function withModuleIsolation<P extends object>(
         <ModuleErrorBoundary
           moduleId={moduleId}
           moduleName={moduleName}
-          fallbackComponent={fallbackComponent}
+          fallbackComponent={fallbackComponent ? React.createElement(fallbackComponent) : undefined}
           enableRetry={true}
           maxRetries={maxRetries}
           retryDelay={retryDelay}
@@ -245,7 +252,7 @@ export function withStrictIsolation<P extends object>(
     enablePerformanceMonitoring: true,
     enableDependencyChecking: true,
     maxRetries: 3,
-    retryDelay: 1000
+    retryDelay: 1000,
   });
 }
 
@@ -266,7 +273,7 @@ export function withLazyIsolation<P extends object>(
     enablePerformanceMonitoring: true,
     enableDependencyChecking: true,
     maxRetries: 3,
-    retryDelay: 1000
+    retryDelay: 1000,
   });
 }
 
@@ -274,7 +281,8 @@ export function withLazyIsolation<P extends object>(
  * 模块隔离Hook
  */
 export function useModuleIsolation(moduleId: ModuleId) {
-  const [moduleHealth, setModuleHealth] = useState(() => 
+  const moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
+  const [moduleHealth, setModuleHealth] = useState(() =>
     moduleIsolationManager.getModuleHealth(moduleId)
   );
   const [violations, setViolations] = useState<any[]>([]);
@@ -301,7 +309,7 @@ export function useModuleIsolation(moduleId: ModuleId) {
       moduleIsolationManager.off('module:health:update', handleHealthUpdate);
       moduleIsolationManager.off('isolation:violation', handleViolation);
     };
-  }, [moduleId]);
+  }, [moduleId, moduleIsolationManager]);
 
   // 发送模块事件
   const sendEvent = (eventType: EventType, payload: any, targetModule?: ModuleId | 'broadcast') => {
@@ -309,22 +317,22 @@ export function useModuleIsolation(moduleId: ModuleId) {
       sourceModule: moduleId,
       targetModule: targetModule || 'broadcast',
       payload,
-      priority: EventPriority.NORMAL
+      priority: EventPriority.NORMAL,
     });
   };
 
   // 监听模块事件
   const addEventListener = (eventType: EventType, handler: (event: any) => void) => {
-    return moduleEventBus.addListener({
+    return moduleEventBus.addModuleListener({
       moduleId,
       eventType,
-      handler
+      handler,
     });
   };
 
   // 移除事件监听器
   const removeEventListener = (listenerId: string) => {
-    return moduleEventBus.removeListener(listenerId);
+    return moduleEventBus.removeModuleListener(listenerId);
   };
 
   // 检查依赖访问权限
@@ -344,7 +352,7 @@ export function useModuleIsolation(moduleId: ModuleId) {
     addEventListener,
     removeEventListener,
     checkDependencyAccess,
-    checkCommunicationPermission
+    checkCommunicationPermission,
   };
 }
 
@@ -356,20 +364,28 @@ export function useModuleCommunication(moduleId: ModuleId) {
 
   // 发送数据请求
   const requestData = (targetModule: ModuleId, requestType: string, data?: any) => {
-    return sendEvent(EventType.DATA_REQUEST, {
-      requestType,
-      data,
-      timestamp: new Date()
-    }, targetModule);
+    return sendEvent(
+      EventType.DATA_REQUEST,
+      {
+        requestType,
+        data,
+        timestamp: new Date(),
+      },
+      targetModule
+    );
   };
 
   // 发送数据响应
   const respondData = (targetModule: ModuleId, responseType: string, data: any) => {
-    return sendEvent(EventType.DATA_RESPONSE, {
-      responseType,
-      data,
-      timestamp: new Date()
-    }, targetModule);
+    return sendEvent(
+      EventType.DATA_RESPONSE,
+      {
+        responseType,
+        data,
+        timestamp: new Date(),
+      },
+      targetModule
+    );
   };
 
   // 发送UI更新通知
@@ -377,7 +393,7 @@ export function useModuleCommunication(moduleId: ModuleId) {
     return sendEvent(EventType.UI_UPDATE, {
       updateType,
       data,
-      timestamp: new Date()
+      timestamp: new Date(),
     });
   };
 
@@ -386,7 +402,7 @@ export function useModuleCommunication(moduleId: ModuleId) {
     return sendEvent(EventType.USER_ACTION, {
       actionType,
       data,
-      timestamp: new Date()
+      timestamp: new Date(),
     });
   };
 
@@ -396,7 +412,7 @@ export function useModuleCommunication(moduleId: ModuleId) {
     notifyUIUpdate,
     notifyUserAction,
     addEventListener,
-    removeEventListener
+    removeEventListener,
   };
 }
 
@@ -405,5 +421,5 @@ export default {
   withStrictIsolation,
   withLazyIsolation,
   useModuleIsolation,
-  useModuleCommunication
+  useModuleCommunication,
 };

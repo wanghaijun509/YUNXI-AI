@@ -10,7 +10,7 @@ describe('DeepSeek AI服务测试', () => {
   let aiService: AIService;
 
   beforeEach(() => {
-    aiService = new AIService();
+    aiService = AIService.getInstance();
   });
 
   describe('服务初始化', () => {
@@ -28,7 +28,7 @@ describe('DeepSeek AI服务测试', () => {
   describe('健康检查', () => {
     test('应该返回健康状态', async () => {
       const health = await aiService.checkHealth();
-      
+
       expect(health.status).toBeDefined();
       expect(health.providers).toContain('DeepSeek');
       expect(health.models.deepseek).toContain(DeepSeekModel.V3);
@@ -43,11 +43,11 @@ describe('DeepSeek AI服务测试', () => {
         provider: AIProvider.DEEPSEEK,
         model: DeepSeekModel.V3,
         maxTokens: 100,
-        temperature: 0.7
+        temperature: 0.7,
       };
 
       const response = await aiService.generateText(request);
-      
+
       expect(response.content).toBeDefined();
       expect(response.content.length).toBeGreaterThan(0);
       expect(response.provider).toBe(AIProvider.DEEPSEEK);
@@ -57,18 +57,18 @@ describe('DeepSeek AI服务测试', () => {
 
     test('应该在3秒内响应', async () => {
       const startTime = Date.now();
-      
+
       const request = {
         prompt: '测试响应时间',
         provider: AIProvider.DEEPSEEK,
         model: DeepSeekModel.V3,
         maxTokens: 50,
-        temperature: 0.5
+        temperature: 0.5,
       };
 
       const response = await aiService.generateText(request);
       const responseTime = Date.now() - startTime;
-      
+
       expect(responseTime).toBeLessThan(3000); // 3秒内响应
       expect(response.responseTime).toBeDefined();
       expect(response.responseTime).toBeLessThan(3000);
@@ -82,11 +82,11 @@ describe('DeepSeek AI服务测试', () => {
         provider: AIProvider.DEEPSEEK,
         model: DeepSeekModel.R1,
         maxTokens: 200,
-        temperature: 0.3
+        temperature: 0.3,
       };
 
       const response = await aiService.generateText(request);
-      
+
       expect(response.content).toBeDefined();
       expect(response.content.length).toBeGreaterThan(0);
       expect(response.provider).toBe(AIProvider.DEEPSEEK);
@@ -119,7 +119,7 @@ describe('DeepSeek AI服务测试', () => {
         provider: AIProvider.DEEPSEEK,
         model: DeepSeekModel.V3,
         maxTokens: 100,
-        timeout: 100 // 100ms超时
+        timeout: 100, // 100ms超时
       };
 
       const response = await aiService.generateText(request);
@@ -131,7 +131,7 @@ describe('DeepSeek AI服务测试', () => {
       const request = {
         prompt: '',
         provider: AIProvider.DEEPSEEK,
-        model: DeepSeekModel.V3
+        model: DeepSeekModel.V3,
       };
 
       const response = await aiService.generateText(request);
@@ -145,7 +145,7 @@ describe('DeepSeek AI服务测试', () => {
         prompt: `并发测试 ${i + 1}`,
         provider: AIProvider.DEEPSEEK,
         model: DeepSeekModel.V3,
-        maxTokens: 50
+        maxTokens: 50,
       }));
 
       const promises = requests.map(req => aiService.generateText(req));
@@ -163,11 +163,11 @@ describe('DeepSeek AI服务测试', () => {
         prompt: '计算token使用量测试',
         provider: AIProvider.DEEPSEEK,
         model: DeepSeekModel.V3,
-        maxTokens: 100
+        maxTokens: 100,
       };
 
       const response = await aiService.generateText(request);
-      
+
       if (response.usage) {
         expect(response.usage.promptTokens).toBeGreaterThan(0);
         expect(response.usage.completionTokens).toBeGreaterThan(0);
@@ -185,15 +185,15 @@ describe('DeepSeek AI服务测试', () => {
         provider: AIProvider.DEEPSEEK,
         model: DeepSeekModel.V3,
         maxTokens: 500,
-        temperature: 0.8
+        temperature: 0.8,
       };
 
       const response = await aiService.generateText(request);
-      
+
       expect(response.content).toBeDefined();
       expect(response.content.length).toBeGreaterThan(100);
       expect(response.error).toBeUndefined();
-      
+
       // 检查内容质量（简单检查）
       expect(response.content).not.toMatch(/^(抱歉|对不起|我不能)/);
     }, 10000);
@@ -205,11 +205,11 @@ describe('DeepSeek AI服务测试', () => {
         provider: AIProvider.DEEPSEEK,
         model: DeepSeekModel.V3,
         maxTokens: 300,
-        temperature: 0.7
+        temperature: 0.7,
       };
 
       const response = await aiService.generateText(request);
-      
+
       expect(response.content).toBeDefined();
       expect(response.content.length).toBeGreaterThan(50);
       expect(response.error).toBeUndefined();
@@ -237,24 +237,24 @@ describe('DeepSeek AI服务测试', () => {
 // 集成测试
 describe('AI服务集成测试', () => {
   test('应该完整测试聊天流程', async () => {
-    const aiService = new AIService();
-    
+    const aiService = AIService.getInstance();
+
     // 1. 健康检查
     const health = await aiService.checkHealth();
     expect(health.status).toBe('healthy');
-    
+
     // 2. 发送消息
     const response = await aiService.generateText({
       prompt: '你好，请介绍一下你自己',
       provider: AIProvider.DEEPSEEK,
       model: DeepSeekModel.V3,
-      maxTokens: 200
+      maxTokens: 200,
     });
-    
+
     expect(response.content).toBeDefined();
     expect(response.error).toBeUndefined();
     expect(response.responseTime).toBeLessThan(3000);
-    
+
     console.log('AI响应:', response.content);
     console.log('响应时间:', response.responseTime, 'ms');
   }, 15000);

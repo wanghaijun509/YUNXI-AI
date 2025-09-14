@@ -8,8 +8,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Palette, Monitor, Sun, Moon } from 'lucide-react';
-import { useTheme, THEME_CONFIGS } from '@/hooks/useTheme';
-// import { ThemeStyle } from '@/hooks/useTheme'; // 类型备用
+import { useTheme, THEME_CONFIGS, ThemeStyle } from '@/hooks/useTheme';
+import { NoSSR } from './NoSSR';
 
 interface ThemeSwitcherProps {
   className?: string;
@@ -19,11 +19,24 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ className = '' }) => {
   const { currentTheme, colorMode, brightness, switchTheme, availableThemes } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
 
+  // 使用useCallback优化事件处理器，避免不必要的重渲染
+  const handleToggle = React.useCallback(() => {
+    setIsOpen(prev => !prev);
+  }, []);
+
+  const handleThemeSelect = React.useCallback(
+    (theme: ThemeStyle) => {
+      switchTheme(theme);
+      setIsOpen(false);
+    },
+    [switchTheme]
+  );
+
   return (
     <div className={`relative ${className}`}>
       {/* 主题切换按钮 */}
       <motion.button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={handleToggle}
         className={`flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md
           border border-white/20 text-white hover:bg-white/20 transition-all duration-300`}
         whileHover={{ scale: 1.05 }}
@@ -83,10 +96,7 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ className = '' }) => {
                 return (
                   <motion.button
                     key={theme}
-                    onClick={() => {
-                      switchTheme(theme);
-                      setIsOpen(false);
-                    }}
+                    onClick={() => handleThemeSelect(theme)}
                     className={`w-full p-3 rounded-xl border-2 transition-all duration-300 ${
                       isActive
                         ? 'border-blue-500 bg-blue-50'
@@ -156,4 +166,18 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ className = '' }) => {
   );
 };
 
-export default ThemeSwitcher;
+// 用NoSSR包装以防止Hydration错误
+const ThemeSwitcherWithNoSSR: React.FC<ThemeSwitcherProps> = (props) => (
+  <NoSSR fallback={
+    <div className={`relative ${props.className || ''}`}>
+      <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white">
+        <Palette size={18} />
+        <span className="hidden sm:inline text-sm font-medium">主题</span>
+      </div>
+    </div>
+  }>
+    <ThemeSwitcher {...props} />
+  </NoSSR>
+);
+
+export default ThemeSwitcherWithNoSSR;

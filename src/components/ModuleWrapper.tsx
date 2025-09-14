@@ -118,7 +118,9 @@ export const ModuleWrapper: React.FC<ModuleHOCProps & { children?: ReactNode }> 
   children,
 }) => {
   const [moduleStatus, setModuleStatus] = useState<ModuleStatus>(ModuleStatus.UNLOADED);
-  const [ModuleComponent, setModuleComponent] = useState<ComponentType<Record<string, unknown>> | null>(null);
+  const [ModuleComponent, setModuleComponent] = useState<ComponentType<
+    Record<string, unknown>
+  > | null>(null);
   const [error, setError] = useState<Error | null>(null);
 
   // 加载模块
@@ -151,7 +153,10 @@ export const ModuleWrapper: React.FC<ModuleHOCProps & { children?: ReactNode }> 
 
   // 监听模块状态变化
   useEffect(() => {
-    const handleModuleEvent = (event: { type: string; data?: { moduleId: string; error?: string } }) => {
+    const handleModuleEvent = (event: {
+      type: string;
+      data?: { moduleId: string; error?: string };
+    }) => {
       if (event.data?.moduleId === moduleId) {
         switch (event.type) {
           case MODULE_EVENTS.LOADED:

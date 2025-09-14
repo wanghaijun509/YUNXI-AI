@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+IntelliJ IDEA 外部工具配置文件
+用于配置自动启动前端服务器的外部工具
+
+安装步骤:
+1. 打开 IntelliJ IDEA
+2. 进入 File -> Settings -> Tools -> External Tools
+3. 点击 "+" 添加新工具
+4. 按照下面的配置进行设置
+
+或者直接导入此配置文件:
+1. 复制此文件内容
+2. 在 External Tools 设置页面点击导入
+-->
+
+<toolSet name="云夕AI开发工具">
+  
+  <!-- 启动前端服务器 -->
+  <tool name="启动前端服务器" description="自动启动Next.js开发服务器" showInMainMenu="true" showInEditor="false" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="node" />
+      <option name="PARAMETERS" value="scripts/auto-start-frontend.js start" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+
+  <!-- 停止前端服务器 -->
+  <tool name="停止前端服务器" description="停止Next.js开发服务器" showInMainMenu="true" showInEditor="false" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="node" />
+      <option name="PARAMETERS" value="scripts/auto-start-frontend.js stop" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+
+  <!-- 重启前端服务器 -->
+  <tool name="重启前端服务器" description="重启Next.js开发服务器" showInMainMenu="true" showInEditor="false" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="node" />
+      <option name="PARAMETERS" value="scripts/auto-start-frontend.js restart" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+
+  <!-- 查看服务器状态 -->
+  <tool name="前端服务器状态" description="查看前端服务器运行状态" showInMainMenu="true" showInEditor="false" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="node" />
+      <option name="PARAMETERS" value="scripts/auto-start-frontend.js status" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+
+  <!-- IntelliJ启动序列 -->
+  <tool name="IntelliJ启动序列" description="执行完整的IDE启动序列" showInMainMenu="true" showInEditor="false" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="node" />
+      <option name="PARAMETERS" value="scripts/intellij-startup.js start" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+
+  <!-- PowerShell启动脚本 -->
+  <tool name="PowerShell启动前端" description="使用PowerShell启动前端服务器" showInMainMenu="true" showInEditor="false" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="powershell" />
+      <option name="PARAMETERS" value="-ExecutionPolicy Bypass -File auto-start-frontend.ps1 -Action start -Force" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+
+  <!-- 批处理启动脚本 -->
+  <tool name="批处理启动前端" description="使用批处理文件启动前端服务器" showInMainMenu="true" showInEditor="false" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="$ProjectFileDir$/auto-start-frontend.bat" />
+      <option name="PARAMETERS" value="" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+
+  <!-- 打开前端页面 -->
+  <tool name="打开前端页面" description="在默认浏览器中打开前端页面" showInMainMenu="true" showInEditor="false" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="false" showConsoleOnStdOut="false" showConsoleOnStdErr="false" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="cmd" />
+      <option name="PARAMETERS" value="/c start http://localhost:3000" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+
+  <!-- 查看日志 -->
+  <tool name="查看启动日志" description="查看前端服务器启动日志" showInMainMenu="true" showInEditor="false" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="false">
+    <exec>
+      <option name="COMMAND" value="cmd" />
+      <option name="PARAMETERS" value="/c type logs\frontend-auto-start.log" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+
+</toolSet>

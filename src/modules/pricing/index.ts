@@ -8,15 +8,13 @@ export { PricingModule, pricingModule } from './PricingModule';
 export { default } from './PricingModule';
 
 // 导出配置
-export { 
-  pricingModuleConfig, 
-  SUBSCRIPTION_PLANS, 
+export {
+  pricingModuleConfig,
+  SUBSCRIPTION_PLANS,
   FEATURE_COMPARISON,
   PRICING_FAQS,
-  CUSTOMER_TESTIMONIALS 
+  CUSTOMER_TESTIMONIALS,
 } from './PricingConfig';
 
 // 导出类型
 export * from './types';
-
-

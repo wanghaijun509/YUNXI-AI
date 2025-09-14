@@ -16,7 +16,7 @@ interface BackToTopButtonProps {
 
 export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
   threshold = 50,
-  className = ''
+  className = '',
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -26,18 +26,18 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
     const handleScroll = () => {
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
       const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-      
+
       // 计算滚动进度
       const progress = Math.min(scrollTop / scrollHeight, 1);
       setScrollProgress(progress);
-      
+
       // 控制按钮显示
       setIsVisible(scrollTop > threshold);
     };
 
     // 添加滚动监听
     window.addEventListener('scroll', handleScroll, { passive: true });
-    
+
     // 初始检查
     handleScroll();
 
@@ -50,7 +50,7 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
   };
 
@@ -73,12 +73,9 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
           >
             {/* 外层光环 */}
             <div className="absolute inset-0 rounded-full bg-gradient-to-r from-red-500/20 via-yellow-500/20 via-blue-500/20 to-purple-500/20 blur-lg group-hover:blur-xl transition-all duration-300" />
-            
+
             {/* 进度环 */}
-            <svg
-              className="absolute inset-0 w-12 h-12 -rotate-90"
-              viewBox="0 0 48 48"
-            >
+            <svg className="absolute inset-0 w-12 h-12 -rotate-90" viewBox="0 0 48 48">
               {/* 背景环 */}
               <circle
                 cx="24"
@@ -116,7 +113,7 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
             <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-slate-900/90 to-slate-800/90 backdrop-blur-sm border border-white/20 flex items-center justify-center group-hover:border-white/40 transition-all duration-300">
               {/* 内部光效 */}
               <div className="absolute inset-1 rounded-full bg-gradient-to-br from-red-500/10 via-yellow-500/10 via-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              
+
               {/* 箭头图标 */}
               <motion.div
                 className="relative z-10"
@@ -126,10 +123,10 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
                 transition={{
                   duration: 2,
                   repeat: Infinity,
-                  ease: "easeInOut"
+                  ease: 'easeInOut',
                 }}
               >
-                <ChevronUp 
+                <ChevronUp
                   className="w-5 h-5 text-white drop-shadow-lg"
                   style={{
                     filter: `
@@ -137,7 +134,7 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
                       drop-shadow(0 0 8px rgba(255, 215, 0, 0.4))
                       drop-shadow(0 0 12px rgba(30, 144, 255, 0.4))
                       drop-shadow(0 0 16px rgba(138, 43, 226, 0.3))
-                    `
+                    `,
                   }}
                 />
               </motion.div>
@@ -161,7 +158,7 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
                       duration: 1.5,
                       repeat: Infinity,
                       delay: i * 0.1,
-                      ease: "easeInOut"
+                      ease: 'easeInOut',
                     }}
                   />
                 ))}

@@ -5,7 +5,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/hooks/useTheme';
 import { BarChart3, TrendingUp, Cpu } from 'lucide-react';
@@ -228,8 +228,10 @@ export const ThemeSpecificElements: React.FC<ThemeSpecificElementsProps> = ({ cl
             animate={{ rotate: -360 }}
             transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
           />
-          <div className={`absolute top-1/2 left-1/2 w-3 h-3 bg-gradient-to-r from-blue-400 to-yellow-400
-            rounded-full transform -translate-x-1/2 -translate-y-1/2`} />
+          <div
+            className={`absolute top-1/2 left-1/2 w-3 h-3 bg-gradient-to-r from-blue-400 to-yellow-400
+            rounded-full transform -translate-x-1/2 -translate-y-1/2`}
+          />
         </div>
       </motion.div>
 
@@ -237,7 +239,7 @@ export const ThemeSpecificElements: React.FC<ThemeSpecificElementsProps> = ({ cl
     </div>
   );
 
-  const renderThemeElements = () => {
+  const renderThemeElements = useMemo(() => {
     switch (currentTheme) {
       case 'qidian':
         return <QidianElements />;
@@ -250,7 +252,7 @@ export const ThemeSpecificElements: React.FC<ThemeSpecificElementsProps> = ({ cl
       default:
         return <AutoElements />;
     }
-  };
+  }, [currentTheme]);
 
   return (
     <div className={`fixed inset-0 ${className}`} style={{ zIndex: 15 }}>
@@ -262,7 +264,7 @@ export const ThemeSpecificElements: React.FC<ThemeSpecificElementsProps> = ({ cl
           exit={{ opacity: 0 }}
           transition={{ duration: 1 }}
         >
-          {renderThemeElements()}
+          {renderThemeElements}
         </motion.div>
       </AnimatePresence>
     </div>

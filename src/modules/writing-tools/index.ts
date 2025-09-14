@@ -8,9 +8,12 @@ export { WritingToolsModule, writingToolsModule } from './WritingToolsModule';
 export { default } from './WritingToolsModule';
 
 // 导出配置
-export { writingToolsModuleConfig, AI_TOOLS_CONFIG, TOOL_CATEGORIES, QUICK_START_TEMPLATES } from './WritingToolsConfig';
+export {
+  writingToolsModuleConfig,
+  AI_TOOLS_CONFIG,
+  TOOL_CATEGORIES,
+  QUICK_START_TEMPLATES,
+} from './WritingToolsConfig';
 
 // 导出类型
 export * from './types';
-
-

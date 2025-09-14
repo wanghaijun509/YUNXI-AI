@@ -29,31 +29,31 @@ import {
   HelpCircle,
 } from 'lucide-react';
 
-import { 
-  communityModuleConfig, 
-  COMMUNITY_SECTIONS, 
-  FEATURED_POSTS, 
+import {
+  communityModuleConfig,
+  COMMUNITY_SECTIONS,
+  FEATURED_POSTS,
   ACTIVE_CHALLENGES,
   FEATURED_MENTORS,
   UPCOMING_EVENTS,
-  COMMUNITY_STATS 
+  COMMUNITY_STATS,
 } from './CommunityConfig';
 import { UnifiedBackground } from '@/components/UnifiedBackground';
 import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 
 // 社区板块卡片组件
 const SectionCard: React.FC<{
-  section: typeof COMMUNITY_SECTIONS[0];
+  section: (typeof COMMUNITY_SECTIONS)[0];
   onEnter: (sectionId: string) => void;
 }> = ({ section, onEnter }) => {
   const getIcon = (iconName: string) => {
     const icons: Record<string, React.ElementType> = {
       'message-circle': MessageCircle,
       'edit-3': Edit3,
-      'layers': Layers,
-      'star': Star,
-      'users': Users,
-      'target': Target,
+      layers: Layers,
+      star: Star,
+      users: Users,
+      target: Target,
     };
     return icons[iconName] || MessageCircle;
   };
@@ -67,15 +67,13 @@ const SectionCard: React.FC<{
       onClick={() => onEnter(section.id)}
       className={`p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-${section.color}-300 transition-all duration-300 shadow-sm hover:shadow-lg`}
     >
-      <div className={`w-12 h-12 bg-${section.color}-100 dark:bg-${section.color}-900/30 rounded-lg flex items-center justify-center mb-4`}>
+      <div
+        className={`w-12 h-12 bg-${section.color}-100 dark:bg-${section.color}-900/30 rounded-lg flex items-center justify-center mb-4`}
+      >
         <Icon className={`w-6 h-6 text-${section.color}-600 dark:text-${section.color}-400`} />
       </div>
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-        {section.name}
-      </h3>
-      <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-        {section.description}
-      </p>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{section.name}</h3>
+      <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">{section.description}</p>
       <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
         <span>{section.postCount.toLocaleString()} 帖子</span>
         <span>{section.memberCount.toLocaleString()} 成员</span>
@@ -86,7 +84,7 @@ const SectionCard: React.FC<{
 
 // 热门帖子卡片组件
 const PostCard: React.FC<{
-  post: typeof FEATURED_POSTS[0];
+  post: (typeof FEATURED_POSTS)[0];
   onRead: (postId: string) => void;
 }> = ({ post, onRead }) => (
   <motion.div
@@ -104,22 +102,22 @@ const PostCard: React.FC<{
         </div>
       )}
     </div>
-    <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 line-clamp-2">
-      {post.excerpt}
-    </p>
-    
+    <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 line-clamp-2">{post.excerpt}</p>
+
     {/* 作者信息 */}
     <div className="flex items-center space-x-2 mb-3">
       <div className="w-6 h-6 bg-gray-300 dark:bg-gray-600 rounded-full overflow-hidden">
         {post.author.avatar ? (
-          <img src={post.author.avatar} alt={post.author.displayName} className="w-full h-full object-cover" />
+          <img
+            src={post.author.avatar}
+            alt={post.author.displayName}
+            className="w-full h-full object-cover"
+          />
         ) : (
           <User className="w-full h-full p-1 text-gray-500" />
         )}
       </div>
-      <span className="text-sm text-gray-600 dark:text-gray-300">
-        {post.author.displayName}
-      </span>
+      <span className="text-sm text-gray-600 dark:text-gray-300">{post.author.displayName}</span>
       {post.author.isVerified && (
         <div className="w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
           <span className="text-white text-xs">✓</span>
@@ -165,7 +163,7 @@ const PostCard: React.FC<{
 
 // 挑战卡片组件
 const ChallengeCard: React.FC<{
-  challenge: typeof ACTIVE_CHALLENGES[0];
+  challenge: (typeof ACTIVE_CHALLENGES)[0];
   onJoin: (challengeId: string) => void;
 }> = ({ challenge, onJoin }) => (
   <motion.div
@@ -173,20 +171,20 @@ const ChallengeCard: React.FC<{
     className="p-4 bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 rounded-lg border border-orange-200 dark:border-orange-700"
   >
     <div className="flex items-start justify-between mb-3">
-      <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
-        {challenge.title}
-      </h4>
-      <span className={`px-2 py-1 text-xs rounded-full ${
-        challenge.difficulty === 'easy' ? 'bg-green-100 text-green-700' :
-        challenge.difficulty === 'medium' ? 'bg-yellow-100 text-yellow-700' :
-        'bg-red-100 text-red-700'
-      }`}>
+      <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{challenge.title}</h4>
+      <span
+        className={`px-2 py-1 text-xs rounded-full ${
+          challenge.difficulty === 'easy'
+            ? 'bg-green-100 text-green-700'
+            : challenge.difficulty === 'medium'
+              ? 'bg-yellow-100 text-yellow-700'
+              : 'bg-red-100 text-red-700'
+        }`}
+      >
         {challenge.difficulty}
       </span>
     </div>
-    <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
-      {challenge.description}
-    </p>
+    <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">{challenge.description}</p>
     <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-3">
       <span>奖金池: ¥{challenge.prizePool}</span>
       <span>截止: {new Date(challenge.endDate).toLocaleDateString()}</span>
@@ -298,9 +296,7 @@ export const CommunityModule: React.FC = () => {
           viewport={{ once: true }}
           className="mb-12"
         >
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-            社区板块
-          </h3>
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">社区板块</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {COMMUNITY_SECTIONS.map((section, index) => (
               <motion.div
@@ -310,10 +306,7 @@ export const CommunityModule: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <SectionCard
-                  section={section}
-                  onEnter={handleSectionEnter}
-                />
+                <SectionCard section={section} onEnter={handleSectionEnter} />
               </motion.div>
             ))}
           </div>
@@ -328,9 +321,7 @@ export const CommunityModule: React.FC = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-              热门讨论
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">热门讨论</h3>
             <div className="space-y-4">
               {FEATURED_POSTS.map((post, index) => (
                 <motion.div
@@ -340,10 +331,7 @@ export const CommunityModule: React.FC = () => {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <PostCard
-                    post={post}
-                    onRead={handlePostRead}
-                  />
+                  <PostCard post={post} onRead={handlePostRead} />
                 </motion.div>
               ))}
             </div>
@@ -356,9 +344,7 @@ export const CommunityModule: React.FC = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-              创作挑战
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">创作挑战</h3>
             <div className="space-y-4">
               {ACTIVE_CHALLENGES.map((challenge, index) => (
                 <motion.div
@@ -368,10 +354,7 @@ export const CommunityModule: React.FC = () => {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <ChallengeCard
-                    challenge={challenge}
-                    onJoin={handleChallengeJoin}
-                  />
+                  <ChallengeCard challenge={challenge} onJoin={handleChallengeJoin} />
                 </motion.div>
               ))}
             </div>
@@ -414,8 +397,6 @@ export const communityModule = {
 };
 
 // 应用严格隔离装饰器
-export default withStrictIsolation(
-  communityModule,
-  'community',
-  '创作社区模块'
-);
+const IsolatedCommunityModule = withStrictIsolation(CommunityModule, 'community', '创作社区模块');
+
+export default IsolatedCommunityModule;

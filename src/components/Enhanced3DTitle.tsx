@@ -164,7 +164,10 @@ export const Enhanced3DTitle: React.FC<Enhanced3DTitleProps> = ({ className = ''
           scaleX: [1, 1.5, 1],
         }}
         transition={{
-          duration: 2.5, repeat: Infinity, delay: 1.25, ease: 'easeInOut'
+          duration: 2.5,
+          repeat: Infinity,
+          delay: 1.25,
+          ease: 'easeInOut',
         }}
       />
 

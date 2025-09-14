@@ -1,6 +1,6 @@
 /**
  * 云夕AI平台 - 核心LOGO组件
- * 
+ *
  * 设计原则：
  * 1. 统一的LOGO设计，确保主页和工作台完全一致
  * 2. 独立的核心组件，避免模块间联动
@@ -25,6 +25,36 @@ const Z_INDEX = {
 // 核心LOGO样式配置
 const CORE_LOGO_STYLES = {
   light: {
+    primary: {
+      color: '#FFFFFF',
+      textShadow: `
+        0 0 12px rgba(22, 93, 255, 1.0),
+        0 0 24px rgba(22, 93, 255, 0.8),
+        0 0 36px rgba(22, 93, 255, 0.6),
+        0 0 48px rgba(255, 215, 0, 0.5),
+        0 0 60px rgba(138, 43, 226, 0.4),
+        0 0 72px rgba(0, 255, 127, 0.3),
+        3px 3px 8px rgba(0, 0, 0, 0.9),
+        0 0 84px rgba(22, 93, 255, 0.2),
+        -1px -1px 2px rgba(0, 0, 0, 0.8),
+        1px 1px 2px rgba(0, 0, 0, 0.8),
+        0 0 96px rgba(22, 93, 255, 0.3)
+      `,
+    },
+    secondary: {
+      color: '#E0E7FF',
+      textShadow: `
+        0 0 8px rgba(22, 93, 255, 0.8),
+        0 0 16px rgba(22, 93, 255, 0.6),
+        0 0 24px rgba(255, 215, 0, 0.4),
+        2px 2px 6px rgba(0, 0, 0, 0.8),
+        0 0 32px rgba(22, 93, 255, 0.3),
+        -1px -1px 1px rgba(0, 0, 0, 0.7),
+        1px 1px 1px rgba(0, 0, 0, 0.7)
+      `,
+    },
+  },
+  dark: {
     primary: {
       color: '#FFFFFF',
       textShadow: `
@@ -125,10 +155,14 @@ export const CoreLogo: React.FC<CoreLogoProps> = ({
         height: config.iconSize,
         zIndex: Z_INDEX.CONTENT,
       }}
-      animate={animated ? {
-        rotate: [0, 360],
-        scale: [1, 1.1, 1],
-      } : {}}
+      animate={
+        animated
+          ? {
+              rotate: [0, 360],
+              scale: [1, 1.1, 1],
+            }
+          : {}
+      }
       transition={{
         rotate: { duration: 20, repeat: Infinity, ease: 'linear' },
         scale: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
@@ -201,13 +235,20 @@ export const CoreLogo: React.FC<CoreLogoProps> = ({
             fontFamily: '"Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif',
             letterSpacing: '0.05em',
           }}
-          animate={animated ? {
-            textShadow: [
-              styles.primary.textShadow,
-              styles.primary.textShadow.replace(/rgba\(22, 93, 255, ([\d.]+)\)/g, 
-                (match, opacity) => `rgba(22, 93, 255, ${parseFloat(opacity) * glowIntensity})`),
-            ],
-          } : {}}
+          animate={
+            animated
+              ? {
+                  textShadow: [
+                    styles.primary.textShadow,
+                    styles.primary.textShadow.replace(
+                      /rgba\(22, 93, 255, ([\d.]+)\)/g,
+                      (match: string, opacity: string) =>
+                        `rgba(22, 93, 255, ${parseFloat(opacity) * glowIntensity})`
+                    ),
+                  ],
+                }
+              : {}
+          }
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
           云夕AI

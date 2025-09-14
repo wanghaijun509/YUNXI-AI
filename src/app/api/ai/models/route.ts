@@ -14,20 +14,20 @@ export async function GET() {
       temperature: config.temperature,
       features: config.features,
       recommendedFor: config.recommendedFor,
-      isDefault: key === DeepSeekModel.V3
+      isDefault: key === DeepSeekModel.V3,
     }));
 
     return NextResponse.json({
       success: true,
       models,
-      defaultModel: DeepSeekModel.V3
+      defaultModel: DeepSeekModel.V3,
     });
   } catch (error) {
     console.error('获取模型信息失败:', error);
     return NextResponse.json(
-      { 
-        success: false, 
-        error: '获取模型信息失败' 
+      {
+        success: false,
+        error: '获取模型信息失败',
       },
       { status: 500 }
     );

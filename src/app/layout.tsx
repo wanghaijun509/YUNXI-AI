@@ -176,9 +176,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* 主要内容 */}
         <div id="main-content" className="relative">
-          <ClientWrapper>
-            {children}
-          </ClientWrapper>
+          <ClientWrapper>{children}</ClientWrapper>
         </div>
 
         {/* 性能监控脚本 */}

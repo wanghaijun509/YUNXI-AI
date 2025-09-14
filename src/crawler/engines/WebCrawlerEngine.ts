@@ -151,7 +151,10 @@ export class WebCrawlerEngine implements CrawlerEngine {
   /**
    * 处理反爬虫策略
    */
-  async handleAntiCrawler(strategy: AntiCrawlerStrategy, _context: Record<string, unknown>): Promise<void> {
+  async handleAntiCrawler(
+    strategy: AntiCrawlerStrategy,
+    _context: Record<string, unknown>
+  ): Promise<void> {
     switch (strategy) {
       case AntiCrawlerStrategy.USER_AGENT_ROTATION:
         this.rotateUserAgent();

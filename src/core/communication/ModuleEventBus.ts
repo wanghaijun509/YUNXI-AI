@@ -4,7 +4,10 @@
  */
 
 import { EventEmitter } from 'events';
-import { ModuleId, moduleIsolationManager } from '../isolation/ModuleIsolationArchitecture';
+import {
+  ModuleId,
+  EnterpriseModuleIsolationManager,
+} from '../isolation/ModuleIsolationArchitecture';
 
 // 事件类型枚举
 export enum EventType {
@@ -16,7 +19,7 @@ export enum EventType {
   DATA_RESPONSE = 'data:response',
   UI_UPDATE = 'ui:update',
   USER_ACTION = 'user:action',
-  SYSTEM_NOTIFICATION = 'system:notification'
+  SYSTEM_NOTIFICATION = 'system:notification',
 }
 
 // 事件优先级枚举
@@ -24,7 +27,7 @@ export enum EventPriority {
   LOW = 0,
   NORMAL = 1,
   HIGH = 2,
-  CRITICAL = 3
+  CRITICAL = 3,
 }
 
 // 模块事件接口
@@ -67,7 +70,7 @@ export interface EventFilter {
  */
 export class ModuleEventBus extends EventEmitter {
   private static instance: ModuleEventBus;
-  private listeners = new Map<string, EventListener>();
+  private moduleListeners = new Map<string, EventListener>();
   private eventHistory: ModuleEvent[] = [];
   private eventQueue: ModuleEvent[] = [];
   private isProcessing = false;
@@ -147,27 +150,27 @@ export class ModuleEventBus extends EventEmitter {
 
           // 如果是一次性监听器，移除它
           if (listener.once) {
-            this.removeListener(listener.id);
+            this.removeModuleListener(listener.id);
           }
         } catch (error) {
           console.error(`监听器执行错误 [${listener.id}]:`, error);
-          
+
           // 记录违规
+          const moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
           moduleIsolationManager.recordViolation({
             moduleId: listener.moduleId,
             violationType: 'communication',
             severity: 'medium',
-            description: `模块 ${listener.moduleId} 的事件监听器执行失败: ${error}`
+            description: `模块 ${listener.moduleId} 的事件监听器执行失败: ${error}`,
           });
         }
       }
 
-      // 发出事件处理完成通知
-      this.emit('event:processed', event);
-
+      // 发出事件处理完成通知（使用EventEmitter的原生emit）
+      super.emit('event:processed', event);
     } catch (error) {
       console.error('事件处理失败:', error);
-      
+
       // 重试机制
       if (event.retryCount !== undefined && event.maxRetries !== undefined) {
         if (event.retryCount < event.maxRetries) {
@@ -186,16 +189,18 @@ export class ModuleEventBus extends EventEmitter {
   private findMatchingListeners(event: ModuleEvent): EventListener[] {
     const listeners: EventListener[] = [];
 
-    for (const listener of this.listeners.values()) {
+    for (const listener of this.moduleListeners.values()) {
       // 检查事件类型匹配
       if (listener.eventType !== event.type) {
         continue;
       }
 
       // 检查目标模块匹配
-      if (event.targetModule && 
-          event.targetModule !== 'broadcast' && 
-          event.targetModule !== listener.moduleId) {
+      if (
+        event.targetModule &&
+        event.targetModule !== 'broadcast' &&
+        event.targetModule !== listener.moduleId
+      ) {
         continue;
       }
 
@@ -220,13 +225,14 @@ export class ModuleEventBus extends EventEmitter {
     }
 
     // 检查目标模块的配置
+    const moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
     const targetConfig = moduleIsolationManager.getModuleConfig(targetModule);
     if (!targetConfig) {
       return false;
     }
 
     // 检查是否在阻止列表中
-    const isBlocked = targetConfig.blockedDependencies.some(blocked => 
+    const isBlocked = targetConfig.blockedDependencies.some(blocked =>
       blocked.includes(sourceModule)
     );
 
@@ -236,7 +242,7 @@ export class ModuleEventBus extends EventEmitter {
         moduleId: sourceModule,
         violationType: 'communication',
         severity: 'high',
-        description: `模块 ${sourceModule} 尝试与被阻止的模块 ${targetModule} 通信`
+        description: `模块 ${sourceModule} 尝试与被阻止的模块 ${targetModule} 通信`,
       });
       return false;
     }
@@ -245,16 +251,19 @@ export class ModuleEventBus extends EventEmitter {
   }
 
   /**
-   * 发送事件
+   * 发送模块事件
    */
-  emit(eventType: EventType, data: {
-    sourceModule: ModuleId;
-    targetModule?: ModuleId | 'broadcast';
-    payload: any;
-    priority?: EventPriority;
-    ttl?: number;
-    maxRetries?: number;
-  }): string {
+  emitModuleEvent(
+    eventType: EventType,
+    data: {
+      sourceModule: ModuleId;
+      targetModule?: ModuleId | 'broadcast';
+      payload: any;
+      priority?: EventPriority;
+      ttl?: number;
+      maxRetries?: number;
+    }
+  ): string {
     const event: ModuleEvent = {
       id: `event_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
       type: eventType,
@@ -265,7 +274,7 @@ export class ModuleEventBus extends EventEmitter {
       timestamp: new Date(),
       ttl: data.ttl,
       retryCount: 0,
-      maxRetries: data.maxRetries || 0
+      maxRetries: data.maxRetries || 0,
     };
 
     // 检查队列大小
@@ -281,9 +290,9 @@ export class ModuleEventBus extends EventEmitter {
   }
 
   /**
-   * 添加事件监听器
+   * 添加模块事件监听器
    */
-  addListener(data: {
+  addModuleListener(data: {
     moduleId: ModuleId;
     eventType: EventType;
     handler: (event: ModuleEvent) => void | Promise<void>;
@@ -294,18 +303,18 @@ export class ModuleEventBus extends EventEmitter {
       moduleId: data.moduleId,
       eventType: data.eventType,
       handler: data.handler,
-      once: data.once || false
+      once: data.once || false,
     };
 
-    this.listeners.set(listener.id, listener);
+    this.moduleListeners.set(listener.id, listener);
     return listener.id;
   }
 
   /**
-   * 移除事件监听器
+   * 移除模块事件监听器
    */
-  removeListener(listenerId: string): boolean {
-    return this.listeners.delete(listenerId);
+  removeModuleListener(listenerId: string): boolean {
+    return this.moduleListeners.delete(listenerId);
   }
 
   /**
@@ -313,9 +322,9 @@ export class ModuleEventBus extends EventEmitter {
    */
   removeModuleListeners(moduleId: ModuleId): number {
     let removedCount = 0;
-    for (const [id, listener] of this.listeners) {
+    for (const [id, listener] of this.moduleListeners) {
       if (listener.moduleId === moduleId) {
-        this.listeners.delete(id);
+        this.moduleListeners.delete(id);
         removedCount++;
       }
     }
@@ -339,7 +348,7 @@ export class ModuleEventBus extends EventEmitter {
    */
   private cleanupExpiredEvents() {
     const now = Date.now();
-    
+
     // 清理队列中的过期事件
     this.eventQueue = this.eventQueue.filter(event => {
       if (event.ttl && now - event.timestamp.getTime() > event.ttl) {
@@ -350,9 +359,7 @@ export class ModuleEventBus extends EventEmitter {
 
     // 清理历史记录中的旧事件（保留最近1小时）
     const oneHourAgo = now - 60 * 60 * 1000;
-    this.eventHistory = this.eventHistory.filter(event => 
-      event.timestamp.getTime() > oneHourAgo
-    );
+    this.eventHistory = this.eventHistory.filter(event => event.timestamp.getTime() > oneHourAgo);
   }
 
   /**
@@ -366,8 +373,11 @@ export class ModuleEventBus extends EventEmitter {
         if (filter.sourceModule && !filter.sourceModule.includes(event.sourceModule)) {
           return false;
         }
-        if (filter.targetModule && event.targetModule !== 'broadcast' && 
-            !filter.targetModule.includes(event.targetModule as ModuleId)) {
+        if (
+          filter.targetModule &&
+          event.targetModule !== 'broadcast' &&
+          !filter.targetModule.includes(event.targetModule as ModuleId)
+        ) {
           return false;
         }
         if (filter.eventType && !filter.eventType.includes(event.type)) {
@@ -378,8 +388,10 @@ export class ModuleEventBus extends EventEmitter {
         }
         if (filter.timeRange) {
           const eventTime = event.timestamp.getTime();
-          if (eventTime < filter.timeRange.start.getTime() || 
-              eventTime > filter.timeRange.end.getTime()) {
+          if (
+            eventTime < filter.timeRange.start.getTime() ||
+            eventTime > filter.timeRange.end.getTime()
+          ) {
             return false;
           }
         }
@@ -397,16 +409,17 @@ export class ModuleEventBus extends EventEmitter {
     const stats = {
       totalEvents: this.eventHistory.length,
       queuedEvents: this.eventQueue.length,
-      activeListeners: this.listeners.size,
+      activeListeners: this.moduleListeners.size,
       eventsByType: {} as Record<EventType, number>,
       eventsByModule: {} as Record<ModuleId, number>,
-      eventsByPriority: {} as Record<EventPriority, number>
+      eventsByPriority: {} as Record<EventPriority, number>,
     };
 
     // 统计事件类型
     for (const event of this.eventHistory) {
       stats.eventsByType[event.type] = (stats.eventsByType[event.type] || 0) + 1;
-      stats.eventsByModule[event.sourceModule] = (stats.eventsByModule[event.sourceModule] || 0) + 1;
+      stats.eventsByModule[event.sourceModule] =
+        (stats.eventsByModule[event.sourceModule] || 0) + 1;
       stats.eventsByPriority[event.priority] = (stats.eventsByPriority[event.priority] || 0) + 1;
     }
 
@@ -419,7 +432,7 @@ export class ModuleEventBus extends EventEmitter {
   destroy() {
     this.eventQueue = [];
     this.eventHistory = [];
-    this.listeners.clear();
+    this.moduleListeners.clear();
     this.removeAllListeners();
   }
 }

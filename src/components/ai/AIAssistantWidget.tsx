@@ -13,7 +13,7 @@ import {
   Sparkles,
   Zap,
   ChevronDown,
-  Check
+  Check,
 } from 'lucide-react';
 import { AIProvider, DeepSeekModel } from '@/services/AIService';
 
@@ -42,20 +42,18 @@ const modelConfigs = {
     description: '通用对话模型',
     icon: Sparkles,
     color: 'blue',
-    features: ['快速响应', '通用对话', '创意写作']
+    features: ['快速响应', '通用对话', '创意写作'],
   },
   [DeepSeekModel.R1]: {
     name: 'DeepSeek R1',
     description: '推理专用模型',
     icon: Zap,
     color: 'purple',
-    features: ['深度推理', '逻辑分析', '复杂问题']
-  }
+    features: ['深度推理', '逻辑分析', '复杂问题'],
+  },
 };
 
-export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
-  className = ''
-}) => {
+export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className = '' }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -64,10 +62,11 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      content: '你好！我是云夕AI助手，我可以帮助您进行小说创作、文本编辑、创意写作等。有什么可以帮助您的吗？',
+      content:
+        '你好！我是云夕AI助手，我可以帮助您进行小说创作、文本编辑、创意写作等。有什么可以帮助您的吗？',
       role: 'assistant',
-      timestamp: new Date()
-    }
+      timestamp: new Date(),
+    },
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -115,7 +114,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
       id: Date.now().toString(),
       content: inputValue.trim(),
       role: 'user',
-      timestamp: new Date()
+      timestamp: new Date(),
     };
 
     setMessages(prev => [...prev, userMessage]);
@@ -133,7 +132,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
           model: currentModel,
           provider: AIProvider.DEEPSEEK,
           maxTokens: 2000, // 保持足够的token数以确保原生回复质量
-          temperature: 0.7
+          temperature: 0.7,
           // 移除timeout参数，让DeepSeek API有足够时间响应
         }),
       });
@@ -143,25 +142,25 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
       }
 
       const result = await response.json();
-      
+
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         content: result.content,
         role: 'assistant',
         timestamp: new Date(),
         model: result.model,
-        responseTime: result.responseTime
+        responseTime: result.responseTime,
       };
 
       setMessages(prev => [...prev, assistantMessage]);
     } catch (error) {
       console.error('AI助手错误:', error);
-      
+
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
         content: '抱歉，我遇到了一些问题。请稍后再试。',
         role: 'assistant',
-        timestamp: new Date()
+        timestamp: new Date(),
       };
 
       setMessages(prev => [...prev, errorMessage]);
@@ -223,7 +222,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
       id: Date.now().toString(),
       content: `已切换到 ${config.name} (${config.description})`,
       role: 'assistant',
-      timestamp: new Date()
+      timestamp: new Date(),
     };
 
     setMessages(prev => [...prev, switchMessage]);
@@ -259,7 +258,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                   </p>
                 </div>
               </div>
-              
+
               <div className="flex items-center gap-2">
                 {/* 模型选择下拉菜单 */}
                 <div className="relative">
@@ -267,13 +266,19 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                     onClick={() => setShowModelDropdown(!showModelDropdown)}
                     className="flex items-center gap-2 bg-white/5 hover:bg-white/10 rounded-lg px-3 py-1.5 text-xs transition-colors"
                   >
-                    <div className={`w-2 h-2 rounded-full ${
-                      modelConfigs[currentModel].color === 'blue' ? 'bg-blue-400' : 'bg-purple-400'
-                    }`} />
+                    <div
+                      className={`w-2 h-2 rounded-full ${
+                        modelConfigs[currentModel].color === 'blue'
+                          ? 'bg-blue-400'
+                          : 'bg-purple-400'
+                      }`}
+                    />
                     <span className="text-white">{modelConfigs[currentModel].name}</span>
-                    <ChevronDown className={`w-3 h-3 text-gray-300 transition-transform ${
-                      showModelDropdown ? 'rotate-180' : ''
-                    }`} />
+                    <ChevronDown
+                      className={`w-3 h-3 text-gray-300 transition-transform ${
+                        showModelDropdown ? 'rotate-180' : ''
+                      }`}
+                    />
                   </button>
 
                   {/* 下拉菜单 */}
@@ -300,19 +305,27 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                               }`}
                             >
                               <div className="flex items-start gap-3">
-                                <div className={`p-1.5 rounded-lg ${
-                                  config.color === 'blue' ? 'bg-blue-500/20' : 'bg-purple-500/20'
-                                }`}>
-                                  <IconComponent className={`w-4 h-4 ${
-                                    config.color === 'blue' ? 'text-blue-400' : 'text-purple-400'
-                                  }`} />
+                                <div
+                                  className={`p-1.5 rounded-lg ${
+                                    config.color === 'blue' ? 'bg-blue-500/20' : 'bg-purple-500/20'
+                                  }`}
+                                >
+                                  <IconComponent
+                                    className={`w-4 h-4 ${
+                                      config.color === 'blue' ? 'text-blue-400' : 'text-purple-400'
+                                    }`}
+                                  />
                                 </div>
                                 <div className="flex-1">
                                   <div className="flex items-center gap-2">
-                                    <h4 className="text-white font-medium text-sm">{config.name}</h4>
+                                    <h4 className="text-white font-medium text-sm">
+                                      {config.name}
+                                    </h4>
                                     {isSelected && <Check className="w-3 h-3 text-green-400" />}
                                   </div>
-                                  <p className="text-gray-400 text-xs mt-0.5">{config.description}</p>
+                                  <p className="text-gray-400 text-xs mt-0.5">
+                                    {config.description}
+                                  </p>
                                   <div className="flex flex-wrap gap-1 mt-2">
                                     {config.features.map((feature, index) => (
                                       <span
@@ -336,12 +349,16 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                     )}
                   </AnimatePresence>
                 </div>
-                
+
                 <button
                   onClick={() => setIsMinimized(!isMinimized)}
                   className="p-1 text-gray-400 hover:text-white transition-colors"
                 >
-                  {isMinimized ? <Maximize2 className="w-4 h-4" /> : <Minimize2 className="w-4 h-4" />}
+                  {isMinimized ? (
+                    <Maximize2 className="w-4 h-4" />
+                  ) : (
+                    <Minimize2 className="w-4 h-4" />
+                  )}
                 </button>
               </div>
             </div>
@@ -350,7 +367,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
             {!isMinimized && (
               <>
                 <div className="flex-1 overflow-y-auto p-4 space-y-4 h-[440px]">
-                  {messages.map((message) => (
+                  {messages.map(message => (
                     <motion.div
                       key={message.id}
                       initial={{ opacity: 0, y: 10 }}
@@ -362,13 +379,14 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                           <Bot className="w-4 h-4 text-white" />
                         </div>
                       )}
-                      
+
                       <div
                         className={`
                           max-w-[80%] p-3 rounded-2xl
-                          ${message.role === 'user'
-                            ? 'bg-blue-500 text-white'
-                            : 'bg-white/10 text-white border border-white/10'
+                          ${
+                            message.role === 'user'
+                              ? 'bg-blue-500 text-white'
+                              : 'bg-white/10 text-white border border-white/10'
                           }
                         `}
                       >
@@ -376,7 +394,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                           {message.content}
                         </p>
                       </div>
-                      
+
                       {message.role === 'user' && (
                         <div className="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center flex-shrink-0">
                           <User className="w-4 h-4 text-white" />
@@ -384,7 +402,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                       )}
                     </motion.div>
                   ))}
-                  
+
                   {isLoading && (
                     <motion.div
                       initial={{ opacity: 0 }}
@@ -399,7 +417,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                       </div>
                     </motion.div>
                   )}
-                  
+
                   <div ref={messagesEndRef} />
                 </div>
 
@@ -408,7 +426,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
                   <div className="flex gap-2">
                     <textarea
                       value={inputValue}
-                      onChange={(e) => setInputValue(e.target.value)}
+                      onChange={e => setInputValue(e.target.value)}
                       onKeyPress={handleKeyPress}
                       placeholder="输入您的问题..."
                       className="
@@ -442,7 +460,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
       {/* AI助手触发按钮 - 符合平台风格 */}
       <motion.button
-        onClick={(e) => {
+        onClick={e => {
           e.preventDefault();
           e.stopPropagation();
           console.log('🔥 AI助手按钮被点击，当前状态:', isOpen);
@@ -464,7 +482,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
           position: 'relative',
           zIndex: 9999,
           pointerEvents: 'auto',
-          userSelect: 'none'
+          userSelect: 'none',
         }}
         whileHover={{ scale: 1.1, rotate: 5 }}
         whileTap={{ scale: 0.95 }}
@@ -479,7 +497,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
               initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
               animate={{ rotate: 0, opacity: 1, scale: 1 }}
               exit={{ rotate: 90, opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.3, type: "spring" }}
+              transition={{ duration: 0.3, type: 'spring' }}
               className="relative z-10"
             >
               <MessageCircle className="w-7 h-7 drop-shadow-lg" />
@@ -490,7 +508,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
               initial={{ rotate: 90, opacity: 0, scale: 0.8 }}
               animate={{ rotate: 0, opacity: 1, scale: 1 }}
               exit={{ rotate: -90, opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.3, type: "spring" }}
+              transition={{ duration: 0.3, type: 'spring' }}
               className="relative z-10"
             >
               <Sparkles className="w-7 h-7 drop-shadow-lg" />

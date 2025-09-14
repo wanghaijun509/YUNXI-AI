@@ -27,14 +27,19 @@ import {
   Map,
 } from 'lucide-react';
 
-import { writingToolsModuleConfig, AI_TOOLS_CONFIG, TOOL_CATEGORIES, QUICK_START_TEMPLATES } from './WritingToolsConfig';
+import {
+  writingToolsModuleConfig,
+  AI_TOOLS_CONFIG,
+  TOOL_CATEGORIES,
+  QUICK_START_TEMPLATES,
+} from './WritingToolsConfig';
 
 // 🧪 模块隔离测试 - 新增功能
 export const ISOLATION_TEST_FEATURE = {
   name: '模块隔离测试功能',
   version: '1.0.0',
   description: '验证模块隔离系统的有效性',
-  addedAt: new Date().toISOString()
+  addedAt: new Date().toISOString(),
 };
 
 // 🧪 新增测试组件
@@ -43,9 +48,7 @@ export const IsolationTestComponent: React.FC = () => {
     <div className="isolation-test-component p-4 bg-blue-50 border border-blue-200 rounded-lg">
       <h3 className="text-lg font-semibold text-blue-800">模块隔离测试</h3>
       <p className="text-blue-600">这是一个测试组件，用于验证模块隔离系统</p>
-      <div className="mt-2 text-sm text-blue-500">
-        添加时间: {ISOLATION_TEST_FEATURE.addedAt}
-      </div>
+      <div className="mt-2 text-sm text-blue-500">添加时间: {ISOLATION_TEST_FEATURE.addedAt}</div>
     </div>
   );
 };
@@ -55,7 +58,7 @@ import { AIToolType, WritingStage, TextType } from './types';
 
 // 工具卡片组件
 const ToolCard: React.FC<{
-  tool: typeof AI_TOOLS_CONFIG[0];
+  tool: (typeof AI_TOOLS_CONFIG)[0];
   onSelect: (toolId: string) => void;
   isSelected: boolean;
 }> = ({ tool, onSelect, isSelected }) => {
@@ -87,9 +90,10 @@ const ToolCard: React.FC<{
       onClick={() => onSelect(tool.id)}
       className={`
         relative p-6 rounded-xl border cursor-pointer transition-all duration-300 glass-morphism
-        ${isSelected
-          ? 'border-blue-400/50 bg-blue-500/20 backdrop-blur-xl shadow-lg shadow-blue-500/25'
-          : 'border-white/20 bg-white/10 backdrop-blur-xl hover:border-blue-400/30 hover:bg-white/15'
+        ${
+          isSelected
+            ? 'border-blue-400/50 bg-blue-500/20 backdrop-blur-xl shadow-lg shadow-blue-500/25'
+            : 'border-white/20 bg-white/10 backdrop-blur-xl hover:border-blue-400/30 hover:bg-white/15'
         }
       `}
     >
@@ -101,23 +105,22 @@ const ToolCard: React.FC<{
       )}
 
       {/* 工具图标 */}
-      <div className={`
+      <div
+        className={`
         w-12 h-12 rounded-lg flex items-center justify-center mb-4
-        ${isSelected 
-          ? 'bg-blue-500 text-white' 
-          : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
+        ${
+          isSelected
+            ? 'bg-blue-500 text-white'
+            : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
         }
-      `}>
+      `}
+      >
         <Icon className="w-6 h-6" />
       </div>
 
       {/* 工具信息 */}
-      <h3 className="text-lg font-semibold text-white mb-2">
-        {tool.name}
-      </h3>
-      <p className="text-sm text-white/80 mb-4 line-clamp-3">
-        {tool.description}
-      </p>
+      <h3 className="text-lg font-semibold text-white mb-2">{tool.name}</h3>
+      <p className="text-sm text-white/80 mb-4 line-clamp-3">{tool.description}</p>
 
       {/* 工具特性 */}
       <div className="flex flex-wrap gap-1 mb-4">
@@ -147,7 +150,7 @@ const ToolCard: React.FC<{
 
 // 分类标签组件
 const CategoryTab: React.FC<{
-  category: typeof TOOL_CATEGORIES[0];
+  category: (typeof TOOL_CATEGORIES)[0];
   isActive: boolean;
   onClick: () => void;
 }> = ({ category, isActive, onClick }) => (
@@ -157,9 +160,10 @@ const CategoryTab: React.FC<{
     onClick={onClick}
     className={`
       flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-300
-      ${isActive
-        ? 'bg-blue-500/80 text-white shadow-lg backdrop-blur-sm'
-        : 'bg-white/20 text-white/90 hover:bg-white/30 backdrop-blur-sm border border-white/20'
+      ${
+        isActive
+          ? 'bg-blue-500/80 text-white shadow-lg backdrop-blur-sm'
+          : 'bg-white/20 text-white/90 hover:bg-white/30 backdrop-blur-sm border border-white/20'
       }
     `}
   >
@@ -170,7 +174,7 @@ const CategoryTab: React.FC<{
 
 // 快速开始模板组件
 const QuickStartTemplate: React.FC<{
-  template: typeof QUICK_START_TEMPLATES[0];
+  template: (typeof QUICK_START_TEMPLATES)[0];
   onSelect: (templateId: string) => void;
 }> = ({ template, onSelect }) => (
   <motion.div
@@ -180,14 +184,10 @@ const QuickStartTemplate: React.FC<{
     className="p-4 glass-morphism rounded-lg border border-white/30 cursor-pointer hover:border-blue-400/50 transition-all duration-300 bg-white/10 backdrop-blur-sm"
   >
     <div className="flex items-start justify-between mb-3">
-      <h4 className="text-lg font-semibold text-white">
-        {template.name}
-      </h4>
+      <h4 className="text-lg font-semibold text-white">{template.name}</h4>
       <ArrowRight className="w-5 h-5 text-white/60" />
     </div>
-    <p className="text-sm text-white/80 mb-3">
-      {template.description}
-    </p>
+    <p className="text-sm text-white/80 mb-3">{template.description}</p>
     <div className="flex items-center justify-between text-sm text-white/70">
       <span>{template.estimatedWordCount.toLocaleString()} 字</span>
       <span>{template.genre.join(', ')}</span>
@@ -270,11 +270,9 @@ export const WritingToolsModule: React.FC = () => {
                     ×
                   </button>
                 </div>
-                <p className="text-white/80 mb-6">
-                  选择一个模板快速开始您的创作之旅
-                </p>
+                <p className="text-white/80 mb-6">选择一个模板快速开始您的创作之旅</p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {QUICK_START_TEMPLATES.map((template) => (
+                  {QUICK_START_TEMPLATES.map(template => (
                     <QuickStartTemplate
                       key={template.id}
                       template={template}
@@ -295,7 +293,7 @@ export const WritingToolsModule: React.FC = () => {
           viewport={{ once: true }}
           className="flex flex-wrap justify-center gap-4 mb-12"
         >
-          {TOOL_CATEGORIES.map((category) => (
+          {TOOL_CATEGORIES.map(category => (
             <CategoryTab
               key={category.id}
               category={category}
@@ -371,8 +369,4 @@ export const writingToolsModule = {
 };
 
 // 应用严格隔离装饰器
-export default withStrictIsolation(
-  WritingToolsModule,
-  'writing-tools',
-  '创作工具模块'
-);
+export default withStrictIsolation(WritingToolsModule, 'writing-tools', '创作工具模块');

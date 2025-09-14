@@ -1,0 +1,8 @@
+{
+  "autoStartFrontend": true,
+  "autoOpenBrowser": false,
+  "showNotifications": true,
+  "port": 3000,
+  "maxRetries": 3,
+  "retryDelay": 2000
+}

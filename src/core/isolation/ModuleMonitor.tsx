@@ -4,8 +4,15 @@
  */
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { ModuleId, moduleIsolationManager, ModuleStatus, ModuleHealth, IsolationViolation } from './ModuleIsolationArchitecture';
-import { moduleEventBus, EventType } from '../communication/ModuleEventBus';
+import {
+  ModuleId,
+  ModuleStatus,
+  ModuleHealth,
+  IsolationViolation,
+  EnterpriseModuleIsolationManager,
+} from './ModuleIsolationArchitecture';
+import { moduleEventBus } from '../communication/ModuleEventBus';
+import { smartErrorManager } from '../error/SmartErrorManager';
 
 // 监控数据接口
 interface MonitorData {
@@ -26,36 +33,47 @@ interface MonitorData {
 const ModuleStatusIndicator: React.FC<{ status: ModuleStatus }> = ({ status }) => {
   const getStatusColor = (status: ModuleStatus) => {
     switch (status) {
-      case ModuleStatus.HEALTHY: return '#4CAF50';
-      case ModuleStatus.WARNING: return '#FF9800';
-      case ModuleStatus.ERROR: return '#F44336';
-      case ModuleStatus.DEGRADED: return '#FF5722';
-      case ModuleStatus.OFFLINE: return '#9E9E9E';
-      case ModuleStatus.INITIALIZING: return '#2196F3';
-      default: return '#9E9E9E';
+      case ModuleStatus.HEALTHY:
+        return '#4CAF50';
+      case ModuleStatus.WARNING:
+        return '#FF9800';
+      case ModuleStatus.ERROR:
+        return '#F44336';
+      case ModuleStatus.DEGRADED:
+        return '#FF5722';
+      case ModuleStatus.OFFLINE:
+        return '#9E9E9E';
+      case ModuleStatus.INITIALIZING:
+        return '#2196F3';
+      default:
+        return '#9E9E9E';
     }
   };
 
   const getStatusText = (status: ModuleStatus) => {
     switch (status) {
-      case ModuleStatus.HEALTHY: return '健康';
-      case ModuleStatus.WARNING: return '警告';
-      case ModuleStatus.ERROR: return '错误';
-      case ModuleStatus.DEGRADED: return '降级';
-      case ModuleStatus.OFFLINE: return '离线';
-      case ModuleStatus.INITIALIZING: return '初始化';
-      default: return '未知';
+      case ModuleStatus.HEALTHY:
+        return '健康';
+      case ModuleStatus.WARNING:
+        return '警告';
+      case ModuleStatus.ERROR:
+        return '错误';
+      case ModuleStatus.DEGRADED:
+        return '降级';
+      case ModuleStatus.OFFLINE:
+        return '离线';
+      case ModuleStatus.INITIALIZING:
+        return '初始化';
+      default:
+        return '未知';
     }
   };
 
   return (
     <div className="status-indicator">
-      <div 
-        className="status-dot"
-        style={{ backgroundColor: getStatusColor(status) }}
-      />
+      <div className="status-dot" style={{ backgroundColor: getStatusColor(status) }} />
       <span className="status-text">{getStatusText(status)}</span>
-      
+
       <style jsx>{`
         .status-indicator {
           display: flex;
@@ -76,9 +94,15 @@ const ModuleStatusIndicator: React.FC<{ status: ModuleStatus }> = ({ status }) =
         }
 
         @keyframes pulse {
-          0% { opacity: 1; }
-          50% { opacity: 0.7; }
-          100% { opacity: 1; }
+          0% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.7;
+          }
+          100% {
+            opacity: 1;
+          }
         }
       `}</style>
     </div>
@@ -90,19 +114,24 @@ const ModuleStatusIndicator: React.FC<{ status: ModuleStatus }> = ({ status }) =
  */
 const ModulePerformanceChart: React.FC<{ health: ModuleHealth }> = ({ health }) => {
   const { performance } = health;
-  
+
   return (
     <div className="performance-chart">
       <h4>性能指标</h4>
-      
+
       <div className="metric">
         <span className="metric-label">加载时间:</span>
         <div className="metric-bar">
-          <div 
+          <div
             className="metric-fill"
-            style={{ 
+            style={{
               width: `${Math.min(performance.loadTime / 50, 100)}%`,
-              backgroundColor: performance.loadTime > 2000 ? '#F44336' : performance.loadTime > 1000 ? '#FF9800' : '#4CAF50'
+              backgroundColor:
+                performance.loadTime > 2000
+                  ? '#F44336'
+                  : performance.loadTime > 1000
+                    ? '#FF9800'
+                    : '#4CAF50',
             }}
           />
         </div>
@@ -112,11 +141,16 @@ const ModulePerformanceChart: React.FC<{ health: ModuleHealth }> = ({ health }) 
       <div className="metric">
         <span className="metric-label">渲染时间:</span>
         <div className="metric-bar">
-          <div 
+          <div
             className="metric-fill"
-            style={{ 
+            style={{
               width: `${Math.min(performance.renderTime / 20, 100)}%`,
-              backgroundColor: performance.renderTime > 100 ? '#F44336' : performance.renderTime > 50 ? '#FF9800' : '#4CAF50'
+              backgroundColor:
+                performance.renderTime > 100
+                  ? '#F44336'
+                  : performance.renderTime > 50
+                    ? '#FF9800'
+                    : '#4CAF50',
             }}
           />
         </div>
@@ -126,11 +160,16 @@ const ModulePerformanceChart: React.FC<{ health: ModuleHealth }> = ({ health }) 
       <div className="metric">
         <span className="metric-label">内存使用:</span>
         <div className="metric-bar">
-          <div 
+          <div
             className="metric-fill"
-            style={{ 
+            style={{
               width: `${Math.min(performance.memoryUsage / 10, 100)}%`,
-              backgroundColor: performance.memoryUsage > 5 ? '#F44336' : performance.memoryUsage > 2 ? '#FF9800' : '#4CAF50'
+              backgroundColor:
+                performance.memoryUsage > 5
+                  ? '#F44336'
+                  : performance.memoryUsage > 2
+                    ? '#FF9800'
+                    : '#4CAF50',
             }}
           />
         </div>
@@ -194,18 +233,23 @@ const ModulePerformanceChart: React.FC<{ health: ModuleHealth }> = ({ health }) 
 const ViolationsList: React.FC<{ violations: IsolationViolation[] }> = ({ violations }) => {
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'critical': return '#F44336';
-      case 'high': return '#FF5722';
-      case 'medium': return '#FF9800';
-      case 'low': return '#FFC107';
-      default: return '#9E9E9E';
+      case 'critical':
+        return '#F44336';
+      case 'high':
+        return '#FF5722';
+      case 'medium':
+        return '#FF9800';
+      case 'low':
+        return '#FFC107';
+      default:
+        return '#9E9E9E';
     }
   };
 
   return (
     <div className="violations-list">
       <h3>隔离违规 ({violations.length})</h3>
-      
+
       {violations.length === 0 ? (
         <div className="no-violations">
           <span>✅ 暂无违规记录</span>
@@ -215,7 +259,7 @@ const ViolationsList: React.FC<{ violations: IsolationViolation[] }> = ({ violat
           {violations.slice(0, 10).map(violation => (
             <div key={violation.id} className="violation-item">
               <div className="violation-header">
-                <span 
+                <span
                   className="severity-badge"
                   style={{ backgroundColor: getSeverityColor(violation.severity) }}
                 >
@@ -223,13 +267,9 @@ const ViolationsList: React.FC<{ violations: IsolationViolation[] }> = ({ violat
                 </span>
                 <span className="module-id">{violation.moduleId}</span>
                 <span className="violation-type">{violation.violationType}</span>
-                <span className="timestamp">
-                  {violation.timestamp.toLocaleTimeString()}
-                </span>
+                <span className="timestamp">{violation.timestamp.toLocaleTimeString()}</span>
               </div>
-              <div className="violation-description">
-                {violation.description}
-              </div>
+              <div className="violation-description">{violation.description}</div>
             </div>
           ))}
         </div>
@@ -286,7 +326,7 @@ const ViolationsList: React.FC<{ violations: IsolationViolation[] }> = ({ violat
 
         .module-id {
           font-weight: bold;
-          color: #2196F3;
+          color: #2196f3;
           font-size: 0.9rem;
         }
 
@@ -326,29 +366,33 @@ export const ModuleMonitorDashboard: React.FC = () => {
       healthyModules: 0,
       errorModules: 0,
       warningModules: 0,
-      totalModules: 0
-    }
+      totalModules: 0,
+    },
   });
 
   const [isVisible, setIsVisible] = useState(false);
 
   const updateMonitorData = useCallback(() => {
+    const moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
     const modules = moduleIsolationManager.getAllModuleHealth();
     const violations = moduleIsolationManager.getUnresolvedViolations();
     const eventStats = moduleEventBus.getStatistics();
 
     const systemHealth = {
-      healthyModules: Array.from(modules.values()).filter(h => h.status === ModuleStatus.HEALTHY).length,
-      errorModules: Array.from(modules.values()).filter(h => h.status === ModuleStatus.ERROR).length,
-      warningModules: Array.from(modules.values()).filter(h => h.status === ModuleStatus.WARNING).length,
-      totalModules: modules.size
+      healthyModules: Array.from(modules.values()).filter(h => h.status === ModuleStatus.HEALTHY)
+        .length,
+      errorModules: Array.from(modules.values()).filter(h => h.status === ModuleStatus.ERROR)
+        .length,
+      warningModules: Array.from(modules.values()).filter(h => h.status === ModuleStatus.WARNING)
+        .length,
+      totalModules: modules.size,
     };
 
     setMonitorData({
       modules,
       violations,
       eventStats,
-      systemHealth
+      systemHealth,
     });
   }, []);
 
@@ -364,6 +408,7 @@ export const ModuleMonitorDashboard: React.FC = () => {
       updateMonitorData();
     };
 
+    const moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
     moduleIsolationManager.on('module:health:update', handleModuleEvent);
     moduleIsolationManager.on('isolation:violation', handleModuleEvent);
 
@@ -374,8 +419,24 @@ export const ModuleMonitorDashboard: React.FC = () => {
     };
   }, [updateMonitorData]);
 
-  // 开发环境下显示监控面板
+  // 只在开发环境且有实际错误时显示监控面板
   if (process.env.NODE_ENV !== 'development') {
+    return null;
+  }
+
+  // 获取智能错误管理器的统计信息
+  const errorStats = smartErrorManager.getErrorStats();
+
+  // 如果没有真正的错误或违规，不显示监控面板
+  const hasRealIssues =
+    monitorData.systemHealth.errorModules > 0 ||
+    monitorData.violations.length > 0 ||
+    errorStats.unresolved > 0;
+
+  // 可以通过环境变量强制显示
+  const forceShow = process.env.FORCE_SHOW_MONITOR === 'true';
+
+  if (!hasRealIssues && !forceShow) {
     return null;
   }
 
@@ -395,10 +456,7 @@ export const ModuleMonitorDashboard: React.FC = () => {
         <div className="monitor-dashboard">
           <div className="monitor-header">
             <h2>模块监控面板</h2>
-            <button 
-              className="close-button"
-              onClick={() => setIsVisible(false)}
-            >
+            <button className="close-button" onClick={() => setIsVisible(false)}>
               ✕
             </button>
           </div>
@@ -444,7 +502,7 @@ export const ModuleMonitorDashboard: React.FC = () => {
                     <span className="module-name">{moduleId}</span>
                     <ModuleStatusIndicator status={health.status} />
                   </div>
-                  
+
                   <div className="module-stats">
                     <span>错误: {health.errorCount}</span>
                     <span>警告: {health.warningCount}</span>

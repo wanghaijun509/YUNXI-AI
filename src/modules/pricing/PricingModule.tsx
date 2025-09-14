@@ -32,12 +32,12 @@ import {
   ChevronUp,
 } from 'lucide-react';
 
-import { 
-  pricingModuleConfig, 
-  SUBSCRIPTION_PLANS, 
+import {
+  pricingModuleConfig,
+  SUBSCRIPTION_PLANS,
   FEATURE_COMPARISON,
   PRICING_FAQS,
-  CUSTOMER_TESTIMONIALS 
+  CUSTOMER_TESTIMONIALS,
 } from './PricingConfig';
 import { PlanType, BillingCycle, SubscriptionPlan } from './types';
 import { UnifiedBackground } from '@/components/UnifiedBackground';
@@ -84,13 +84,13 @@ const PricingCard: React.FC<{
   onSelect: (planId: string) => void;
 }> = ({ plan, billingCycle, onSelect }) => {
   const pricing = plan.pricing.find(p => p.cycle === billingCycle) || plan.pricing[0];
-  
+
   const getIcon = (iconName: string) => {
     const icons: Record<string, React.ElementType> = {
-      'gift': Gift,
-      'edit': Edit,
-      'star': Star,
-      'crown': Crown,
+      gift: Gift,
+      edit: Edit,
+      star: Star,
+      crown: Crown,
     };
     return icons[iconName] || Star;
   };
@@ -102,43 +102,44 @@ const PricingCard: React.FC<{
       whileHover={{ scale: 1.02, y: -5 }}
       className={`
         relative p-6 rounded-2xl border transition-all duration-300 glass-morphism-strong backdrop-blur-xl
-        ${plan.isRecommended
-          ? 'border-purple-400/50 bg-purple-500/20 shadow-lg shadow-purple-500/25'
-          : plan.isPopular
-          ? 'border-blue-400/50 bg-blue-500/20 shadow-lg shadow-blue-500/25'
-          : 'border-white/20 bg-white/10 hover:border-white/30 hover:bg-white/15'
+        ${
+          plan.isRecommended
+            ? 'border-purple-400/50 bg-purple-500/20 shadow-lg shadow-purple-500/25'
+            : plan.isPopular
+              ? 'border-blue-400/50 bg-blue-500/20 shadow-lg shadow-blue-500/25'
+              : 'border-white/20 bg-white/10 hover:border-white/30 hover:bg-white/15'
         }
       `}
     >
       {/* 推荐标签 */}
       {(plan.isRecommended || plan.isPopular) && (
-        <div className={`
+        <div
+          className={`
           absolute -top-3 left-1/2 transform -translate-x-1/2 px-4 py-1 rounded-full text-sm font-medium text-white
           ${plan.isRecommended ? 'bg-purple-500' : 'bg-blue-500'}
-        `}>
+        `}
+        >
           {plan.metadata.badge || (plan.isRecommended ? '推荐' : '热门')}
         </div>
       )}
 
       {/* 计划头部 */}
       <div className="text-center mb-6">
-        <div className={`w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center bg-${plan.metadata.color}-100 dark:bg-${plan.metadata.color}-900/30`}>
-          <Icon className={`w-6 h-6 text-${plan.metadata.color}-600 dark:text-${plan.metadata.color}-400`} />
+        <div
+          className={`w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center bg-${plan.metadata.color}-100 dark:bg-${plan.metadata.color}-900/30`}
+        >
+          <Icon
+            className={`w-6 h-6 text-${plan.metadata.color}-600 dark:text-${plan.metadata.color}-400`}
+          />
         </div>
-        <h3 className="text-xl font-bold text-white mb-2">
-          {plan.name}
-        </h3>
-        <p className="text-white/80 text-sm">
-          {plan.description}
-        </p>
+        <h3 className="text-xl font-bold text-white mb-2">{plan.name}</h3>
+        <p className="text-white/80 text-sm">{plan.description}</p>
       </div>
 
       {/* 价格 */}
       <div className="text-center mb-6">
         <div className="flex items-baseline justify-center">
-          <span className="text-3xl font-bold text-white">
-            ¥{pricing.price}
-          </span>
+          <span className="text-3xl font-bold text-white">¥{pricing.price}</span>
           {pricing.price > 0 && (
             <span className="text-white/70 ml-1">
               /{billingCycle === BillingCycle.YEARLY ? '年' : '月'}
@@ -148,9 +149,7 @@ const PricingCard: React.FC<{
         {pricing.originalPrice && pricing.originalPrice > pricing.price && (
           <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">
             <span className="line-through">¥{pricing.originalPrice}</span>
-            <span className="text-green-600 dark:text-green-400 ml-2">
-              省¥{pricing.savings}
-            </span>
+            <span className="text-green-600 dark:text-green-400 ml-2">省¥{pricing.savings}</span>
           </div>
         )}
         {billingCycle === BillingCycle.YEARLY && pricing.pricePerMonth && (
@@ -163,20 +162,24 @@ const PricingCard: React.FC<{
       {/* 核心功能 */}
       <div className="mb-6">
         <ul className="space-y-3">
-          {plan.features.filter(f => f.isHighlight).slice(0, 4).map((feature, index) => (
-            <li key={index} className="flex items-center text-sm">
-              <Check className="w-4 h-4 text-green-500 mr-3 flex-shrink-0" />
-              <span className="text-gray-700 dark:text-gray-300">
-                {feature.name}: {
-                  feature.isUnlimited 
-                    ? '无限制' 
-                    : typeof feature.value === 'boolean' 
-                    ? (feature.value ? '支持' : '不支持')
-                    : `${feature.value}${feature.unit || ''}`
-                }
-              </span>
-            </li>
-          ))}
+          {plan.features
+            .filter(f => f.isHighlight)
+            .slice(0, 4)
+            .map((feature, index) => (
+              <li key={index} className="flex items-center text-sm">
+                <Check className="w-4 h-4 text-green-500 mr-3 flex-shrink-0" />
+                <span className="text-gray-700 dark:text-gray-300">
+                  {feature.name}:{' '}
+                  {feature.isUnlimited
+                    ? '无限制'
+                    : typeof feature.value === 'boolean'
+                      ? feature.value
+                        ? '支持'
+                        : '不支持'
+                      : `${feature.value}${feature.unit || ''}`}
+                </span>
+              </li>
+            ))}
           {plan.limitations.slice(0, 2).map((limitation, index) => (
             <li key={`limit-${index}`} className="flex items-center text-sm">
               <X className="w-4 h-4 text-red-500 mr-3 flex-shrink-0" />
@@ -195,9 +198,10 @@ const PricingCard: React.FC<{
         onClick={() => onSelect(plan.id)}
         className={`
           w-full py-3 px-4 rounded-lg font-medium transition-all duration-300
-          ${plan.isRecommended || plan.isPopular
-            ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-lg'
-            : 'bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100'
+          ${
+            plan.isRecommended || plan.isPopular
+              ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-lg'
+              : 'bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100'
           }
         `}
       >
@@ -216,22 +220,17 @@ const PricingCard: React.FC<{
 
 // FAQ组件
 const FAQItem: React.FC<{
-  faq: typeof PRICING_FAQS[0];
+  faq: (typeof PRICING_FAQS)[0];
 }> = ({ faq }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <motion.div
-      initial={false}
-      className="border border-gray-200 dark:border-gray-700 rounded-lg"
-    >
+    <motion.div initial={false} className="border border-gray-200 dark:border-gray-700 rounded-lg">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
       >
-        <span className="font-medium text-gray-900 dark:text-white">
-          {faq.question}
-        </span>
+        <span className="font-medium text-gray-900 dark:text-white">{faq.question}</span>
         {isOpen ? (
           <ChevronUp className="w-5 h-5 text-gray-500" />
         ) : (
@@ -247,9 +246,7 @@ const FAQItem: React.FC<{
             transition={{ duration: 0.3 }}
             className="overflow-hidden"
           >
-            <div className="px-6 pb-4 text-gray-600 dark:text-gray-300">
-              {faq.answer}
-            </div>
+            <div className="px-6 pb-4 text-gray-600 dark:text-gray-300">{faq.answer}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -259,7 +256,7 @@ const FAQItem: React.FC<{
 
 // 客户评价卡片组件
 const TestimonialCard: React.FC<{
-  testimonial: typeof CUSTOMER_TESTIMONIALS[0];
+  testimonial: (typeof CUSTOMER_TESTIMONIALS)[0];
 }> = ({ testimonial }) => (
   <motion.div
     whileHover={{ scale: 1.02 }}
@@ -268,7 +265,11 @@ const TestimonialCard: React.FC<{
     <div className="flex items-center mb-4">
       <div className="w-12 h-12 bg-gray-300 dark:bg-gray-600 rounded-full overflow-hidden mr-4">
         {testimonial.avatar ? (
-          <img src={testimonial.avatar} alt={testimonial.name} className="w-full h-full object-cover" />
+          <img
+            src={testimonial.avatar}
+            alt={testimonial.name}
+            className="w-full h-full object-cover"
+          />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-gray-500">
             {testimonial.name.charAt(0)}
@@ -276,15 +277,13 @@ const TestimonialCard: React.FC<{
         )}
       </div>
       <div>
-        <h4 className="font-semibold text-gray-900 dark:text-white">
-          {testimonial.name}
-        </h4>
+        <h4 className="font-semibold text-gray-900 dark:text-white">{testimonial.name}</h4>
         <p className="text-sm text-gray-600 dark:text-gray-300">
           {testimonial.title} · {testimonial.company}
         </p>
       </div>
     </div>
-    
+
     <div className="flex items-center mb-3">
       {[...Array(5)].map((_, i) => (
         <Star
@@ -297,11 +296,9 @@ const TestimonialCard: React.FC<{
         />
       ))}
     </div>
-    
-    <p className="text-gray-700 dark:text-gray-300 mb-4">
-      "{testimonial.content}"
-    </p>
-    
+
+    <p className="text-gray-700 dark:text-gray-300 mb-4">"{testimonial.content}"</p>
+
     <div className="flex flex-wrap gap-2">
       {testimonial.results.slice(0, 2).map((result, index) => (
         <span
@@ -379,11 +376,7 @@ export const PricingModule: React.FC = () => {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <PricingCard
-                plan={plan}
-                billingCycle={billingCycle}
-                onSelect={handlePlanSelect}
-              />
+              <PricingCard plan={plan} billingCycle={billingCycle} onSelect={handlePlanSelect} />
             </motion.div>
           ))}
         </motion.div>
@@ -483,8 +476,4 @@ export const pricingModule = {
 };
 
 // 应用严格隔离装饰器
-export default withStrictIsolation(
-  PricingModule,
-  'pricing',
-  '定价方案模块'
-);
+export default withStrictIsolation(PricingModule, 'pricing', '定价方案模块');

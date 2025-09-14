@@ -12,7 +12,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { SafeEnhancedLogo } from '@/components/SafeEnhancedLogo';
+import StaticLogo from '@/components/StaticLogo';
 
 interface WorkspaceLogoProps {
   className?: string;
@@ -21,7 +21,7 @@ interface WorkspaceLogoProps {
 
 export const WorkspaceLogo: React.FC<WorkspaceLogoProps> = ({
   className = '',
-  isScrolled = false
+  isScrolled = false,
 }) => {
   return (
     <motion.div
@@ -35,25 +35,23 @@ export const WorkspaceLogo: React.FC<WorkspaceLogoProps> = ({
         zIndex: 10,
       }}
     >
-      {/* 桌面端安全增强LOGO - 与主页完全一致 */}
+      {/* 桌面端静态LOGO - 与主页完全一致 */}
       <div className="hidden md:block">
-        <SafeEnhancedLogo
+        <StaticLogo
           size="medium"
           variant="light"
           showIcon={true}
           showSubtitle={true}
-          animated={true}
         />
       </div>
 
-      {/* 移动端安全增强LOGO - 与主页完全一致 */}
+      {/* 移动端静态LOGO - 与主页完全一致 */}
       <div className="block md:hidden">
-        <SafeEnhancedLogo
+        <StaticLogo
           size="small"
           variant="light"
           showIcon={true}
           showSubtitle={true}
-          animated={true}
         />
       </div>
     </motion.div>

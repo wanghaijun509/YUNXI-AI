@@ -179,28 +179,54 @@ class FrontendServerManager {
   async startServer() {
     try {
       this.log('=== 启动前端服务器 ===');
-      
+
       // 检查是否已经在运行
       if (this.isServerRunning()) {
         this.log('前端服务器已在运行中');
-        return true;
+        // 验证服务器是否真正可访问
+        if (await this.isPortInUse(this.port)) {
+          this.log('✅ 服务器运行正常，无需重启');
+          return true;
+        } else {
+          this.log('⚠️ 服务器进程存在但端口未监听，清理锁文件');
+          this.removeLockFile();
+        }
       }
-      
+
       // 检查端口是否被占用
       if (await this.isPortInUse(this.port)) {
         this.log(`端口${this.port}被占用，尝试终止占用进程...`);
         if (this.killProcessOnPort(this.port)) {
           // 等待端口释放
-          await new Promise(resolve => setTimeout(resolve, 2000));
+          await new Promise(resolve => setTimeout(resolve, 3000));
+
+          // 再次检查端口是否释放
+          if (await this.isPortInUse(this.port)) {
+            this.log('❌ 端口释放失败，无法启动服务器');
+            return false;
+          }
         }
       }
       
       // 检查项目依赖
       if (!fs.existsSync(path.join(this.projectRoot, 'node_modules'))) {
         this.log('检测到缺少依赖，正在安装...');
-        execSync('npm install', { stdio: 'inherit', cwd: this.projectRoot });
+        try {
+          execSync('npm install', { stdio: 'inherit', cwd: this.projectRoot });
+          this.log('✅ 依赖安装完成');
+        } catch (error) {
+          this.log(`❌ 依赖安装失败: ${error.message}`);
+          return false;
+        }
       }
-      
+
+      // 检查package.json是否存在
+      const packageJsonPath = path.join(this.projectRoot, 'package.json');
+      if (!fs.existsSync(packageJsonPath)) {
+        this.log('❌ 未找到package.json文件');
+        return false;
+      }
+
       this.log(`启动Next.js开发服务器 (端口: ${this.port})...`);
       
       // 启动服务器
@@ -243,18 +269,36 @@ class FrontendServerManager {
       
       // 等待服务器启动完成
       this.log('等待服务器启动完成...');
-      const isStarted = await this.waitForServer();
-      
+      const isStarted = await this.waitForServer(45000); // 增加等待时间到45秒
+
       if (isStarted) {
         this.log(`✅ 前端服务器启动成功！`);
         this.log(`🌐 访问地址: http://localhost:${this.port}`);
-        
+
+        // 验证服务器响应
+        try {
+          const response = await fetch(`http://localhost:${this.port}`, {
+            timeout: 5000,
+            signal: AbortSignal.timeout(5000)
+          });
+          if (response.ok) {
+            this.log('✅ 服务器响应正常');
+          } else {
+            this.log(`⚠️ 服务器响应异常: ${response.status}`);
+          }
+        } catch (error) {
+          this.log(`⚠️ 服务器连接测试失败: ${error.message}`);
+        }
+
         // 尝试打开浏览器
         this.openBrowser();
-        
+
         return true;
       } else {
         this.log('❌ 服务器启动超时');
+        // 清理可能的僵尸进程
+        this.killProcessOnPort(this.port);
+        this.removeLockFile();
         return false;
       }
       

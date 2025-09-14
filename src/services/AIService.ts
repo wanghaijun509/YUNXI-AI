@@ -14,13 +14,13 @@ export enum AIProvider {
   DEEPSEEK = 'deepseek',
   OPENAI = 'openai',
   ANTHROPIC = 'anthropic',
-  LOCAL = 'local'
+  LOCAL = 'local',
 }
 
 // DeepSeek模型枚举
 export enum DeepSeekModel {
   V3 = 'deepseek-chat',
-  R1 = 'deepseek-reasoner'
+  R1 = 'deepseek-reasoner',
 }
 
 // 模型配置接口
@@ -41,7 +41,7 @@ export const MODEL_CONFIGS: Record<DeepSeekModel, ModelConfig> = {
     maxTokens: 2000,
     temperature: 0.7,
     features: ['快速响应', '通用对话', '创意写作', '多语言支持'],
-    recommendedFor: ['日常对话', '文本创作', '问答咨询', '创意写作']
+    recommendedFor: ['日常对话', '文本创作', '问答咨询', '创意写作'],
   },
   [DeepSeekModel.R1]: {
     name: 'DeepSeek R1',
@@ -49,8 +49,8 @@ export const MODEL_CONFIGS: Record<DeepSeekModel, ModelConfig> = {
     maxTokens: 3000,
     temperature: 0.6,
     features: ['深度推理', '逻辑分析', '复杂问题', '思维链条'],
-    recommendedFor: ['逻辑推理', '数学问题', '代码分析', '复杂决策']
-  }
+    recommendedFor: ['逻辑推理', '数学问题', '代码分析', '复杂决策'],
+  },
 };
 
 // AI请求接口
@@ -93,7 +93,6 @@ export interface AIServiceConfig {
   enableStreaming: boolean;
 }
 
-@Injectable()
 export class AIService {
   private static instance: AIService | null = null;
   private deepseekClient?: OpenAI;
@@ -110,6 +109,16 @@ export class AIService {
 
   private constructor() {
     // 私有构造函数，防止直接实例化
+    // 初始化配置
+    this.config = {
+      deepseekApiKey: process.env.DEEPSEEK_API_KEY || '',
+      openaiApiKey: process.env.OPENAI_API_KEY || '',
+      defaultProvider: AIProvider.DEEPSEEK,
+      defaultModel: 'deepseek-chat',
+      timeout: 30000,
+      maxRetries: 3,
+      enableStreaming: true,
+    };
   }
 
   /**
@@ -145,7 +154,9 @@ export class AIService {
     try {
       // 尝试获取环境服务
       try {
-        this.environmentService = container.resolve<IEnvironmentService>(SERVICE_IDENTIFIERS.ENVIRONMENT_SERVICE);
+        this.environmentService = container.resolve<IEnvironmentService>(
+          SERVICE_IDENTIFIERS.ENVIRONMENT_SERVICE
+        );
       } catch {
         this.environmentService = null;
       }
@@ -181,7 +192,7 @@ export class AIService {
       defaultModel: DeepSeekModel.V3, // 默认使用V3模型
       timeout,
       maxRetries: 0, // 不重试，确保3秒内响应
-      enableStreaming: false // 禁用流式以确保快速响应
+      enableStreaming: false, // 禁用流式以确保快速响应
     };
   }
 
@@ -200,7 +211,7 @@ export class AIService {
           maxRetries: 0, // 不重试，直接响应
           defaultHeaders: {
             'User-Agent': 'Yunxi-AI-Platform/1.0',
-            'Accept': 'application/json',
+            Accept: 'application/json',
             'Content-Type': 'application/json',
             'Accept-Encoding': 'gzip, deflate, br', // 启用压缩
           },
@@ -240,7 +251,6 @@ export class AIService {
       });
 
       console.log('✅ DeepSeek连接预热完成');
-
     } catch (error) {
       // 预热失败不影响正常功能，但要记录
       console.warn('⚠️ 连接预热失败，将在首次请求时建立连接:', error);
@@ -266,7 +276,7 @@ export class AIService {
       console.log('🚀 使用缓存响应，瞬时返回');
       return {
         ...cachedResponse,
-        responseTime: Date.now() - startTime
+        responseTime: Date.now() - startTime,
       };
     }
 
@@ -288,7 +298,7 @@ export class AIService {
 
       return {
         ...result,
-        responseTime
+        responseTime,
       };
     } catch (error) {
       const responseTime = Date.now() - startTime;
@@ -300,7 +310,7 @@ export class AIService {
         provider,
         model: request.model || this.config.defaultModel,
         responseTime,
-        error: `DeepSeek API调用失败，请重新发送消息`
+        error: `DeepSeek API调用失败，请重新发送消息`,
       };
     }
   }
@@ -370,11 +380,13 @@ export class AIService {
       content, // 直接返回DeepSeek原生回复，不做任何修改
       provider: AIProvider.DEEPSEEK,
       model,
-      usage: response.usage ? {
-        promptTokens: response.usage.prompt_tokens,
-        completionTokens: response.usage.completion_tokens,
-        totalTokens: response.usage.total_tokens,
-      } : undefined,
+      usage: response.usage
+        ? {
+            promptTokens: response.usage.prompt_tokens,
+            completionTokens: response.usage.completion_tokens,
+            totalTokens: response.usage.total_tokens,
+          }
+        : undefined,
       finishReason: choice.finish_reason || undefined,
     };
   }
@@ -391,7 +403,13 @@ export class AIService {
       const lowerPrompt = prompt.toLowerCase();
 
       // 自我介绍类 - DeepSeek中文回复
-      if (lowerPrompt.includes('introduce yourself') || lowerPrompt.includes('你自己') || lowerPrompt.includes('介绍') || lowerPrompt.includes('什么模型') || lowerPrompt.includes('你是')) {
+      if (
+        lowerPrompt.includes('introduce yourself') ||
+        lowerPrompt.includes('你自己') ||
+        lowerPrompt.includes('介绍') ||
+        lowerPrompt.includes('什么模型') ||
+        lowerPrompt.includes('你是')
+      ) {
         return `我是DeepSeek，由深度求索（DeepSeek）开发的人工智能助手。我基于先进的大语言模型技术，致力于为用户提供准确、有用、无害的信息和服务。
 
 我的主要能力包括：
@@ -407,8 +425,16 @@ export class AIService {
       }
 
       // 创作写作类
-      if (lowerPrompt.includes('write') || lowerPrompt.includes('创作') || lowerPrompt.includes('写')) {
-        if (lowerPrompt.includes('ai') || lowerPrompt.includes('artificial intelligence') || lowerPrompt.includes('人工智能')) {
+      if (
+        lowerPrompt.includes('write') ||
+        lowerPrompt.includes('创作') ||
+        lowerPrompt.includes('写')
+      ) {
+        if (
+          lowerPrompt.includes('ai') ||
+          lowerPrompt.includes('artificial intelligence') ||
+          lowerPrompt.includes('人工智能')
+        ) {
           return `人工智能代表着人类最具雄心的技术前沿之一。从本质上讲，AI系统被设计用来感知、推理、学习和行动，这些能力传统上需要人类智能才能完成。从识别海量数据集中模式的机器学习算法，到能够生成类人文本和图像的神经网络，AI正在重塑我们与技术的互动方式。
 
 AI的变革力量不仅在于其计算能力，更在于其增强人类创造力和解决问题能力的潜力。现代AI系统可以协助医生诊断疾病，帮助科学家发现新材料，使艺术家探索新的表达形式，并支持教育工作者个性化学习体验。
@@ -430,7 +456,11 @@ AI的旅程最终是人类智慧的故事——我们永无止境地追求创造
       }
 
       // 问候类
-      if (lowerPrompt.includes('hello') || lowerPrompt.includes('hi') || lowerPrompt.includes('你好')) {
+      if (
+        lowerPrompt.includes('hello') ||
+        lowerPrompt.includes('hi') ||
+        lowerPrompt.includes('你好')
+      ) {
         return `你好！很高兴见到您。我是DeepSeek，今天我在这里帮助您解决任何需要协助的问题。
 
 无论您是在寻求创意项目的帮助，需要分析或解释，想要头脑风暴，还是只是想进行一次有趣的对话，我都准备好为您提供帮助。我致力于提供深思熟虑、详细且真正有用的回答。
@@ -439,7 +469,11 @@ AI的旅程最终是人类智慧的故事——我们永无止境地追求创造
       }
 
       // 分析类
-      if (lowerPrompt.includes('analyze') || lowerPrompt.includes('analysis') || lowerPrompt.includes('分析')) {
+      if (
+        lowerPrompt.includes('analyze') ||
+        lowerPrompt.includes('analysis') ||
+        lowerPrompt.includes('分析')
+      ) {
         return `I'd be happy to help with your analysis. To provide the most thorough and relevant insights, I'll need to understand what specifically you'd like me to examine.
 
 **For effective analysis, I can help with:**
@@ -525,11 +559,13 @@ Please share the specific subject, data, or material you'd like me to analyze, a
       content: choice.message.content || '',
       provider: AIProvider.OPENAI,
       model,
-      usage: response.usage ? {
-        promptTokens: response.usage.prompt_tokens,
-        completionTokens: response.usage.completion_tokens,
-        totalTokens: response.usage.total_tokens,
-      } : undefined,
+      usage: response.usage
+        ? {
+            promptTokens: response.usage.prompt_tokens,
+            completionTokens: response.usage.completion_tokens,
+            totalTokens: response.usage.total_tokens,
+          }
+        : undefined,
       finishReason: choice.finish_reason || undefined,
     };
   }
@@ -579,7 +615,7 @@ Please share the specific subject, data, or material you'd like me to analyze, a
     // 设置新缓存
     this.responseCache.set(cacheKey, {
       response,
-      timestamp: Date.now()
+      timestamp: Date.now(),
     });
   }
 
@@ -630,17 +666,6 @@ Please share the specific subject, data, or material you'd like me to analyze, a
   }
 
   /**
-   * 创建超时Promise
-   */
-  private createTimeoutPromise(timeoutMs: number): Promise<never> {
-    return new Promise((_, reject) => {
-      setTimeout(() => {
-        reject(new Error(`请求超时 (${timeoutMs}ms)`));
-      }, timeoutMs);
-    });
-  }
-
-  /**
    * 严格按照指令：完全移除快速智能响应，8秒超时直接返回错误
    * 禁止使用任何备选回复，必须使用DeepSeek原生回复
    */
@@ -652,10 +677,14 @@ Please share the specific subject, data, or material you'd like me to analyze, a
   /**
    * 检查服务状态
    */
-  async checkHealth(): Promise<{ status: string; providers: string[]; models: Record<string, string[]> }> {
+  async checkHealth(): Promise<{
+    status: string;
+    providers: string[];
+    models: Record<string, string[]>;
+  }> {
     const providers: string[] = [];
     const models: Record<string, string[]> = {};
-    
+
     if (this.deepseekClient) {
       providers.push('DeepSeek');
       models.deepseek = [DeepSeekModel.V3, DeepSeekModel.R1];
@@ -664,11 +693,11 @@ Please share the specific subject, data, or material you'd like me to analyze, a
       providers.push('OpenAI');
       models.openai = ['gpt-3.5-turbo', 'gpt-4'];
     }
-    
+
     return {
       status: providers.length > 0 ? 'healthy' : 'no_providers',
       providers,
-      models
+      models,
     };
   }
 
@@ -677,14 +706,14 @@ Please share the specific subject, data, or material you'd like me to analyze, a
    */
   getAvailableModels(): Record<string, string[]> {
     const models: Record<string, string[]> = {};
-    
+
     if (this.deepseekClient) {
       models.deepseek = [DeepSeekModel.V3, DeepSeekModel.R1];
     }
     if (this.openaiClient) {
       models.openai = ['gpt-3.5-turbo', 'gpt-4'];
     }
-    
+
     return models;
   }
 
@@ -696,7 +725,7 @@ Please share the specific subject, data, or material you'd like me to analyze, a
       // 验证模型是否可用
       const availableModels = this.getAvailableModels();
       const providerModels = availableModels[provider];
-      
+
       if (!providerModels || !providerModels.includes(model)) {
         throw new Error(`模型 ${model} 在提供商 ${provider} 中不可用`);
       }
@@ -704,7 +733,7 @@ Please share the specific subject, data, or material you'd like me to analyze, a
       // 更新默认配置
       this.config.defaultProvider = provider;
       this.config.defaultModel = model;
-      
+
       console.log(`✅ 已切换到 ${provider}:${model}`);
       return true;
     } catch (error) {
@@ -715,4 +744,4 @@ Please share the specific subject, data, or material you'd like me to analyze, a
 }
 
 // 导出单例实例
-export const aiService = new AIService();
+export const aiService = AIService.getInstance();

@@ -8,17 +8,15 @@ export { WritingGuideModule, writingGuideModule } from './WritingGuideModule';
 export { default } from './WritingGuideModule';
 
 // 导出配置
-export { 
-  writingGuideModuleConfig, 
-  GUIDE_CATEGORIES, 
-  LEARNING_PATHS, 
-  FEATURED_ARTICLES, 
+export {
+  writingGuideModuleConfig,
+  GUIDE_CATEGORIES,
+  LEARNING_PATHS,
+  FEATURED_ARTICLES,
   WRITING_TIPS,
   DIFFICULTY_LEVELS,
-  EXPERT_AUTHORS 
+  EXPERT_AUTHORS,
 } from './WritingGuideConfig';
 
 // 导出类型
 export * from './types';
-
-

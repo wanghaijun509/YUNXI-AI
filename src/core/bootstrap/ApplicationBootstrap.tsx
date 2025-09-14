@@ -5,7 +5,14 @@
 
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useCallback,
+  ReactNode,
+} from 'react';
 import { initializeModuleSystem, getModuleSystemStatus } from '@/core/architecture/ModuleRegistry';
 import { EnterpriseErrorBoundary } from '@/core/components/EnterpriseErrorBoundary';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -62,6 +69,12 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
   });
 
   const [showSplash, setShowSplash] = useState(enableSplashScreen);
+  const [isClient, setIsClient] = useState(false);
+
+  // 确保只在客户端渲染
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const initialize = useCallback(async () => {
     try {
@@ -151,8 +164,10 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
   }, [initialize]);
 
   useEffect(() => {
-    initialize();
-  }, [initialize]);
+    if (isClient) {
+      initialize();
+    }
+  }, [initialize, isClient]);
 
   const contextValue: ApplicationContextType = {
     state,
@@ -168,8 +183,10 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
         enableRecovery={true}
         maxRetries={3}
         fallback={
-          <div className={`min-h-screen flex items-center justify-center bg-gradient-to-br
-            from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20`}>
+          <div
+            className={`min-h-screen flex items-center justify-center bg-gradient-to-br
+            from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20`}
+          >
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -198,8 +215,10 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
   // 启动画面 - 只有在明确启用启动画面且正在加载时才显示
   if (enableSplashScreen && (showSplash || state.isLoading)) {
     return (
-      <div className={`fixed inset-0 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900
-        flex items-center justify-center z-50`}>
+      <div
+        className={`fixed inset-0 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900
+        flex items-center justify-center z-50`}
+      >
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -282,6 +301,11 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
         </motion.div>
       </div>
     );
+  }
+
+  // 服务端渲染时直接显示页面内容
+  if (!isClient) {
+    return <div suppressHydrationWarning>{children}</div>;
   }
 
   // 应用主体

@@ -116,12 +116,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
         upgradeRequired: true,
       },
     ],
-    benefits: [
-      '永久免费使用',
-      '无需信用卡',
-      '基础AI创作工具',
-      '社区支持',
-    ],
+    benefits: ['永久免费使用', '无需信用卡', '基础AI创作工具', '社区支持'],
     targetAudience: ['写作新手', '学生', '轻度用户'],
     useCases: ['学习写作', '短篇创作', '创意练习'],
     metadata: {
@@ -249,13 +244,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
         upgradeRequired: true,
       },
     ],
-    benefits: [
-      '10倍AI请求额度',
-      '全部AI创作工具',
-      '多格式导出',
-      '邮件技术支持',
-      '无广告体验',
-    ],
+    benefits: ['10倍AI请求额度', '全部AI创作工具', '多格式导出', '邮件技术支持', '无广告体验'],
     targetAudience: ['个人作者', '业余作家', '内容创作者'],
     useCases: ['长篇小说', '专业写作', '内容创作'],
     metadata: {
@@ -625,7 +614,8 @@ export const PRICING_FAQS = [
   {
     id: 'faq-4',
     question: '可以升级或降级套餐吗？',
-    answer: '可以随时升级套餐，升级后立即生效。降级需要在当前计费周期结束前操作，将在下个周期生效。',
+    answer:
+      '可以随时升级套餐，升级后立即生效。降级需要在当前计费周期结束前操作，将在下个周期生效。',
     category: 'billing' as const,
     isPopular: false,
     relatedPlans: [PlanType.BASIC, PlanType.PRO, PlanType.PREMIUM],
@@ -641,7 +631,8 @@ export const CUSTOMER_TESTIMONIALS = [
     title: '网络小说作家',
     company: '起点中文网',
     avatar: '/avatars/testimonial-1.jpg',
-    content: '云夕AI大大提升了我的创作效率，AI生成的大纲和角色设定给了我很多灵感。现在我的更新速度提升了50%！',
+    content:
+      '云夕AI大大提升了我的创作效率，AI生成的大纲和角色设定给了我很多灵感。现在我的更新速度提升了50%！',
     rating: 5,
     plan: PlanType.PRO,
     useCase: '网络小说创作',

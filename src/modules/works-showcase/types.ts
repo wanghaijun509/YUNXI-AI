@@ -474,7 +474,15 @@ export interface WorkSearchFilters {
 
 // 排序选项接口
 export interface WorkSortOptions {
-  field: 'relevance' | 'rating' | 'popularity' | 'recent' | 'updated' | 'wordCount' | 'views' | 'likes';
+  field:
+    | 'relevance'
+    | 'rating'
+    | 'popularity'
+    | 'recent'
+    | 'updated'
+    | 'wordCount'
+    | 'views'
+    | 'likes';
   order: 'asc' | 'desc';
   secondary?: {
     field: string;

@@ -7,6 +7,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { NoSSR } from './NoSSR';
 import { Sparkles, Zap, Brain } from 'lucide-react';
 
 interface EnhancedLogoProps {
@@ -237,4 +238,25 @@ export const EnhancedLogo: React.FC<EnhancedLogoProps> = ({
   );
 };
 
-export default EnhancedLogo;
+// 用NoSSR包装以防止Hydration错误
+const EnhancedLogoWithNoSSR: React.FC<EnhancedLogoProps> = (props) => (
+  <NoSSR fallback={
+    <div className={`flex items-center ${props.size === 'sm' ? 'gap-2' : props.size === 'lg' ? 'gap-4' : 'gap-3'} ${props.className || ''}`}>
+      <div
+        className={`${props.size === 'sm' ? 'w-8 h-8' : props.size === 'lg' ? 'w-12 h-12' : 'w-10 h-10'} bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex-shrink-0`}
+      />
+      {props.showText !== false && (
+        <div className="flex flex-col">
+          <span className={`font-bold ${props.size === 'sm' ? 'text-lg' : props.size === 'lg' ? 'text-2xl' : 'text-xl'} text-white`}>
+            云夕AI
+          </span>
+          <span className="text-xs text-white/70">智能创作平台</span>
+        </div>
+      )}
+    </div>
+  }>
+    <EnhancedLogo {...props} />
+  </NoSSR>
+);
+
+export default EnhancedLogoWithNoSSR;

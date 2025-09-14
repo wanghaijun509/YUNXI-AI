@@ -1,0 +1,1045 @@
+﻿{
+    "success":  true,
+    "data":  [
+                 {
+                     "rankType":  "hot",
+                     "rankName":  "热门榜",
+                     "updateTime":  "2025-09-09T17:58:33.141Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "未知小说1",
+                                        "author":  "支云",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2ocf81ff2df3cca327efc3d91195447bd2~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=LlpwW40nd%2F%2FgIL%2FbJzzJJKMRDpA%3D",
+                                        "readCount":  344208,
+                                        "chapterCount":  453,
+                                        "wordCount":  907689,
+                                        "updateTime":  "2025-01-30T08:11:44.000Z",
+                                        "rating":  3.7,
+                                        "status":  "completed",
+                                        "rank":  1,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "未知小说2",
+                                        "author":  "赵骗",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o898a78361cf265bb15cca0ed99c9feaf~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=9zdUUq2AprCDHum7S6mI4UOUFrg%3D",
+                                        "readCount":  257820,
+                                        "chapterCount":  477,
+                                        "wordCount":  954335,
+                                        "updateTime":  "2025-09-09T15:52:44.000Z",
+                                        "rating":  3.4,
+                                        "status":  "ongoing",
+                                        "rank":  2,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "未知小说3",
+                                        "author":  "羡鱼珂",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oeb0bae6306083d052e52c421f5bed7b0~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=Rvz0PQnt4sAY1jRuufq%2BI8jocRg%3D",
+                                        "readCount":  237706,
+                                        "chapterCount":  239,
+                                        "wordCount":  479236,
+                                        "updateTime":  "2024-03-04T05:59:07.000Z",
+                                        "rating":  3.9,
+                                        "status":  "completed",
+                                        "rank":  3,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "未知小说4",
+                                        "author":  "未知作者4",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o0efbc2a236d5e239df84192ad8e48476~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=4qLFIw8niKGYuu7YcuD5QhoE8Eo%3D",
+                                        "readCount":  217814,
+                                        "chapterCount":  212,
+                                        "wordCount":  424158,
+                                        "updateTime":  "2025-01-21T16:40:23.000Z",
+                                        "rating":  3.7,
+                                        "status":  "completed",
+                                        "rank":  4,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "未知小说5",
+                                        "author":  "空留",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oe82e12ce69eb1e8bb626cfe46f1ca5c1~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=DtBtnaECOXah%2Fu%2BJSfJ4XrcAeLw%3D",
+                                        "readCount":  181352,
+                                        "chapterCount":  581,
+                                        "wordCount":  1163967,
+                                        "updateTime":  "2024-08-02T20:54:37.000Z",
+                                        "rating":  4.5,
+                                        "status":  "completed",
+                                        "rank":  5,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "未知小说6",
+                                        "author":  "南婉徐",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/851cba9b1f6b70a49f30779daf743229~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=wIa1j%2BPEmD7yH8ZVDVNaIk8sv8M%3D",
+                                        "readCount":  138846,
+                                        "chapterCount":  2056,
+                                        "wordCount":  4112215,
+                                        "updateTime":  "2025-05-24T12:11:58.000Z",
+                                        "rating":  3.9,
+                                        "status":  "completed",
+                                        "rank":  6,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "未知小说7",
+                                        "author":  "未知作者7",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o374d324c6c9a0170d688aaeb9a4a9f60~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=khZ0wXC4EjzcogdtW2VQEkrela0%3D",
+                                        "readCount":  132640,
+                                        "chapterCount":  722,
+                                        "wordCount":  1445326,
+                                        "updateTime":  "2025-09-09T12:30:05.000Z",
+                                        "rating":  4.6,
+                                        "status":  "ongoing",
+                                        "rank":  7,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "未知小说8",
+                                        "author":  "未知作者8",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oaa235450f4b0068aba7cab1598548383~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=ErBVy0fZJjmXBLvn%2B%2FZmngA0gvk%3D",
+                                        "readCount":  124564,
+                                        "chapterCount":  673,
+                                        "wordCount":  1346279,
+                                        "updateTime":  "2025-07-26T08:06:19.000Z",
+                                        "rating":  4.7,
+                                        "status":  "completed",
+                                        "rank":  8,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "未知小说9",
+                                        "author":  "木香台",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o291b8e601973d03ded0a3bafa2dcea21~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=tR9qHvYRHhgTHr8dyyplqvTvYEg%3D",
+                                        "readCount":  119387,
+                                        "chapterCount":  526,
+                                        "wordCount":  1052544,
+                                        "updateTime":  "2025-07-28T16:12:25.000Z",
+                                        "rating":  4.7,
+                                        "status":  "completed",
+                                        "rank":  9,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "未知小说10",
+                                        "author":  "衣漾澄",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o703f19a02f5cb12054717e28c54b52ee~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045511\u0026x-signature=KoHhxejYnIMGe0n9D8M7oDgbW8Y%3D",
+                                        "readCount":  104601,
+                                        "chapterCount":  558,
+                                        "wordCount":  1116587,
+                                        "updateTime":  "2025-01-15T05:56:07.000Z",
+                                        "rating":  3.1,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    }
+                                ]
+                 },
+                 {
+                     "rankType":  "new",
+                     "rankName":  "新书榜",
+                     "updateTime":  "2025-09-09T17:58:33.359Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "未知小说1",
+                                        "author":  "赵骗",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o898a78361cf265bb15cca0ed99c9feaf~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=vxS6FIdiluIEqzx9PYGWlwCLC9s%3D",
+                                        "readCount":  257820,
+                                        "chapterCount":  477,
+                                        "wordCount":  954335,
+                                        "updateTime":  "2025-09-09T15:52:44.000Z",
+                                        "rating":  3,
+                                        "status":  "ongoing",
+                                        "rank":  1,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "未知小说2",
+                                        "author":  "未知作者2",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o374d324c6c9a0170d688aaeb9a4a9f60~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=yKQYDAjIUaVpQGH3qOgW1bpCyNk%3D",
+                                        "readCount":  132640,
+                                        "chapterCount":  722,
+                                        "wordCount":  1445326,
+                                        "updateTime":  "2025-09-09T12:30:05.000Z",
+                                        "rating":  4.6,
+                                        "status":  "ongoing",
+                                        "rank":  2,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "未知小说3",
+                                        "author":  "木香台",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o291b8e601973d03ded0a3bafa2dcea21~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=A7qnXz9GJd6d8MioU8G4hMwsYkU%3D",
+                                        "readCount":  119387,
+                                        "chapterCount":  526,
+                                        "wordCount":  1052544,
+                                        "updateTime":  "2025-07-28T16:12:25.000Z",
+                                        "rating":  4.9,
+                                        "status":  "completed",
+                                        "rank":  3,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "未知小说4",
+                                        "author":  "未知作者4",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oaa235450f4b0068aba7cab1598548383~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=l%2F57mpaLz5pIBLHjIS5IH0jZcaM%3D",
+                                        "readCount":  124564,
+                                        "chapterCount":  673,
+                                        "wordCount":  1346279,
+                                        "updateTime":  "2025-07-26T08:06:19.000Z",
+                                        "rating":  4.5,
+                                        "status":  "ongoing",
+                                        "rank":  4,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "未知小说5",
+                                        "author":  "南婉徐",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/851cba9b1f6b70a49f30779daf743229~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=QKPO93lHSM4%2BHhEk7tzqRC2nlR4%3D",
+                                        "readCount":  138846,
+                                        "chapterCount":  2056,
+                                        "wordCount":  4112215,
+                                        "updateTime":  "2025-05-24T12:11:58.000Z",
+                                        "rating":  4.4,
+                                        "status":  "ongoing",
+                                        "rank":  5,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "未知小说6",
+                                        "author":  "支云",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p9-reading-sign.fqnovelpic.com/novel-pic/p2ocf81ff2df3cca327efc3d91195447bd2~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=t7mfvN02yKHGCBrnmhWMGm6y6xU%3D",
+                                        "readCount":  344208,
+                                        "chapterCount":  453,
+                                        "wordCount":  907689,
+                                        "updateTime":  "2025-01-30T08:11:44.000Z",
+                                        "rating":  3.1,
+                                        "status":  "ongoing",
+                                        "rank":  6,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "未知小说7",
+                                        "author":  "未知作者7",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o0efbc2a236d5e239df84192ad8e48476~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=UAxUmZyJ406w0O%2BRcG3AdADLL00%3D",
+                                        "readCount":  217814,
+                                        "chapterCount":  212,
+                                        "wordCount":  424158,
+                                        "updateTime":  "2025-01-21T16:40:23.000Z",
+                                        "rating":  3.9,
+                                        "status":  "ongoing",
+                                        "rank":  7,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "未知小说8",
+                                        "author":  "衣漾澄",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o703f19a02f5cb12054717e28c54b52ee~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=0NVp%2FP4GaFAdg2trFTSi6OrIO7o%3D",
+                                        "readCount":  104601,
+                                        "chapterCount":  558,
+                                        "wordCount":  1116587,
+                                        "updateTime":  "2025-01-15T05:56:07.000Z",
+                                        "rating":  3.3,
+                                        "status":  "ongoing",
+                                        "rank":  8,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "未知小说9",
+                                        "author":  "空留",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oe82e12ce69eb1e8bb626cfe46f1ca5c1~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=wsAwmCD0leuY%2F9%2BcocZkXP%2FFyJA%3D",
+                                        "readCount":  181352,
+                                        "chapterCount":  581,
+                                        "wordCount":  1163967,
+                                        "updateTime":  "2024-08-02T20:54:37.000Z",
+                                        "rating":  4.5,
+                                        "status":  "ongoing",
+                                        "rank":  9,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "未知小说10",
+                                        "author":  "羡鱼珂",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oeb0bae6306083d052e52c421f5bed7b0~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045513\u0026x-signature=%2F84RX6fNOmGT4DkUuUmb41N16Kg%3D",
+                                        "readCount":  237706,
+                                        "chapterCount":  239,
+                                        "wordCount":  479236,
+                                        "updateTime":  "2024-03-04T05:59:07.000Z",
+                                        "rating":  4.1,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    }
+                                ]
+                 },
+                 {
+                     "rankType":  "complete",
+                     "rankName":  "完本榜",
+                     "updateTime":  "2025-09-09T17:58:35.155Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "未知小说1",
+                                        "author":  "支云",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2ocf81ff2df3cca327efc3d91195447bd2~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=frc63yuwGMKQzI0XLjIpckrRDhM%3D",
+                                        "readCount":  344208,
+                                        "chapterCount":  453,
+                                        "wordCount":  907689,
+                                        "updateTime":  "2025-01-30T08:11:44.000Z",
+                                        "rating":  3.4,
+                                        "status":  "completed",
+                                        "rank":  1,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "未知小说2",
+                                        "author":  "赵骗",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o898a78361cf265bb15cca0ed99c9feaf~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=pi4kIw6WGPE6GIY0%2FaShNUViHcE%3D",
+                                        "readCount":  257820,
+                                        "chapterCount":  477,
+                                        "wordCount":  954335,
+                                        "updateTime":  "2025-09-09T15:52:44.000Z",
+                                        "rating":  4.2,
+                                        "status":  "completed",
+                                        "rank":  2,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "未知小说3",
+                                        "author":  "羡鱼珂",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oeb0bae6306083d052e52c421f5bed7b0~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=ZtFWEwDaxN5p8AAOIkZIZdJ3AjA%3D",
+                                        "readCount":  237706,
+                                        "chapterCount":  239,
+                                        "wordCount":  479236,
+                                        "updateTime":  "2024-03-04T05:59:07.000Z",
+                                        "rating":  3.6,
+                                        "status":  "completed",
+                                        "rank":  3,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "未知小说4",
+                                        "author":  "未知作者4",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o0efbc2a236d5e239df84192ad8e48476~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=TGXrG5lM%2B1RTUmA%2FLsJ9iSeOv4g%3D",
+                                        "readCount":  217814,
+                                        "chapterCount":  212,
+                                        "wordCount":  424158,
+                                        "updateTime":  "2025-01-21T16:40:23.000Z",
+                                        "rating":  3.3,
+                                        "status":  "completed",
+                                        "rank":  4,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "未知小说5",
+                                        "author":  "空留",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oe82e12ce69eb1e8bb626cfe46f1ca5c1~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=60Khb083yLs849PF2dziiostwiQ%3D",
+                                        "readCount":  181352,
+                                        "chapterCount":  581,
+                                        "wordCount":  1163967,
+                                        "updateTime":  "2024-08-02T20:54:37.000Z",
+                                        "rating":  4.5,
+                                        "status":  "completed",
+                                        "rank":  5,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "未知小说6",
+                                        "author":  "南婉徐",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/851cba9b1f6b70a49f30779daf743229~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=Wnrl5f97%2Bin5bexrRvihp6W5Yls%3D",
+                                        "readCount":  138846,
+                                        "chapterCount":  2056,
+                                        "wordCount":  4112215,
+                                        "updateTime":  "2025-05-24T12:11:58.000Z",
+                                        "rating":  4.4,
+                                        "status":  "completed",
+                                        "rank":  6,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "未知小说7",
+                                        "author":  "未知作者7",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o374d324c6c9a0170d688aaeb9a4a9f60~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=NlR6mxiLMyA1MKw6GqQPvSMOX8Q%3D",
+                                        "readCount":  132640,
+                                        "chapterCount":  722,
+                                        "wordCount":  1445326,
+                                        "updateTime":  "2025-09-09T12:30:05.000Z",
+                                        "rating":  5,
+                                        "status":  "completed",
+                                        "rank":  7,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "未知小说8",
+                                        "author":  "未知作者8",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oaa235450f4b0068aba7cab1598548383~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=HgZHQMAvXAzi6BgDEFVbSTjZe7M%3D",
+                                        "readCount":  124564,
+                                        "chapterCount":  673,
+                                        "wordCount":  1346279,
+                                        "updateTime":  "2025-07-26T08:06:19.000Z",
+                                        "rating":  3.5,
+                                        "status":  "completed",
+                                        "rank":  8,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "未知小说9",
+                                        "author":  "木香台",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o291b8e601973d03ded0a3bafa2dcea21~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=YUZd0TM%2BeAjDpeZKnc%2FBKu%2FvrYs%3D",
+                                        "readCount":  119387,
+                                        "chapterCount":  526,
+                                        "wordCount":  1052544,
+                                        "updateTime":  "2025-07-28T16:12:25.000Z",
+                                        "rating":  4.7,
+                                        "status":  "completed",
+                                        "rank":  9,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "未知小说10",
+                                        "author":  "衣漾澄",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o703f19a02f5cb12054717e28c54b52ee~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045515\u0026x-signature=kBnhaxPmgPOKoOfoJyKYS0f6VJ0%3D",
+                                        "readCount":  104601,
+                                        "chapterCount":  558,
+                                        "wordCount":  1116587,
+                                        "updateTime":  "2025-01-15T05:56:07.000Z",
+                                        "rating":  3.1,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    }
+                                ]
+                 },
+                 {
+                     "rankType":  "male",
+                     "rankName":  "男频榜",
+                     "updateTime":  "2025-09-09T17:58:37.730Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "未知小说1",
+                                        "author":  "支云",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2ocf81ff2df3cca327efc3d91195447bd2~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=ZWIjX8P1m9VzJweNJpS9Bh3vMQs%3D",
+                                        "readCount":  344208,
+                                        "chapterCount":  453,
+                                        "wordCount":  907689,
+                                        "updateTime":  "2025-01-30T08:11:44.000Z",
+                                        "rating":  3.6,
+                                        "status":  "completed",
+                                        "rank":  1,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "未知小说2",
+                                        "author":  "赵骗",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o898a78361cf265bb15cca0ed99c9feaf~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=v6gkvBjPjlYhmVFWwKH89iBEp1c%3D",
+                                        "readCount":  257820,
+                                        "chapterCount":  477,
+                                        "wordCount":  954335,
+                                        "updateTime":  "2025-09-09T15:52:44.000Z",
+                                        "rating":  3.1,
+                                        "status":  "ongoing",
+                                        "rank":  2,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "未知小说3",
+                                        "author":  "羡鱼珂",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oeb0bae6306083d052e52c421f5bed7b0~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=VKzJY4ej9TA1mxhlAoIuyrW1e08%3D",
+                                        "readCount":  237706,
+                                        "chapterCount":  239,
+                                        "wordCount":  479236,
+                                        "updateTime":  "2024-03-04T05:59:07.000Z",
+                                        "rating":  3.4,
+                                        "status":  "completed",
+                                        "rank":  3,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "未知小说4",
+                                        "author":  "未知作者4",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o0efbc2a236d5e239df84192ad8e48476~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=X36VK0zDEM87FnrX7WQaJY0BS3g%3D",
+                                        "readCount":  217814,
+                                        "chapterCount":  212,
+                                        "wordCount":  424158,
+                                        "updateTime":  "2025-01-21T16:40:23.000Z",
+                                        "rating":  4.9,
+                                        "status":  "completed",
+                                        "rank":  4,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "未知小说5",
+                                        "author":  "空留",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oe82e12ce69eb1e8bb626cfe46f1ca5c1~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=N1cFw9lzbsZAILdO0tD8S%2BS38Jc%3D",
+                                        "readCount":  181352,
+                                        "chapterCount":  581,
+                                        "wordCount":  1163967,
+                                        "updateTime":  "2024-08-02T20:54:37.000Z",
+                                        "rating":  3.8,
+                                        "status":  "completed",
+                                        "rank":  5,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "未知小说6",
+                                        "author":  "南婉徐",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/851cba9b1f6b70a49f30779daf743229~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=MJ7PAvdOi0%2BqmDbxXGBXfhEDdEY%3D",
+                                        "readCount":  138846,
+                                        "chapterCount":  2056,
+                                        "wordCount":  4112215,
+                                        "updateTime":  "2025-05-24T12:11:58.000Z",
+                                        "rating":  3.2,
+                                        "status":  "completed",
+                                        "rank":  6,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "未知小说7",
+                                        "author":  "未知作者7",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o374d324c6c9a0170d688aaeb9a4a9f60~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=6ubIxZI%2FM%2BPCcEVqvCMNV5QId6c%3D",
+                                        "readCount":  132640,
+                                        "chapterCount":  722,
+                                        "wordCount":  1445326,
+                                        "updateTime":  "2025-09-09T12:30:05.000Z",
+                                        "rating":  3.4,
+                                        "status":  "ongoing",
+                                        "rank":  7,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "未知小说8",
+                                        "author":  "未知作者8",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oaa235450f4b0068aba7cab1598548383~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=HG3Vk0gxw%2BUj99kArdbMHHVpCVA%3D",
+                                        "readCount":  124564,
+                                        "chapterCount":  673,
+                                        "wordCount":  1346279,
+                                        "updateTime":  "2025-07-26T08:06:19.000Z",
+                                        "rating":  3.5,
+                                        "status":  "completed",
+                                        "rank":  8,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "未知小说9",
+                                        "author":  "木香台",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o291b8e601973d03ded0a3bafa2dcea21~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=WxtYfuwWN5MQrLu7TkvQvV8sH%2FU%3D",
+                                        "readCount":  119387,
+                                        "chapterCount":  526,
+                                        "wordCount":  1052544,
+                                        "updateTime":  "2025-07-28T16:12:25.000Z",
+                                        "rating":  4.2,
+                                        "status":  "completed",
+                                        "rank":  9,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "未知小说10",
+                                        "author":  "衣漾澄",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o703f19a02f5cb12054717e28c54b52ee~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045517\u0026x-signature=Y%2BLOUioE10gjTRhOyKstCL5D8WE%3D",
+                                        "readCount":  104601,
+                                        "chapterCount":  558,
+                                        "wordCount":  1116587,
+                                        "updateTime":  "2025-01-15T05:56:07.000Z",
+                                        "rating":  4.1,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    }
+                                ]
+                 },
+                 {
+                     "rankType":  "female",
+                     "rankName":  "女频榜",
+                     "updateTime":  "2025-09-09T17:58:39.987Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "未知小说1",
+                                        "author":  "支云",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2ocf81ff2df3cca327efc3d91195447bd2~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=GIfK%2FMukAC%2BKouKrwMveF%2FDjfDI%3D",
+                                        "readCount":  344208,
+                                        "chapterCount":  453,
+                                        "wordCount":  907689,
+                                        "updateTime":  "2025-01-30T08:11:44.000Z",
+                                        "rating":  4.9,
+                                        "status":  "completed",
+                                        "rank":  1,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "未知小说2",
+                                        "author":  "赵骗",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o898a78361cf265bb15cca0ed99c9feaf~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=WoCyNZFQ9P16m%2F4OdprEbizSmN0%3D",
+                                        "readCount":  257820,
+                                        "chapterCount":  477,
+                                        "wordCount":  954335,
+                                        "updateTime":  "2025-09-09T15:52:44.000Z",
+                                        "rating":  4,
+                                        "status":  "ongoing",
+                                        "rank":  2,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "未知小说3",
+                                        "author":  "羡鱼珂",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oeb0bae6306083d052e52c421f5bed7b0~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=PKQz%2Bo78MBRRolRY9EGcECfuyUQ%3D",
+                                        "readCount":  237706,
+                                        "chapterCount":  239,
+                                        "wordCount":  479236,
+                                        "updateTime":  "2024-03-04T05:59:07.000Z",
+                                        "rating":  4,
+                                        "status":  "completed",
+                                        "rank":  3,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "未知小说4",
+                                        "author":  "未知作者4",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o0efbc2a236d5e239df84192ad8e48476~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=99b%2BRWUP%2BADfNXkNF4L5KPKzXdk%3D",
+                                        "readCount":  217814,
+                                        "chapterCount":  212,
+                                        "wordCount":  424158,
+                                        "updateTime":  "2025-01-21T16:40:23.000Z",
+                                        "rating":  4.6,
+                                        "status":  "completed",
+                                        "rank":  4,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "未知小说5",
+                                        "author":  "空留",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oe82e12ce69eb1e8bb626cfe46f1ca5c1~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=lZFG9zbB3vw18Cd1rbTPtC8Y2wU%3D",
+                                        "readCount":  181352,
+                                        "chapterCount":  581,
+                                        "wordCount":  1163967,
+                                        "updateTime":  "2024-08-02T20:54:37.000Z",
+                                        "rating":  3.4,
+                                        "status":  "completed",
+                                        "rank":  5,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "未知小说6",
+                                        "author":  "南婉徐",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/851cba9b1f6b70a49f30779daf743229~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=B6KIR3Rk3Rv5AS8TL0OCn%2B7kZyU%3D",
+                                        "readCount":  138846,
+                                        "chapterCount":  2056,
+                                        "wordCount":  4112215,
+                                        "updateTime":  "2025-05-24T12:11:58.000Z",
+                                        "rating":  4.4,
+                                        "status":  "completed",
+                                        "rank":  6,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "未知小说7",
+                                        "author":  "未知作者7",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o374d324c6c9a0170d688aaeb9a4a9f60~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=EMtVZw8aRYGOw3pMMbRWzKypPTc%3D",
+                                        "readCount":  132640,
+                                        "chapterCount":  722,
+                                        "wordCount":  1445326,
+                                        "updateTime":  "2025-09-09T12:30:05.000Z",
+                                        "rating":  3.2,
+                                        "status":  "ongoing",
+                                        "rank":  7,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "未知小说8",
+                                        "author":  "未知作者8",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2oaa235450f4b0068aba7cab1598548383~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=Mt1kycVfMcS4DhAlUAcIP09gST8%3D",
+                                        "readCount":  124564,
+                                        "chapterCount":  673,
+                                        "wordCount":  1346279,
+                                        "updateTime":  "2025-07-26T08:06:19.000Z",
+                                        "rating":  3.8,
+                                        "status":  "completed",
+                                        "rank":  8,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "未知小说9",
+                                        "author":  "木香台",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o291b8e601973d03ded0a3bafa2dcea21~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=JJEql8Z5bL%2BfQgtIToBFTjIL1sY%3D",
+                                        "readCount":  119387,
+                                        "chapterCount":  526,
+                                        "wordCount":  1052544,
+                                        "updateTime":  "2025-07-28T16:12:25.000Z",
+                                        "rating":  3.1,
+                                        "status":  "completed",
+                                        "rank":  9,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "未知小说10",
+                                        "author":  "衣漾澄",
+                                        "category":  "其他",
+                                        "tags":  [
+                                                     "其他"
+                                                 ],
+                                        "description":  "精彩内容，敬请期待...",
+                                        "coverUrl":  "https://p3-reading-sign.fqnovelpic.com/novel-pic/p2o703f19a02f5cb12054717e28c54b52ee~tplv-resize:225:0.image?lk3s=5b7047ff\u0026x-expires=1758045520\u0026x-signature=RkgueuGYLxrjDp8VmqQPrEzEhKw%3D",
+                                        "readCount":  104601,
+                                        "chapterCount":  558,
+                                        "wordCount":  1116587,
+                                        "updateTime":  "2025-01-15T05:56:07.000Z",
+                                        "rating":  4.5,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    }
+                                ]
+                 }
+             ],
+    "meta":  {
+                 "total":  5,
+                 "timestamp":  "2025-09-09T17:58:39.987Z",
+                 "cached":  true
+             }
+}

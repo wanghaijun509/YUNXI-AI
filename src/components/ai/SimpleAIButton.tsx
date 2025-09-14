@@ -20,7 +20,7 @@ export const SimpleAIButton: React.FC = () => {
       <button
         onClick={handleClick}
         className="w-16 h-16 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg cursor-pointer"
-        style={{ 
+        style={{
           position: 'fixed',
           right: '24px',
           top: '33%',
@@ -32,16 +32,18 @@ export const SimpleAIButton: React.FC = () => {
           borderRadius: '50%',
           border: 'none',
           cursor: 'pointer',
-          fontSize: '12px'
+          fontSize: '12px',
         }}
       >
-        Test<br/>
-        {clickCount}<br/>
+        Test
+        <br />
+        {clickCount}
+        <br />
         {isOpen ? 'ON' : 'OFF'}
       </button>
-      
+
       {isOpen && (
-        <div 
+        <div
           className="fixed right-20 top-1/3 bg-white text-black p-4 rounded shadow-lg"
           style={{
             position: 'fixed',
@@ -52,7 +54,7 @@ export const SimpleAIButton: React.FC = () => {
             color: 'black',
             padding: '16px',
             borderRadius: '8px',
-            boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)'
+            boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
           }}
         >
           测试面板打开了！点击次数: {clickCount}

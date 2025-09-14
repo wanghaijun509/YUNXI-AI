@@ -7,14 +7,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Menu,
-  X,
-  User,
-  Settings,
-  LogOut,
-  Sparkles,
-} from 'lucide-react';
+import { Menu, X, User, Settings, LogOut, Sparkles } from 'lucide-react';
 
 interface MobileMenuModuleProps {
   className?: string;
@@ -174,8 +167,10 @@ export const MobileMenuModule: React.FC<MobileMenuModuleProps> = ({ className = 
                   ) : (
                     <div className="space-y-2">
                       <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-lg">
-                        <div className={`w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600
-                          rounded-full flex items-center justify-center`}>
+                        <div
+                          className={`w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600
+                          rounded-full flex items-center justify-center`}
+                        >
                           <User size={18} className="text-white" />
                         </div>
                         <div>

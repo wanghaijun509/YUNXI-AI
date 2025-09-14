@@ -1,0 +1,1095 @@
+﻿{
+    "success":  true,
+    "data":  [
+                 {
+                     "rankType":  "hot",
+                     "rankName":  "热门榜",
+                     "updateTime":  "2025-09-09T17:35:04.760Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "热门小说标题1",
+                                        "author":  "作者1",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/1.jpg",
+                                        "readCount":  362415,
+                                        "chapterCount":  2030,
+                                        "wordCount":  4395016,
+                                        "updateTime":  "2025-09-06T01:10:13.204Z",
+                                        "rating":  4,
+                                        "status":  "ongoing",
+                                        "rank":  1,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "热门小说标题2",
+                                        "author":  "作者2",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/2.jpg",
+                                        "readCount":  651594,
+                                        "chapterCount":  1513,
+                                        "wordCount":  3294337,
+                                        "updateTime":  "2025-09-07T06:01:01.933Z",
+                                        "rating":  3.5,
+                                        "status":  "completed",
+                                        "rank":  2,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "热门小说标题3",
+                                        "author":  "作者3",
+                                        "category":  "言情",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的言情小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/3.jpg",
+                                        "readCount":  533558,
+                                        "chapterCount":  982,
+                                        "wordCount":  4082632,
+                                        "updateTime":  "2025-09-08T00:55:34.766Z",
+                                        "rating":  3.3,
+                                        "status":  "ongoing",
+                                        "rank":  3,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "热门小说标题4",
+                                        "author":  "作者4",
+                                        "category":  "科幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的科幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/4.jpg",
+                                        "readCount":  574102,
+                                        "chapterCount":  787,
+                                        "wordCount":  2451812,
+                                        "updateTime":  "2025-09-09T16:38:16.106Z",
+                                        "rating":  3.9,
+                                        "status":  "completed",
+                                        "rank":  4,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "热门小说标题5",
+                                        "author":  "作者5",
+                                        "category":  "悬疑",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的悬疑小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/5.jpg",
+                                        "readCount":  334982,
+                                        "chapterCount":  153,
+                                        "wordCount":  1821558,
+                                        "updateTime":  "2025-09-03T03:39:27.367Z",
+                                        "rating":  3.8,
+                                        "status":  "ongoing",
+                                        "rank":  5,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "热门小说标题6",
+                                        "author":  "作者6",
+                                        "category":  "历史",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的历史小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/6.jpg",
+                                        "readCount":  245122,
+                                        "chapterCount":  877,
+                                        "wordCount":  1085640,
+                                        "updateTime":  "2025-09-03T20:53:36.385Z",
+                                        "rating":  3.3,
+                                        "status":  "completed",
+                                        "rank":  6,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "热门小说标题7",
+                                        "author":  "作者7",
+                                        "category":  "军事",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的军事小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/7.jpg",
+                                        "readCount":  253083,
+                                        "chapterCount":  109,
+                                        "wordCount":  1036799,
+                                        "updateTime":  "2025-09-04T14:27:19.068Z",
+                                        "rating":  3.7,
+                                        "status":  "ongoing",
+                                        "rank":  7,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "热门小说标题8",
+                                        "author":  "作者8",
+                                        "category":  "游戏",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的游戏小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/8.jpg",
+                                        "readCount":  750260,
+                                        "chapterCount":  950,
+                                        "wordCount":  1343790,
+                                        "updateTime":  "2025-09-08T01:34:10.987Z",
+                                        "rating":  4.6,
+                                        "status":  "completed",
+                                        "rank":  8,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "热门小说标题9",
+                                        "author":  "作者9",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/9.jpg",
+                                        "readCount":  728011,
+                                        "chapterCount":  1596,
+                                        "wordCount":  1434798,
+                                        "updateTime":  "2025-09-08T23:43:08.863Z",
+                                        "rating":  3.5,
+                                        "status":  "ongoing",
+                                        "rank":  9,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "热门小说标题10",
+                                        "author":  "作者10",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/10.jpg",
+                                        "readCount":  837929,
+                                        "chapterCount":  609,
+                                        "wordCount":  5035731,
+                                        "updateTime":  "2025-09-05T22:42:05.241Z",
+                                        "rating":  3.6,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "hot",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    }
+                                ]
+                 },
+                 {
+                     "rankType":  "new",
+                     "rankName":  "新书榜",
+                     "updateTime":  "2025-09-09T17:35:06.275Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "新书小说标题1",
+                                        "author":  "作者1",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/1.jpg",
+                                        "readCount":  186282,
+                                        "chapterCount":  295,
+                                        "wordCount":  1417405,
+                                        "updateTime":  "2025-09-05T12:44:11.075Z",
+                                        "rating":  3.5,
+                                        "status":  "ongoing",
+                                        "rank":  1,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "新书小说标题2",
+                                        "author":  "作者2",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/2.jpg",
+                                        "readCount":  16568,
+                                        "chapterCount":  1537,
+                                        "wordCount":  371234,
+                                        "updateTime":  "2025-09-03T20:37:26.968Z",
+                                        "rating":  4.4,
+                                        "status":  "completed",
+                                        "rank":  2,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "新书小说标题3",
+                                        "author":  "作者3",
+                                        "category":  "言情",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的言情小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/3.jpg",
+                                        "readCount":  884995,
+                                        "chapterCount":  1160,
+                                        "wordCount":  380788,
+                                        "updateTime":  "2025-09-04T03:46:31.508Z",
+                                        "rating":  4.5,
+                                        "status":  "ongoing",
+                                        "rank":  3,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "新书小说标题4",
+                                        "author":  "作者4",
+                                        "category":  "科幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的科幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/4.jpg",
+                                        "readCount":  557743,
+                                        "chapterCount":  1937,
+                                        "wordCount":  1204459,
+                                        "updateTime":  "2025-09-08T23:32:10.111Z",
+                                        "rating":  3.8,
+                                        "status":  "completed",
+                                        "rank":  4,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "新书小说标题5",
+                                        "author":  "作者5",
+                                        "category":  "悬疑",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的悬疑小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/5.jpg",
+                                        "readCount":  159017,
+                                        "chapterCount":  1708,
+                                        "wordCount":  1090979,
+                                        "updateTime":  "2025-09-08T23:49:02.285Z",
+                                        "rating":  4,
+                                        "status":  "ongoing",
+                                        "rank":  5,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "新书小说标题6",
+                                        "author":  "作者6",
+                                        "category":  "历史",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的历史小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/6.jpg",
+                                        "readCount":  946671,
+                                        "chapterCount":  685,
+                                        "wordCount":  3574625,
+                                        "updateTime":  "2025-09-02T23:57:26.484Z",
+                                        "rating":  3.8,
+                                        "status":  "completed",
+                                        "rank":  6,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "新书小说标题7",
+                                        "author":  "作者7",
+                                        "category":  "军事",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的军事小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/7.jpg",
+                                        "readCount":  458411,
+                                        "chapterCount":  820,
+                                        "wordCount":  4450735,
+                                        "updateTime":  "2025-09-04T16:30:11.668Z",
+                                        "rating":  4.6,
+                                        "status":  "ongoing",
+                                        "rank":  7,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "新书小说标题8",
+                                        "author":  "作者8",
+                                        "category":  "游戏",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的游戏小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/8.jpg",
+                                        "readCount":  519487,
+                                        "chapterCount":  1465,
+                                        "wordCount":  348996,
+                                        "updateTime":  "2025-09-02T22:00:29.113Z",
+                                        "rating":  4.4,
+                                        "status":  "completed",
+                                        "rank":  8,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "新书小说标题9",
+                                        "author":  "作者9",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/9.jpg",
+                                        "readCount":  111513,
+                                        "chapterCount":  1673,
+                                        "wordCount":  5017045,
+                                        "updateTime":  "2025-09-07T12:30:27.090Z",
+                                        "rating":  3.3,
+                                        "status":  "ongoing",
+                                        "rank":  9,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "新书小说标题10",
+                                        "author":  "作者10",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/10.jpg",
+                                        "readCount":  576660,
+                                        "chapterCount":  591,
+                                        "wordCount":  2185335,
+                                        "updateTime":  "2025-09-03T05:21:47.934Z",
+                                        "rating":  4.9,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "new",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    }
+                                ]
+                 },
+                 {
+                     "rankType":  "complete",
+                     "rankName":  "完本榜",
+                     "updateTime":  "2025-09-09T17:35:08.727Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "完本小说标题1",
+                                        "author":  "作者1",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/1.jpg",
+                                        "readCount":  16869,
+                                        "chapterCount":  1810,
+                                        "wordCount":  3896842,
+                                        "updateTime":  "2025-09-08T07:41:00.295Z",
+                                        "rating":  3.4,
+                                        "status":  "ongoing",
+                                        "rank":  1,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "完本小说标题2",
+                                        "author":  "作者2",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/2.jpg",
+                                        "readCount":  469493,
+                                        "chapterCount":  708,
+                                        "wordCount":  2376871,
+                                        "updateTime":  "2025-09-07T18:24:36.388Z",
+                                        "rating":  3.5,
+                                        "status":  "completed",
+                                        "rank":  2,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "完本小说标题3",
+                                        "author":  "作者3",
+                                        "category":  "言情",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的言情小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/3.jpg",
+                                        "readCount":  600292,
+                                        "chapterCount":  2052,
+                                        "wordCount":  1255550,
+                                        "updateTime":  "2025-09-05T12:26:06.038Z",
+                                        "rating":  4.5,
+                                        "status":  "ongoing",
+                                        "rank":  3,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "完本小说标题4",
+                                        "author":  "作者4",
+                                        "category":  "科幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的科幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/4.jpg",
+                                        "readCount":  733041,
+                                        "chapterCount":  1373,
+                                        "wordCount":  4291186,
+                                        "updateTime":  "2025-09-06T04:18:34.226Z",
+                                        "rating":  3.2,
+                                        "status":  "completed",
+                                        "rank":  4,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "完本小说标题5",
+                                        "author":  "作者5",
+                                        "category":  "悬疑",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的悬疑小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/5.jpg",
+                                        "readCount":  796579,
+                                        "chapterCount":  1518,
+                                        "wordCount":  4092970,
+                                        "updateTime":  "2025-09-04T18:41:52.680Z",
+                                        "rating":  4.4,
+                                        "status":  "ongoing",
+                                        "rank":  5,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "完本小说标题6",
+                                        "author":  "作者6",
+                                        "category":  "历史",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的历史小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/6.jpg",
+                                        "readCount":  795059,
+                                        "chapterCount":  135,
+                                        "wordCount":  3143024,
+                                        "updateTime":  "2025-09-02T22:51:02.841Z",
+                                        "rating":  4.5,
+                                        "status":  "completed",
+                                        "rank":  6,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "完本小说标题7",
+                                        "author":  "作者7",
+                                        "category":  "军事",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的军事小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/7.jpg",
+                                        "readCount":  711517,
+                                        "chapterCount":  801,
+                                        "wordCount":  4278911,
+                                        "updateTime":  "2025-09-05T06:09:28.371Z",
+                                        "rating":  3.9,
+                                        "status":  "ongoing",
+                                        "rank":  7,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "完本小说标题8",
+                                        "author":  "作者8",
+                                        "category":  "游戏",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的游戏小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/8.jpg",
+                                        "readCount":  618616,
+                                        "chapterCount":  2099,
+                                        "wordCount":  4461584,
+                                        "updateTime":  "2025-09-06T13:40:33.682Z",
+                                        "rating":  3.3,
+                                        "status":  "completed",
+                                        "rank":  8,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "完本小说标题9",
+                                        "author":  "作者9",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/9.jpg",
+                                        "readCount":  708411,
+                                        "chapterCount":  162,
+                                        "wordCount":  4379175,
+                                        "updateTime":  "2025-09-08T14:16:34.179Z",
+                                        "rating":  4.9,
+                                        "status":  "ongoing",
+                                        "rank":  9,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "完本小说标题10",
+                                        "author":  "作者10",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/10.jpg",
+                                        "readCount":  10709,
+                                        "chapterCount":  1238,
+                                        "wordCount":  898595,
+                                        "updateTime":  "2025-09-04T03:42:01.131Z",
+                                        "rating":  4.6,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "complete",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    }
+                                ]
+                 },
+                 {
+                     "rankType":  "male",
+                     "rankName":  "男频榜",
+                     "updateTime":  "2025-09-09T17:35:11.550Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "完本小说标题1",
+                                        "author":  "作者1",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/1.jpg",
+                                        "readCount":  503503,
+                                        "chapterCount":  2081,
+                                        "wordCount":  4157426,
+                                        "updateTime":  "2025-09-04T19:35:42.113Z",
+                                        "rating":  4.7,
+                                        "status":  "ongoing",
+                                        "rank":  1,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "完本小说标题2",
+                                        "author":  "作者2",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/2.jpg",
+                                        "readCount":  862087,
+                                        "chapterCount":  2015,
+                                        "wordCount":  4915270,
+                                        "updateTime":  "2025-09-06T17:48:45.838Z",
+                                        "rating":  4,
+                                        "status":  "completed",
+                                        "rank":  2,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "完本小说标题3",
+                                        "author":  "作者3",
+                                        "category":  "言情",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的言情小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/3.jpg",
+                                        "readCount":  798733,
+                                        "chapterCount":  1376,
+                                        "wordCount":  3200304,
+                                        "updateTime":  "2025-09-07T19:40:59.511Z",
+                                        "rating":  3.9,
+                                        "status":  "ongoing",
+                                        "rank":  3,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "完本小说标题4",
+                                        "author":  "作者4",
+                                        "category":  "科幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的科幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/4.jpg",
+                                        "readCount":  366980,
+                                        "chapterCount":  963,
+                                        "wordCount":  5045789,
+                                        "updateTime":  "2025-09-04T05:10:56.814Z",
+                                        "rating":  3.5,
+                                        "status":  "completed",
+                                        "rank":  4,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "完本小说标题5",
+                                        "author":  "作者5",
+                                        "category":  "悬疑",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的悬疑小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/5.jpg",
+                                        "readCount":  809652,
+                                        "chapterCount":  1102,
+                                        "wordCount":  766415,
+                                        "updateTime":  "2025-09-07T18:55:32.671Z",
+                                        "rating":  4.2,
+                                        "status":  "ongoing",
+                                        "rank":  5,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "完本小说标题6",
+                                        "author":  "作者6",
+                                        "category":  "历史",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的历史小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/6.jpg",
+                                        "readCount":  844749,
+                                        "chapterCount":  828,
+                                        "wordCount":  4279145,
+                                        "updateTime":  "2025-09-05T01:37:21.410Z",
+                                        "rating":  4.8,
+                                        "status":  "completed",
+                                        "rank":  6,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "完本小说标题7",
+                                        "author":  "作者7",
+                                        "category":  "军事",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的军事小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/7.jpg",
+                                        "readCount":  837145,
+                                        "chapterCount":  1659,
+                                        "wordCount":  719182,
+                                        "updateTime":  "2025-09-06T16:38:09.643Z",
+                                        "rating":  4.6,
+                                        "status":  "ongoing",
+                                        "rank":  7,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "完本小说标题8",
+                                        "author":  "作者8",
+                                        "category":  "游戏",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的游戏小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/8.jpg",
+                                        "readCount":  469460,
+                                        "chapterCount":  697,
+                                        "wordCount":  2076710,
+                                        "updateTime":  "2025-09-06T08:47:50.168Z",
+                                        "rating":  4.7,
+                                        "status":  "completed",
+                                        "rank":  8,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "完本小说标题9",
+                                        "author":  "作者9",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/9.jpg",
+                                        "readCount":  318741,
+                                        "chapterCount":  1170,
+                                        "wordCount":  2554100,
+                                        "updateTime":  "2025-09-03T07:10:06.522Z",
+                                        "rating":  4.3,
+                                        "status":  "ongoing",
+                                        "rank":  9,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "完本小说标题10",
+                                        "author":  "作者10",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/10.jpg",
+                                        "readCount":  1007527,
+                                        "chapterCount":  1279,
+                                        "wordCount":  3376794,
+                                        "updateTime":  "2025-09-04T21:55:16.705Z",
+                                        "rating":  3.5,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "male",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    }
+                                ]
+                 },
+                 {
+                     "rankType":  "female",
+                     "rankName":  "女频榜",
+                     "updateTime":  "2025-09-09T17:35:13.935Z",
+                     "novels":  [
+                                    {
+                                        "id":  "7200738711116450877",
+                                        "title":  "完本小说标题1",
+                                        "author":  "作者1",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/1.jpg",
+                                        "readCount":  412519,
+                                        "chapterCount":  1447,
+                                        "wordCount":  3991618,
+                                        "updateTime":  "2025-09-03T01:35:56.315Z",
+                                        "rating":  4.5,
+                                        "status":  "ongoing",
+                                        "rank":  1,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7200738711116450877"
+                                    },
+                                    {
+                                        "id":  "7485232984434412569",
+                                        "title":  "完本小说标题2",
+                                        "author":  "作者2",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/2.jpg",
+                                        "readCount":  391805,
+                                        "chapterCount":  772,
+                                        "wordCount":  984575,
+                                        "updateTime":  "2025-09-09T04:55:26.693Z",
+                                        "rating":  3.1,
+                                        "status":  "completed",
+                                        "rank":  2,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7485232984434412569"
+                                    },
+                                    {
+                                        "id":  "7289383132648705082",
+                                        "title":  "完本小说标题3",
+                                        "author":  "作者3",
+                                        "category":  "言情",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的言情小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/3.jpg",
+                                        "readCount":  116895,
+                                        "chapterCount":  1522,
+                                        "wordCount":  1673129,
+                                        "updateTime":  "2025-09-06T18:59:28.935Z",
+                                        "rating":  4.5,
+                                        "status":  "ongoing",
+                                        "rank":  3,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7289383132648705082"
+                                    },
+                                    {
+                                        "id":  "7402200659753176126",
+                                        "title":  "完本小说标题4",
+                                        "author":  "作者4",
+                                        "category":  "科幻",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的科幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/4.jpg",
+                                        "readCount":  527508,
+                                        "chapterCount":  1805,
+                                        "wordCount":  2213399,
+                                        "updateTime":  "2025-09-06T03:04:59.747Z",
+                                        "rating":  4,
+                                        "status":  "completed",
+                                        "rank":  4,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7402200659753176126"
+                                    },
+                                    {
+                                        "id":  "7231424472606051384",
+                                        "title":  "完本小说标题5",
+                                        "author":  "作者5",
+                                        "category":  "悬疑",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的悬疑小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/5.jpg",
+                                        "readCount":  943576,
+                                        "chapterCount":  1639,
+                                        "wordCount":  3814055,
+                                        "updateTime":  "2025-09-04T02:09:14.026Z",
+                                        "rating":  3.5,
+                                        "status":  "ongoing",
+                                        "rank":  5,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7231424472606051384"
+                                    },
+                                    {
+                                        "id":  "7051415434632891403",
+                                        "title":  "完本小说标题6",
+                                        "author":  "作者6",
+                                        "category":  "历史",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签1"
+                                                 ],
+                                        "description":  "这是一部精彩的历史小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/6.jpg",
+                                        "readCount":  686411,
+                                        "chapterCount":  1811,
+                                        "wordCount":  4092426,
+                                        "updateTime":  "2025-09-06T06:43:31.436Z",
+                                        "rating":  3.4,
+                                        "status":  "completed",
+                                        "rank":  6,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7051415434632891403"
+                                    },
+                                    {
+                                        "id":  "7423691438321323070",
+                                        "title":  "完本小说标题7",
+                                        "author":  "作者7",
+                                        "category":  "军事",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签2"
+                                                 ],
+                                        "description":  "这是一部精彩的军事小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/7.jpg",
+                                        "readCount":  661125,
+                                        "chapterCount":  1130,
+                                        "wordCount":  253313,
+                                        "updateTime":  "2025-09-04T20:33:09.426Z",
+                                        "rating":  4.7,
+                                        "status":  "ongoing",
+                                        "rank":  7,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7423691438321323070"
+                                    },
+                                    {
+                                        "id":  "7410772920567352345",
+                                        "title":  "完本小说标题8",
+                                        "author":  "作者8",
+                                        "category":  "游戏",
+                                        "tags":  [
+                                                     "标签2",
+                                                     "标签3"
+                                                 ],
+                                        "description":  "这是一部精彩的游戏小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/8.jpg",
+                                        "readCount":  990504,
+                                        "chapterCount":  1183,
+                                        "wordCount":  2873652,
+                                        "updateTime":  "2025-09-05T15:27:41.743Z",
+                                        "rating":  3.2,
+                                        "status":  "completed",
+                                        "rank":  8,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7410772920567352345"
+                                    },
+                                    {
+                                        "id":  "7447693778720132120",
+                                        "title":  "完本小说标题9",
+                                        "author":  "作者9",
+                                        "category":  "玄幻",
+                                        "tags":  [
+                                                     "标签3",
+                                                     "标签4"
+                                                 ],
+                                        "description":  "这是一部精彩的玄幻小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/9.jpg",
+                                        "readCount":  329218,
+                                        "chapterCount":  1534,
+                                        "wordCount":  298305,
+                                        "updateTime":  "2025-09-06T01:52:53.089Z",
+                                        "rating":  3.4,
+                                        "status":  "ongoing",
+                                        "rank":  9,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7447693778720132120"
+                                    },
+                                    {
+                                        "id":  "7362817253110205502",
+                                        "title":  "完本小说标题10",
+                                        "author":  "作者10",
+                                        "category":  "都市",
+                                        "tags":  [
+                                                     "标签1",
+                                                     "标签5"
+                                                 ],
+                                        "description":  "这是一部精彩的都市小说，讲述了一个引人入胜的故事...",
+                                        "coverUrl":  "https://example.com/cover/10.jpg",
+                                        "readCount":  612528,
+                                        "chapterCount":  1933,
+                                        "wordCount":  1609409,
+                                        "updateTime":  "2025-09-07T03:45:49.897Z",
+                                        "rating":  3.4,
+                                        "status":  "completed",
+                                        "rank":  10,
+                                        "rankType":  "female",
+                                        "url":  "https://fanqienovel.com/page/7362817253110205502"
+                                    }
+                                ]
+                 }
+             ],
+    "meta":  {
+                 "total":  5,
+                 "timestamp":  "2025-09-09T17:35:13.935Z",
+                 "cached":  true
+             }
+}

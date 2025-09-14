@@ -7,17 +7,17 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  BookOpen, 
-  Target, 
-  Users, 
-  Zap, 
-  Award, 
+import {
+  BookOpen,
+  Target,
+  Users,
+  Zap,
+  Award,
   TrendingUp,
   CheckCircle,
   ArrowRight,
   Lightbulb,
-  PenTool
+  PenTool,
 } from 'lucide-react';
 
 // 创作步骤配置
@@ -28,7 +28,7 @@ const creationSteps = [
     description: '选择您感兴趣的题材和类型',
     icon: Target,
     color: 'from-red-500 to-pink-500',
-    tips: ['选择熟悉的领域', '考虑读者喜好', '分析市场趋势']
+    tips: ['选择熟悉的领域', '考虑读者喜好', '分析市场趋势'],
   },
   {
     id: 2,
@@ -36,7 +36,7 @@ const creationSteps = [
     description: '设计主线剧情和人物关系',
     icon: BookOpen,
     color: 'from-blue-500 to-cyan-500',
-    tips: ['明确主题思想', '设计冲突点', '规划故事节奏']
+    tips: ['明确主题思想', '设计冲突点', '规划故事节奏'],
   },
   {
     id: 3,
@@ -44,7 +44,7 @@ const creationSteps = [
     description: '利用AI工具提升创作效率',
     icon: Zap,
     color: 'from-yellow-500 to-orange-500',
-    tips: ['使用AI生成器', '优化文字表达', '检查逻辑连贯']
+    tips: ['使用AI生成器', '优化文字表达', '检查逻辑连贯'],
   },
   {
     id: 4,
@@ -52,8 +52,8 @@ const creationSteps = [
     description: '修改润色后发布作品',
     icon: Award,
     color: 'from-green-500 to-emerald-500',
-    tips: ['多次修改润色', '征求读者意见', '选择发布平台']
-  }
+    tips: ['多次修改润色', '征求读者意见', '选择发布平台'],
+  },
 ];
 
 // 热门创作类型
@@ -63,7 +63,7 @@ const popularGenres = [
   { name: '科幻未来', count: '1.2万', trend: '+20%', color: 'bg-blue-500' },
   { name: '历史穿越', count: '0.9万', trend: '+8%', color: 'bg-yellow-500' },
   { name: '悬疑推理', count: '0.7万', trend: '+25%', color: 'bg-red-500' },
-  { name: '校园青春', count: '0.6万', trend: '+10%', color: 'bg-green-500' }
+  { name: '校园青春', count: '0.6万', trend: '+10%', color: 'bg-green-500' },
 ];
 
 export const CreationGuide: React.FC = () => {
@@ -77,9 +77,7 @@ export const CreationGuide: React.FC = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl font-bold text-white mb-4">
-            创作指引
-          </h1>
+          <h1 className="text-4xl font-bold text-white mb-4">创作指引</h1>
           <p className="text-xl text-white/80 max-w-2xl mx-auto">
             从零开始，掌握AI辅助创作的核心技巧，让您的创作之路更加高效
           </p>
@@ -100,7 +98,7 @@ export const CreationGuide: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {creationSteps.map((step, index) => {
               const Icon = step.icon;
-              
+
               return (
                 <motion.div
                   key={step.id}
@@ -112,24 +110,25 @@ export const CreationGuide: React.FC = () => {
                   <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:border-white/40 transition-all duration-300 h-full">
                     {/* 步骤编号 */}
                     <div className="flex items-center gap-4 mb-4">
-                      <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${step.color} flex items-center justify-center text-white font-bold text-lg`}>
+                      <div
+                        className={`w-12 h-12 rounded-full bg-gradient-to-r ${step.color} flex items-center justify-center text-white font-bold text-lg`}
+                      >
                         {step.id}
                       </div>
                       <Icon className="text-white" size={24} />
                     </div>
 
                     {/* 标题和描述 */}
-                    <h3 className="text-lg font-bold text-white mb-2">
-                      {step.title}
-                    </h3>
-                    <p className="text-white/70 mb-4 text-sm">
-                      {step.description}
-                    </p>
+                    <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
+                    <p className="text-white/70 mb-4 text-sm">{step.description}</p>
 
                     {/* 创作技巧 */}
                     <div className="space-y-2">
                       {step.tips.map((tip, tipIndex) => (
-                        <div key={tipIndex} className="flex items-center gap-2 text-xs text-white/60">
+                        <div
+                          key={tipIndex}
+                          className="flex items-center gap-2 text-xs text-white/60"
+                        >
                           <CheckCircle size={12} className="text-green-400 flex-shrink-0" />
                           <span>{tip}</span>
                         </div>
@@ -172,7 +171,9 @@ export const CreationGuide: React.FC = () => {
                 whileHover={{ scale: 1.05 }}
               >
                 <div className="text-center">
-                  <div className={`w-8 h-8 ${genre.color} rounded-full mx-auto mb-3 opacity-80 group-hover:opacity-100 transition-opacity`} />
+                  <div
+                    className={`w-8 h-8 ${genre.color} rounded-full mx-auto mb-3 opacity-80 group-hover:opacity-100 transition-opacity`}
+                  />
                   <h3 className="font-bold text-white text-sm mb-1">{genre.name}</h3>
                   <p className="text-white/60 text-xs mb-1">{genre.count}部作品</p>
                   <p className="text-green-400 text-xs font-medium">{genre.trend}</p>
@@ -191,13 +192,11 @@ export const CreationGuide: React.FC = () => {
         >
           <div className="bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl p-8 border border-white/20">
             <Lightbulb className="text-yellow-400 mx-auto mb-4" size={48} />
-            <h2 className="text-2xl font-bold text-white mb-4">
-              准备好开始创作了吗？
-            </h2>
+            <h2 className="text-2xl font-bold text-white mb-4">准备好开始创作了吗？</h2>
             <p className="text-white/80 mb-6 max-w-2xl mx-auto">
               选择适合您的创作工具，开始您的创作之旅。我们的AI助手将全程陪伴，让创作变得更加简单高效。
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.button
                 className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300 flex items-center gap-2"
@@ -207,7 +206,7 @@ export const CreationGuide: React.FC = () => {
                 <Zap size={20} />
                 流水式创作
               </motion.button>
-              
+
               <motion.button
                 className="px-8 py-3 bg-white/10 text-white rounded-lg font-medium hover:bg-white/20 transition-all duration-300 border border-white/20 flex items-center gap-2"
                 whileHover={{ scale: 1.05 }}

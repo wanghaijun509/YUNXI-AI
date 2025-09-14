@@ -3,13 +3,23 @@
  * 验证模块隔离规则、依赖管理和故障恢复机制
  */
 
-import { moduleIsolationManager, ModuleId, IsolationLevel, ModuleStatus } from '../ModuleIsolationArchitecture';
-import { moduleEventBus, EventType, EventPriority } from '../communication/ModuleEventBus';
+import {
+  EnterpriseModuleIsolationManager,
+  ModuleId,
+  IsolationLevel,
+  ModuleStatus,
+} from '../ModuleIsolationArchitecture';
+import { moduleEventBus, EventType, EventPriority } from '../../communication/ModuleEventBus';
 
 describe('模块隔离架构测试', () => {
+  let moduleIsolationManager: EnterpriseModuleIsolationManager;
+
   beforeEach(() => {
+    // 获取模块隔离管理器实例
+    moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
+
     // 清理测试环境
-    moduleIsolationManager.clearViolations();
+    moduleIsolationManager.cleanupOldViolations(0); // 清理所有违规记录
     moduleEventBus.destroy();
   });
 
@@ -27,18 +37,18 @@ describe('模块隔离架构测试', () => {
         lazyLoad: true,
         healthCheck: true,
         maxRetries: 3,
-        retryDelay: 1000
+        retryDelay: 1000,
       };
 
       moduleIsolationManager.registerModule(testConfig);
       const retrievedConfig = moduleIsolationManager.getModuleConfig('writing-tools');
-      
+
       expect(retrievedConfig).toEqual(testConfig);
     });
 
     test('应该能够获取模块健康状态', () => {
       const health = moduleIsolationManager.getModuleHealth('writing-tools');
-      
+
       expect(health).toBeDefined();
       expect(health?.moduleId).toBe('writing-tools');
       expect(health?.status).toBe(ModuleStatus.INITIALIZING);
@@ -51,7 +61,7 @@ describe('模块隔离架构测试', () => {
         'writing-tools',
         '@/core/shared/components'
       );
-      
+
       expect(isAllowed).toBe(true);
     });
 
@@ -60,16 +70,13 @@ describe('模块隔离架构测试', () => {
         'writing-tools',
         '@/modules/writing-guide'
       );
-      
+
       expect(isBlocked).toBe(false);
     });
 
     test('应该记录依赖违规', () => {
-      moduleIsolationManager.checkDependencyAccess(
-        'writing-tools',
-        '@/modules/writing-guide'
-      );
-      
+      moduleIsolationManager.checkDependencyAccess('writing-tools', '@/modules/writing-guide');
+
       const violations = moduleIsolationManager.getUnresolvedViolations();
       expect(violations.length).toBeGreaterThan(0);
       expect(violations[0].violationType).toBe('dependency');
@@ -82,7 +89,7 @@ describe('模块隔离架构测试', () => {
         'writing-tools',
         'writing-tools'
       );
-      
+
       expect(isAllowed).toBe(true);
     });
 
@@ -91,7 +98,7 @@ describe('模块隔离架构测试', () => {
         'writing-tools',
         'writing-guide'
       );
-      
+
       // 严格隔离模式下应该被阻止
       expect(isAllowed).toBe(false);
     });
@@ -102,11 +109,11 @@ describe('模块隔离架构测试', () => {
       const metrics = {
         loadTime: 1500,
         renderTime: 50,
-        memoryUsage: 2.5
+        memoryUsage: 2.5,
       };
 
       moduleIsolationManager.updateModulePerformance('writing-tools', metrics);
-      
+
       const health = moduleIsolationManager.getModuleHealth('writing-tools');
       expect(health?.performance.loadTime).toBe(1500);
       expect(health?.performance.renderTime).toBe(50);
@@ -129,7 +136,7 @@ describe('模块隔离架构测试', () => {
         lazyLoad: false,
         healthCheck: true,
         maxRetries: 3,
-        retryDelay: 1000
+        retryDelay: 1000,
       });
 
       moduleIsolationManager.registerModule({
@@ -144,7 +151,7 @@ describe('模块隔离架构测试', () => {
         lazyLoad: false,
         healthCheck: true,
         maxRetries: 3,
-        retryDelay: 1000
+        retryDelay: 1000,
       });
 
       const cycles = moduleIsolationManager.detectCircularDependencies();
@@ -155,13 +162,13 @@ describe('模块隔离架构测试', () => {
   describe('隔离报告生成', () => {
     test('应该能够生成完整的隔离报告', () => {
       const report = moduleIsolationManager.generateIsolationReport();
-      
+
       expect(report).toHaveProperty('timestamp');
       expect(report).toHaveProperty('modules');
       expect(report).toHaveProperty('violations');
       expect(report).toHaveProperty('circularDependencies');
       expect(report).toHaveProperty('systemHealth');
-      
+
       expect(Array.isArray(report.modules)).toBe(true);
       expect(typeof report.violations).toBe('object');
       expect(typeof report.systemHealth).toBe('object');
@@ -175,51 +182,51 @@ describe('模块事件总线测试', () => {
   });
 
   describe('事件发送和接收', () => {
-    test('应该能够发送和接收事件', (done) => {
+    test('应该能够发送和接收事件', done => {
       const testPayload = { message: 'test' };
-      
+
       // 添加监听器
-      const listenerId = moduleEventBus.addListener({
+      const listenerId = moduleEventBus.addModuleListener({
         moduleId: 'writing-tools',
         eventType: EventType.MODULE_LOADED,
-        handler: (event) => {
+        handler: (event: any) => {
           expect(event.payload).toEqual(testPayload);
           expect(event.sourceModule).toBe('writing-tools');
           done();
-        }
+        },
       });
 
       // 发送事件
       moduleEventBus.emit(EventType.MODULE_LOADED, {
         sourceModule: 'writing-tools',
         payload: testPayload,
-        priority: EventPriority.NORMAL
+        priority: EventPriority.NORMAL,
       });
     });
 
     test('应该能够移除事件监听器', () => {
-      const listenerId = moduleEventBus.addListener({
+      const listenerId = moduleEventBus.addModuleListener({
         moduleId: 'writing-tools',
         eventType: EventType.MODULE_LOADED,
-        handler: () => {}
+        handler: () => {},
       });
 
-      const removed = moduleEventBus.removeListener(listenerId);
+      const removed = moduleEventBus.removeModuleListener(listenerId);
       expect(removed).toBe(true);
     });
   });
 
   describe('事件过滤和权限控制', () => {
-    test('应该根据模块隔离规则过滤事件', (done) => {
+    test('应该根据模块隔离规则过滤事件', done => {
       let eventReceived = false;
 
       // 添加监听器
-      moduleEventBus.addListener({
+      moduleEventBus.addModuleListener({
         moduleId: 'writing-guide',
         eventType: EventType.DATA_REQUEST,
         handler: () => {
           eventReceived = true;
-        }
+        },
       });
 
       // 发送被阻止的事件
@@ -227,7 +234,7 @@ describe('模块事件总线测试', () => {
         sourceModule: 'writing-tools',
         targetModule: 'writing-guide',
         payload: { data: 'test' },
-        priority: EventPriority.NORMAL
+        priority: EventPriority.NORMAL,
       });
 
       // 等待事件处理
@@ -243,7 +250,7 @@ describe('模块事件总线测试', () => {
       moduleEventBus.emit(EventType.MODULE_LOADED, {
         sourceModule: 'writing-tools',
         payload: { test: true },
-        priority: EventPriority.NORMAL
+        priority: EventPriority.NORMAL,
       });
 
       const history = moduleEventBus.getEventHistory();
@@ -255,7 +262,7 @@ describe('模块事件总线测试', () => {
       moduleEventBus.emit(EventType.MODULE_LOADED, {
         sourceModule: 'writing-tools',
         payload: { test: true },
-        priority: EventPriority.NORMAL
+        priority: EventPriority.NORMAL,
       });
 
       const stats = moduleEventBus.getStatistics();
@@ -269,6 +276,8 @@ describe('模块事件总线测试', () => {
 
 describe('集成测试', () => {
   test('完整的模块隔离流程', async () => {
+    const moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
+
     // 1. 注册模块
     const moduleConfig = {
       id: 'writing-tools' as ModuleId,
@@ -282,7 +291,7 @@ describe('集成测试', () => {
       lazyLoad: true,
       healthCheck: true,
       maxRetries: 3,
-      retryDelay: 1000
+      retryDelay: 1000,
     };
 
     moduleIsolationManager.registerModule(moduleConfig);
@@ -306,18 +315,18 @@ describe('集成测试', () => {
 
     // 4. 测试事件通信
     let eventReceived = false;
-    const listenerId = moduleEventBus.addListener({
+    const listenerId = moduleEventBus.addModuleListener({
       moduleId: 'writing-tools',
       eventType: EventType.MODULE_LOADED,
       handler: () => {
         eventReceived = true;
-      }
+      },
     });
 
     moduleEventBus.emit(EventType.MODULE_LOADED, {
       sourceModule: 'writing-tools',
       payload: { loaded: true },
-      priority: EventPriority.NORMAL
+      priority: EventPriority.NORMAL,
     });
 
     // 等待事件处理
@@ -334,12 +343,14 @@ describe('集成测试', () => {
     expect(report.violations.total).toBeGreaterThan(0);
 
     // 清理
-    moduleEventBus.removeListener(listenerId);
+    moduleEventBus.removeModuleListener(listenerId);
   });
 });
 
 describe('故障恢复测试', () => {
   test('应该能够处理模块错误并恢复', () => {
+    const moduleIsolationManager = EnterpriseModuleIsolationManager.getInstance();
+
     // 模拟模块错误
     const health = moduleIsolationManager.getModuleHealth('writing-tools');
     if (health) {
@@ -353,7 +364,7 @@ describe('故障恢复测试', () => {
 
     // 模拟恢复
     moduleIsolationManager.updateModulePerformance('writing-tools', {
-      loadTime: 500
+      loadTime: 500,
     });
 
     // 验证恢复后的状态
@@ -372,7 +383,7 @@ describe('性能测试', () => {
       moduleEventBus.emit(EventType.MODULE_LOADED, {
         sourceModule: 'writing-tools',
         payload: { index: i },
-        priority: EventPriority.NORMAL
+        priority: EventPriority.NORMAL,
       });
     }
 

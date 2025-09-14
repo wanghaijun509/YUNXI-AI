@@ -22,8 +22,6 @@ const NAV_ITEMS = [
   { id: 'pricing', label: '定价方案', href: '#pricing' },
 ];
 
-
-
 export const NavigationMenuModule: React.FC<NavigationMenuModuleProps> = ({ className = '' }) => {
   const [activeItem, setActiveItem] = useState('writing-tools');
 
@@ -34,7 +32,7 @@ export const NavigationMenuModule: React.FC<NavigationMenuModuleProps> = ({ clas
       element.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
-        inline: 'nearest'
+        inline: 'nearest',
       });
     }
   };

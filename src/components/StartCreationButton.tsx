@@ -138,8 +138,10 @@ export const StartCreationButton: React.FC<StartCreationButtonProps> = ({
         transition={{ duration: 0.6, delay: 0.3 }}
       >
         {/* 按钮背景 */}
-        <div className={`relative px-12 py-6 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800
-          rounded-2xl shadow-2xl overflow-hidden`}>
+        <div
+          className={`relative px-12 py-6 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800
+          rounded-2xl shadow-2xl overflow-hidden`}
+        >
           {/* 动态光效 */}
           <motion.div
             className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"

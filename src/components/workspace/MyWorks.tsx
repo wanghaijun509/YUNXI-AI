@@ -7,17 +7,17 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  FileText, 
-  Plus, 
-  Edit3, 
-  Trash2, 
-  Eye, 
-  Calendar, 
+import {
+  FileText,
+  Plus,
+  Edit3,
+  Trash2,
+  Eye,
+  Calendar,
   BarChart3,
   Search,
   Filter,
-  Download
+  Download,
 } from 'lucide-react';
 
 // 作品数据类型
@@ -43,7 +43,7 @@ const mockWorks: Work[] = [
     wordCount: 125000,
     lastModified: '2024-01-15',
     views: 2340,
-    likes: 156
+    likes: 156,
   },
   {
     id: '2',
@@ -53,7 +53,7 @@ const mockWorks: Work[] = [
     wordCount: 68000,
     lastModified: '2024-01-14',
     views: 0,
-    likes: 0
+    likes: 0,
   },
   {
     id: '3',
@@ -63,14 +63,16 @@ const mockWorks: Work[] = [
     wordCount: 89000,
     lastModified: '2024-01-13',
     views: 1200,
-    likes: 89
-  }
+    likes: 89,
+  },
 ];
 
 export const MyWorks: React.FC = () => {
   const [works, setWorks] = useState<Work[]>(mockWorks);
   const [searchTerm, setSearchTerm] = useState('');
-  const [filterStatus, setFilterStatus] = useState<'all' | 'draft' | 'published' | 'reviewing'>('all');
+  const [filterStatus, setFilterStatus] = useState<'all' | 'draft' | 'published' | 'reviewing'>(
+    'all'
+  );
 
   // 过滤作品
   const filteredWorks = works.filter(work => {
@@ -142,12 +144,15 @@ export const MyWorks: React.FC = () => {
           <div className="flex flex-col lg:flex-row gap-4">
             {/* 搜索框 */}
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/50" size={20} />
+              <Search
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/50"
+                size={20}
+              />
               <input
                 type="text"
                 placeholder="搜索作品标题..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={e => setSearchTerm(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-blue-400"
               />
             </div>
@@ -157,7 +162,7 @@ export const MyWorks: React.FC = () => {
               <Filter className="text-white/50" size={20} />
               <select
                 value={filterStatus}
-                onChange={(e) => setFilterStatus(e.target.value as any)}
+                onChange={e => setFilterStatus(e.target.value as any)}
                 className="px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-blue-400"
               >
                 <option value="all">全部状态</option>
@@ -192,8 +197,10 @@ export const MyWorks: React.FC = () => {
                   </h3>
                   <p className="text-white/60 text-sm">{work.type}</p>
                 </div>
-                
-                <div className={`px-3 py-1 rounded-full text-xs font-medium border ${getStatusStyle(work.status)}`}>
+
+                <div
+                  className={`px-3 py-1 rounded-full text-xs font-medium border ${getStatusStyle(work.status)}`}
+                >
                   {getStatusText(work.status)}
                 </div>
               </div>
@@ -201,7 +208,9 @@ export const MyWorks: React.FC = () => {
               {/* 作品统计 */}
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-white">{(work.wordCount / 1000).toFixed(1)}k</div>
+                  <div className="text-2xl font-bold text-white">
+                    {(work.wordCount / 1000).toFixed(1)}k
+                  </div>
                   <div className="text-white/60 text-xs">字数</div>
                 </div>
                 <div className="text-center">
@@ -226,7 +235,7 @@ export const MyWorks: React.FC = () => {
                   <Edit3 size={14} />
                   编辑
                 </motion.button>
-                
+
                 <motion.button
                   className="px-3 py-2 bg-white/10 text-white/70 rounded-lg text-sm hover:bg-white/20 transition-all duration-300"
                   whileHover={{ scale: 1.02 }}
@@ -234,7 +243,7 @@ export const MyWorks: React.FC = () => {
                 >
                   <Eye size={14} />
                 </motion.button>
-                
+
                 <motion.button
                   className="px-3 py-2 bg-white/10 text-white/70 rounded-lg text-sm hover:bg-white/20 transition-all duration-300"
                   whileHover={{ scale: 1.02 }}
@@ -242,7 +251,7 @@ export const MyWorks: React.FC = () => {
                 >
                   <Download size={14} />
                 </motion.button>
-                
+
                 <motion.button
                   className="px-3 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm hover:bg-red-500/30 transition-all duration-300"
                   whileHover={{ scale: 1.02 }}

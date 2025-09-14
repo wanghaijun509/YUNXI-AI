@@ -57,7 +57,7 @@ export function useBrowserService(): IBrowserService {
           if (typeof document !== 'undefined') {
             return document.querySelectorAll(selector);
           }
-          return ({}) as NodeListOf<Element>;
+          return {} as NodeListOf<Element>;
         },
 
         getScrollPosition: () => {

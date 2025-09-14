@@ -346,8 +346,10 @@ export const UpgradedReaderBarrage: React.FC<UpgradedReaderBarrageProps> = ({
                   whileHover={{ scale: 1.05, x: -10 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <div className={`bg-black/80 text-white px-4 py-3 rounded-xl backdrop-blur-md
-                    max-w-sm shadow-lg border border-white/10`}>
+                  <div
+                    className={`bg-black/80 text-white px-4 py-3 rounded-xl backdrop-blur-md
+                    max-w-sm shadow-lg border border-white/10`}
+                  >
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-lg">{item.comment.avatar}</span>
                       <TypeIcon className="w-4 h-4" style={{ color: typeColor }} />

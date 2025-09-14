@@ -4,7 +4,14 @@
  */
 
 import { ModulePriority } from '@/types/module';
-import { GuideCategory, GuideType, LearningDifficulty, GuideArticle, LearningPath, WritingTip } from './types';
+import {
+  GuideCategory,
+  GuideType,
+  LearningDifficulty,
+  GuideArticle,
+  LearningPath,
+  WritingTip,
+} from './types';
 
 // 创作指南模块配置
 export const writingGuideModuleConfig = {
@@ -271,10 +278,7 @@ export const WRITING_TIPS = [
     content: '通过具体的行动、对话和细节来展示信息，而不是直接告诉读者',
     category: GuideCategory.BASICS,
     difficulty: LearningDifficulty.EASY,
-    examples: [
-      '展示：她的手在颤抖，眼中含着泪水',
-      '叙述：她很紧张很伤心',
-    ],
+    examples: ['展示：她的手在颤抖，眼中含着泪水', '叙述：她很紧张很伤心'],
   },
   {
     id: 'active-voice',
@@ -282,10 +286,7 @@ export const WRITING_TIPS = [
     content: '主动语态比被动语态更直接、更有力，能让文字更生动',
     category: GuideCategory.STYLE,
     difficulty: LearningDifficulty.EASY,
-    examples: [
-      '主动：约翰打开了门',
-      '被动：门被约翰打开了',
-    ],
+    examples: ['主动：约翰打开了门', '被动：门被约翰打开了'],
   },
   {
     id: 'conflict-in-every-scene',
@@ -293,11 +294,7 @@ export const WRITING_TIPS = [
     content: '冲突是推动故事前进的动力，即使是小冲突也能增加张力',
     category: GuideCategory.PLOT,
     difficulty: LearningDifficulty.MEDIUM,
-    examples: [
-      '内心冲突：角色的内心挣扎',
-      '人际冲突：角色间的分歧',
-      '环境冲突：角色与环境的对抗',
-    ],
+    examples: ['内心冲突：角色的内心挣扎', '人际冲突：角色间的分歧', '环境冲突：角色与环境的对抗'],
   },
   {
     id: 'unique-character-voice',
@@ -305,11 +302,7 @@ export const WRITING_TIPS = [
     content: '不同的角色应该有不同的说话方式、词汇选择和表达习惯',
     category: GuideCategory.CHARACTER,
     difficulty: LearningDifficulty.MEDIUM,
-    examples: [
-      '学者：用词准确，逻辑清晰',
-      '孩子：语言简单，充满好奇',
-      '老人：经验丰富，语重心长',
-    ],
+    examples: ['学者：用词准确，逻辑清晰', '孩子：语言简单，充满好奇', '老人：经验丰富，语重心长'],
   },
 ];
 

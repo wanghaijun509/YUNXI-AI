@@ -54,6 +54,14 @@ export class ErrorBoundary extends Component<Props, State> {
     }
   }
 
+  componentWillUnmount() {
+    // 清理定时器，防止内存泄漏
+    if (this.resetTimeoutId) {
+      clearTimeout(this.resetTimeoutId);
+      this.resetTimeoutId = null;
+    }
+  }
+
   static getDerivedStateFromError(error: Error): Partial<State> {
     // 更新state以显示错误UI
     return {
@@ -109,12 +117,6 @@ export class ErrorBoundary extends Component<Props, State> {
           this.resetErrorBoundary();
         }
       }
-    }
-  }
-
-  componentWillUnmount() {
-    if (this.resetTimeoutId) {
-      clearTimeout(this.resetTimeoutId);
     }
   }
 

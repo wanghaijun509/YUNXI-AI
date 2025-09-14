@@ -3,7 +3,7 @@
  * 提供模块间可安全共享的React Hooks
  */
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { debounce, throttle } from '../utils';
 
 // 主题Hook
@@ -13,7 +13,10 @@ export { useTheme } from '@/core/hooks/useTheme';
 export { useBrowserService } from '@/core/hooks/useBrowserService';
 
 // 模块隔离Hooks
-export { useModuleIsolation, useModuleCommunication } from '@/core/isolation/ModuleIsolationDecorators';
+export {
+  useModuleIsolation,
+  useModuleCommunication,
+} from '@/core/isolation/ModuleIsolationDecorators';
 
 // 本地存储Hook
 export const useLocalStorage = <T>(
@@ -31,16 +34,19 @@ export const useLocalStorage = <T>(
     }
   });
 
-  const setValue = useCallback((value: T) => {
-    try {
-      setStoredValue(value);
-      if (typeof window !== 'undefined') {
-        window.localStorage.setItem(key, JSON.stringify(value));
+  const setValue = useCallback(
+    (value: T) => {
+      try {
+        setStoredValue(value);
+        if (typeof window !== 'undefined') {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        }
+      } catch (error) {
+        console.error(`Error setting localStorage key "${key}":`, error);
       }
-    } catch (error) {
-      console.error(`Error setting localStorage key "${key}":`, error);
-    }
-  }, [key]);
+    },
+    [key]
+  );
 
   const removeValue = useCallback(() => {
     try {
@@ -74,10 +80,7 @@ export const useDebounce = <T>(value: T, delay: number): T => {
 };
 
 // 节流Hook
-export const useThrottle = <T extends (...args: any[]) => any>(
-  callback: T,
-  delay: number
-): T => {
+export const useThrottle = <T extends (...args: any[]) => any>(callback: T, delay: number): T => {
   const throttledCallback = useRef(throttle(callback, delay));
 
   useEffect(() => {
@@ -88,33 +91,48 @@ export const useThrottle = <T extends (...args: any[]) => any>(
 };
 
 // 异步状态Hook
-export const useAsync = <T, E = string>(
-  asyncFunction: () => Promise<T>,
-  immediate = true
-) => {
+export const useAsync = <T, E = string>(asyncFunction: () => Promise<T>, immediate = true) => {
   const [status, setStatus] = useState<'idle' | 'pending' | 'success' | 'error'>('idle');
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<E | null>(null);
 
+  // 使用useRef来跟踪组件是否已卸载，防止内存泄漏
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
   const execute = useCallback(async () => {
+    if (!isMountedRef.current) return;
+
     setStatus('pending');
     setData(null);
     setError(null);
 
     try {
       const response = await asyncFunction();
-      setData(response);
-      setStatus('success');
+
+      // 只有在组件仍然挂载时才更新状态
+      if (isMountedRef.current) {
+        setData(response);
+        setStatus('success');
+      }
+
       return response;
     } catch (error) {
-      setError(error as E);
-      setStatus('error');
+      if (isMountedRef.current) {
+        setError(error as E);
+        setStatus('error');
+      }
       throw error;
     }
   }, [asyncFunction]);
 
   useEffect(() => {
-    if (immediate) {
+    if (immediate && isMountedRef.current) {
       execute();
     }
   }, [execute, immediate]);
@@ -150,7 +168,7 @@ export const useWindowSize = () => {
 export const useScrollPosition = () => {
   const [scrollPosition, setScrollPosition] = useState({
     x: 0,
-    y: 0
+    y: 0,
   });
 
   useEffect(() => {
@@ -159,7 +177,7 @@ export const useScrollPosition = () => {
     const updatePosition = () => {
       setScrollPosition({
         x: window.pageXOffset,
-        y: window.pageYOffset
+        y: window.pageYOffset,
       });
     };
 
@@ -197,19 +215,26 @@ export const useIntersectionObserver = (
 ) => {
   const [isVisible, setIsVisible] = useState(false);
 
+  // 使用useMemo稳定options对象，避免不必要的重新创建observer
+  const stableOptions = useMemo(
+    () => options,
+    [options?.root, options?.rootMargin, options?.threshold]
+  );
+
   useEffect(() => {
-    if (!elementRef.current) return;
+    const element = elementRef.current;
+    if (!element) return;
 
     const observer = new IntersectionObserver(([entry]) => {
       setIsVisible(entry.isIntersecting);
-    }, options);
+    }, stableOptions);
 
-    observer.observe(elementRef.current);
+    observer.observe(element);
 
     return () => {
       observer.disconnect();
     };
-  }, [elementRef, options]);
+  }, [elementRef, stableOptions]);
 
   return isVisible;
 };
@@ -238,11 +263,11 @@ export const useMediaQuery = (query: string): boolean => {
 // 前一个值Hook
 export const usePrevious = <T>(value: T): T | undefined => {
   const ref = useRef<T>();
-  
+
   useEffect(() => {
     ref.current = value;
   });
-  
+
   return ref.current;
 };
 

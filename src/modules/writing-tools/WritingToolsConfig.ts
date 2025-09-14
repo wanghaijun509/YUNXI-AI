@@ -131,15 +131,7 @@ export const AI_TOOLS_CONFIG: AIToolConfig[] = [
     type: AIToolType.SCENE_BUILDER,
     stage: WritingStage.DRAFTING,
     supportedTextTypes: [TextType.NOVEL, TextType.SHORT_STORY, TextType.SCRIPT],
-    features: [
-      '环境描述',
-      '氛围营造',
-      '感官细节',
-      '空间布局',
-      '时间设定',
-      '天气氛围',
-      '象征意义',
-    ],
+    features: ['环境描述', '氛围营造', '感官细节', '空间布局', '时间设定', '天气氛围', '象征意义'],
     isPremium: false,
     estimatedTime: 22,
   },
@@ -155,12 +147,7 @@ export const WRITING_STAGES_CONFIG = [
     icon: 'lightbulb',
     tools: [AIToolType.OUTLINE_GENERATOR, AIToolType.CHARACTER_CREATOR],
     estimatedDuration: '1-2周',
-    keyActivities: [
-      '确定故事主题和类型',
-      '创建主要角色',
-      '设计故事大纲',
-      '建立世界观设定',
-    ],
+    keyActivities: ['确定故事主题和类型', '创建主要角色', '设计故事大纲', '建立世界观设定'],
   },
   {
     stage: WritingStage.DRAFTING,
@@ -170,12 +157,7 @@ export const WRITING_STAGES_CONFIG = [
     icon: 'pen-tool',
     tools: [AIToolType.PLOT_DEVELOPER, AIToolType.SCENE_BUILDER],
     estimatedDuration: '4-8周',
-    keyActivities: [
-      '按章节写作',
-      '发展情节线',
-      '丰富场景描述',
-      '完善角色对话',
-    ],
+    keyActivities: ['按章节写作', '发展情节线', '丰富场景描述', '完善角色对话'],
   },
   {
     stage: WritingStage.REVISING,
@@ -185,12 +167,7 @@ export const WRITING_STAGES_CONFIG = [
     icon: 'edit',
     tools: [AIToolType.TEXT_OPTIMIZER, AIToolType.DIALOGUE_ENHANCER],
     estimatedDuration: '2-4周',
-    keyActivities: [
-      '结构调整',
-      '情节完善',
-      '角色深化',
-      '语言优化',
-    ],
+    keyActivities: ['结构调整', '情节完善', '角色深化', '语言优化'],
   },
   {
     stage: WritingStage.EDITING,
@@ -200,12 +177,7 @@ export const WRITING_STAGES_CONFIG = [
     icon: 'check-circle',
     tools: [],
     estimatedDuration: '1-2周',
-    keyActivities: [
-      '语法检查',
-      '格式统一',
-      '错别字修正',
-      '标点符号',
-    ],
+    keyActivities: ['语法检查', '格式统一', '错别字修正', '标点符号'],
   },
   {
     stage: WritingStage.PUBLISHING,
@@ -215,12 +187,7 @@ export const WRITING_STAGES_CONFIG = [
     icon: 'upload',
     tools: [],
     estimatedDuration: '1周',
-    keyActivities: [
-      '封面设计',
-      '简介撰写',
-      '标签设置',
-      '平台发布',
-    ],
+    keyActivities: ['封面设计', '简介撰写', '标签设置', '平台发布'],
   },
 ];
 
@@ -236,8 +203,20 @@ export const TEXT_TYPES_CONFIG = [
     estimatedTime: '3-6个月',
     complexity: 'high',
     supportedGenres: [
-      '玄幻', '都市', '历史', '科幻', '悬疑', '言情', '武侠', '仙侠',
-      '军事', '游戏', '竞技', '灵异', '同人', '轻小说'
+      '玄幻',
+      '都市',
+      '历史',
+      '科幻',
+      '悬疑',
+      '言情',
+      '武侠',
+      '仙侠',
+      '军事',
+      '游戏',
+      '竞技',
+      '灵异',
+      '同人',
+      '轻小说',
     ],
   },
   {
@@ -249,9 +228,7 @@ export const TEXT_TYPES_CONFIG = [
     typicalChapters: 1,
     estimatedTime: '1-2周',
     complexity: 'medium',
-    supportedGenres: [
-      '都市', '悬疑', '科幻', '言情', '灵异', '生活', '情感'
-    ],
+    supportedGenres: ['都市', '悬疑', '科幻', '言情', '灵异', '生活', '情感'],
   },
   {
     type: TextType.SCRIPT,
@@ -262,9 +239,7 @@ export const TEXT_TYPES_CONFIG = [
     typicalChapters: 5,
     estimatedTime: '2-4周',
     complexity: 'high',
-    supportedGenres: [
-      '剧情', '喜剧', '悬疑', '动作', '爱情', '科幻', '恐怖'
-    ],
+    supportedGenres: ['剧情', '喜剧', '悬疑', '动作', '爱情', '科幻', '恐怖'],
   },
   {
     type: TextType.POETRY,
@@ -275,9 +250,7 @@ export const TEXT_TYPES_CONFIG = [
     typicalChapters: 1,
     estimatedTime: '几天到几周',
     complexity: 'medium',
-    supportedGenres: [
-      '现代诗', '古体诗', '自由诗', '散文诗', '歌词'
-    ],
+    supportedGenres: ['现代诗', '古体诗', '自由诗', '散文诗', '歌词'],
   },
   {
     type: TextType.ESSAY,
@@ -288,9 +261,7 @@ export const TEXT_TYPES_CONFIG = [
     typicalChapters: 1,
     estimatedTime: '几天到一周',
     complexity: 'low',
-    supportedGenres: [
-      '生活随笔', '游记', '读书笔记', '情感散文', '哲理散文'
-    ],
+    supportedGenres: ['生活随笔', '游记', '读书笔记', '情感散文', '哲理散文'],
   },
 ];
 

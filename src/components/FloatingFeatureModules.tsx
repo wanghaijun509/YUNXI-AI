@@ -7,15 +7,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Brain,
-  Users,
-  BookOpen,
-  ArrowRight,
-  Star,
-  Timer,
-  CheckCircle,
-} from 'lucide-react';
+import { Brain, Users, BookOpen, ArrowRight, Star, Timer, CheckCircle } from 'lucide-react';
 
 // 功能模块配置
 const FEATURE_MODULES = [

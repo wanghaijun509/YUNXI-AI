@@ -274,7 +274,9 @@ export const ReaderBarrage: React.FC<ReaderBarrageProps> = ({
               </div>
 
               <div className="mb-4">
-                <p className="text-gray-700 text-lg leading-relaxed">&ldquo;{selectedComment.text}&rdquo;</p>
+                <p className="text-gray-700 text-lg leading-relaxed">
+                  &ldquo;{selectedComment.text}&rdquo;
+                </p>
               </div>
 
               <div className="flex items-center justify-between">

@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // 完全禁用Next.js开发工具面板和指示器
+  devIndicators: false,
   typescript: {
     ignoreBuildErrors: false,
   },
@@ -7,8 +9,12 @@ const nextConfig = {
     ignoreDuringBuilds: false,
   },
   images: {
-    domains: ['localhost'],
-    unoptimized: true,
+    domains: ['localhost', 'api.deepseek.com', 'cdn.yunxi.ai'],
+    unoptimized: false,
+    formats: ['image/webp', 'image/avif'],
+    minimumCacheTTL: 60,
+    dangerouslyAllowSVG: true,
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {
     // 优化模块解析

@@ -38,15 +38,15 @@ import {
   Globe,
 } from 'lucide-react';
 
-import { 
-  worksShowcaseModuleConfig, 
-  WORK_TYPES_CONFIG, 
-  POPULAR_GENRES, 
-  FEATURED_WORKS, 
+import {
+  worksShowcaseModuleConfig,
+  WORK_TYPES_CONFIG,
+  POPULAR_GENRES,
+  FEATURED_WORKS,
   FEATURED_COLLECTIONS,
   DISPLAY_MODES,
   SORT_OPTIONS,
-  PLATFORM_STATISTICS 
+  PLATFORM_STATISTICS,
 } from './WorksShowcaseConfig';
 import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 import { WorkType, DisplayMode, Work, WorkCollection } from './types';
@@ -54,17 +54,17 @@ import { UnifiedBackground } from '@/components/UnifiedBackground';
 
 // 作品类型卡片组件
 const WorkTypeCard: React.FC<{
-  workType: typeof WORK_TYPES_CONFIG[0];
+  workType: (typeof WORK_TYPES_CONFIG)[0];
   onSelect: (type: WorkType) => void;
 }> = ({ workType, onSelect }) => {
   const getIcon = (iconName: string) => {
     const icons: Record<string, React.ElementType> = {
-      'book': BookOpen,
+      book: BookOpen,
       'file-text': FileText,
-      'feather': Feather,
+      feather: Feather,
       'edit-3': Edit3,
-      'film': Film,
-      'heart': Heart,
+      film: Film,
+      heart: Heart,
     };
     return icons[iconName] || BookOpen;
   };
@@ -78,15 +78,13 @@ const WorkTypeCard: React.FC<{
       onClick={() => onSelect(workType.type)}
       className={`p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-${workType.color}-300 transition-all duration-300 shadow-sm hover:shadow-lg`}
     >
-      <div className={`w-12 h-12 bg-${workType.color}-100 dark:bg-${workType.color}-900/30 rounded-lg flex items-center justify-center mb-4`}>
+      <div
+        className={`w-12 h-12 bg-${workType.color}-100 dark:bg-${workType.color}-900/30 rounded-lg flex items-center justify-center mb-4`}
+      >
         <Icon className={`w-6 h-6 text-${workType.color}-600 dark:text-${workType.color}-400`} />
       </div>
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-        {workType.name}
-      </h3>
-      <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
-        {workType.description}
-      </p>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{workType.name}</h3>
+      <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">{workType.description}</p>
       <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
         <span>最少 {workType.minWordCount.toLocaleString()} 字</span>
         <span>平均 {workType.avgChapters} 章</span>
@@ -97,7 +95,7 @@ const WorkTypeCard: React.FC<{
 
 // 题材标签组件
 const GenreTag: React.FC<{
-  genre: typeof POPULAR_GENRES[0];
+  genre: (typeof POPULAR_GENRES)[0];
   onSelect: (genre: string) => void;
 }> = ({ genre, onSelect }) => (
   <motion.button
@@ -142,13 +140,11 @@ const WorkCard: React.FC<{
     >
       {/* 作品封面 */}
       {!isCompact && (
-        <div className={`${isList ? 'w-20 h-28 flex-shrink-0' : 'w-full h-48 mb-4'} bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden`}>
+        <div
+          className={`${isList ? 'w-20 h-28 flex-shrink-0' : 'w-full h-48 mb-4'} bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden`}
+        >
           {work.coverImage ? (
-            <img 
-              src={work.coverImage} 
-              alt={work.title}
-              className="w-full h-full object-cover"
-            />
+            <img src={work.coverImage} alt={work.title} className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
               <BookOpen className="w-8 h-8 text-gray-400" />
@@ -160,7 +156,9 @@ const WorkCard: React.FC<{
       {/* 作品信息 */}
       <div className={`${isList ? 'flex-1' : ''}`}>
         <div className="flex items-start justify-between mb-2">
-          <h3 className={`font-semibold text-gray-900 dark:text-white line-clamp-2 ${isCompact ? 'text-sm' : 'text-lg'}`}>
+          <h3
+            className={`font-semibold text-gray-900 dark:text-white line-clamp-2 ${isCompact ? 'text-sm' : 'text-lg'}`}
+          >
             {work.title}
           </h3>
           {!isCompact && (
@@ -180,7 +178,11 @@ const WorkCard: React.FC<{
         <div className="flex items-center space-x-2 mb-3">
           <div className="w-6 h-6 bg-gray-300 dark:bg-gray-600 rounded-full overflow-hidden">
             {work.author?.avatar ? (
-              <img src={work.author.avatar} alt={work.author.displayName} className="w-full h-full object-cover" />
+              <img
+                src={work.author.avatar}
+                alt={work.author.displayName}
+                className="w-full h-full object-cover"
+              />
             ) : (
               <User className="w-full h-full p-1 text-gray-500" />
             )}
@@ -210,7 +212,9 @@ const WorkCard: React.FC<{
         )}
 
         {/* 统计信息 */}
-        <div className={`flex items-center justify-between ${isCompact ? 'text-xs' : 'text-sm'} text-gray-500 dark:text-gray-400`}>
+        <div
+          className={`flex items-center justify-between ${isCompact ? 'text-xs' : 'text-sm'} text-gray-500 dark:text-gray-400`}
+        >
           <div className="flex items-center space-x-3">
             <div className="flex items-center space-x-1">
               <Star className="w-4 h-4 text-yellow-400 fill-current" />
@@ -261,9 +265,7 @@ const CollectionCard: React.FC<{
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
           {collection.title}
         </h3>
-        <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
-          {collection.description}
-        </p>
+        <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">{collection.description}</p>
       </div>
       <ArrowRight className="w-5 h-5 text-gray-400 ml-2 flex-shrink-0" />
     </div>
@@ -309,21 +311,19 @@ const StatCard: React.FC<{
   color: string;
   trend?: string;
 }> = ({ title, value, icon: Icon, color, trend }) => (
-  <div className={`p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700`}>
+  <div
+    className={`p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700`}
+  >
     <div className="flex items-center justify-between mb-2">
-      <div className={`w-8 h-8 bg-${color}-100 dark:bg-${color}-900/30 rounded-lg flex items-center justify-center`}>
+      <div
+        className={`w-8 h-8 bg-${color}-100 dark:bg-${color}-900/30 rounded-lg flex items-center justify-center`}
+      >
         <Icon className={`w-4 h-4 text-${color}-600 dark:text-${color}-400`} />
       </div>
-      {trend && (
-        <span className="text-xs text-green-500 font-medium">+{trend}</span>
-      )}
+      {trend && <span className="text-xs text-green-500 font-medium">+{trend}</span>}
     </div>
-    <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-      {value}
-    </div>
-    <div className="text-sm text-gray-600 dark:text-gray-300">
-      {title}
-    </div>
+    <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">{value}</div>
+    <div className="text-sm text-gray-600 dark:text-gray-300">{title}</div>
   </div>
 );
 
@@ -436,7 +436,7 @@ export const WorksShowcaseModule: React.FC = () => {
               type="text"
               placeholder="搜索作品、作者、题材..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={e => setSearchQuery(e.target.value)}
               className="w-full pl-12 pr-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
             />
           </div>
@@ -445,10 +445,10 @@ export const WorksShowcaseModule: React.FC = () => {
           <div className="flex items-center space-x-4">
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
+              onChange={e => setSortBy(e.target.value)}
               className="px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
             >
-              {SORT_OPTIONS.map((option) => (
+              {SORT_OPTIONS.map(option => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
@@ -457,7 +457,7 @@ export const WorksShowcaseModule: React.FC = () => {
 
             {/* 显示模式切换 */}
             <div className="flex items-center space-x-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-1">
-              {DISPLAY_MODES.slice(0, 3).map((mode) => {
+              {DISPLAY_MODES.slice(0, 3).map(mode => {
                 const Icon = mode.icon === 'grid' ? Grid : mode.icon === 'list' ? List : Square;
                 return (
                   <button
@@ -481,9 +481,7 @@ export const WorksShowcaseModule: React.FC = () => {
           viewport={{ once: true }}
           className="mb-12"
         >
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-            作品类型
-          </h3>
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">作品类型</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {WORK_TYPES_CONFIG.map((workType, index) => (
               <motion.div
@@ -493,10 +491,7 @@ export const WorksShowcaseModule: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <WorkTypeCard
-                  workType={workType}
-                  onSelect={handleTypeSelect}
-                />
+                <WorkTypeCard workType={workType} onSelect={handleTypeSelect} />
               </motion.div>
             ))}
           </div>
@@ -510,9 +505,7 @@ export const WorksShowcaseModule: React.FC = () => {
           viewport={{ once: true }}
           className="mb-12"
         >
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-            热门题材
-          </h3>
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">热门题材</h3>
           <div className="flex flex-wrap gap-3">
             {POPULAR_GENRES.map((genre, index) => (
               <motion.div
@@ -522,10 +515,7 @@ export const WorksShowcaseModule: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.05 }}
                 viewport={{ once: true }}
               >
-                <GenreTag
-                  genre={genre}
-                  onSelect={handleGenreSelect}
-                />
+                <GenreTag genre={genre} onSelect={handleGenreSelect} />
               </motion.div>
             ))}
           </div>
@@ -540,9 +530,7 @@ export const WorksShowcaseModule: React.FC = () => {
           className="mb-12"
         >
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-              精选作品
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white">精选作品</h3>
             <motion.button
               whileHover={{ scale: 1.05 }}
               className="text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 font-medium flex items-center space-x-1"
@@ -551,13 +539,15 @@ export const WorksShowcaseModule: React.FC = () => {
               <ArrowRight className="w-4 h-4" />
             </motion.button>
           </div>
-          <div className={`
+          <div
+            className={`
             grid gap-6
             ${displayMode === DisplayMode.GRID ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : ''}
             ${displayMode === DisplayMode.LIST ? 'grid-cols-1' : ''}
             ${displayMode === DisplayMode.CARD ? 'grid-cols-1 md:grid-cols-2' : ''}
             ${displayMode === DisplayMode.COMPACT ? 'grid-cols-2 md:grid-cols-4 lg:grid-cols-6' : ''}
-          `}>
+          `}
+          >
             {FEATURED_WORKS.map((work, index) => (
               <motion.div
                 key={work.id}
@@ -566,11 +556,7 @@ export const WorksShowcaseModule: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <WorkCard
-                  work={work}
-                  displayMode={displayMode}
-                  onRead={handleWorkRead}
-                />
+                <WorkCard work={work} displayMode={displayMode} onRead={handleWorkRead} />
               </motion.div>
             ))}
           </div>
@@ -583,9 +569,7 @@ export const WorksShowcaseModule: React.FC = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-            精选合集
-          </h3>
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">精选合集</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {FEATURED_COLLECTIONS.map((collection, index) => (
               <motion.div
@@ -595,10 +579,7 @@ export const WorksShowcaseModule: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <CollectionCard
-                  collection={collection}
-                  onView={handleCollectionView}
-                />
+                <CollectionCard collection={collection} onView={handleCollectionView} />
               </motion.div>
             ))}
           </div>
@@ -621,8 +602,4 @@ export const worksShowcaseModule = {
 };
 
 // 应用严格隔离装饰器
-export default withStrictIsolation(
-  WorksShowcaseModule,
-  'works-showcase',
-  '作品展示模块'
-);
+export default withStrictIsolation(WorksShowcaseModule, 'works-showcase', '作品展示模块');

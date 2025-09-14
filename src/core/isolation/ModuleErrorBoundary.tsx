@@ -35,13 +35,16 @@ enum ErrorType {
   RENDER_ERROR = 'render_error',
   ASYNC_ERROR = 'async_error',
   DEPENDENCY_ERROR = 'dependency_error',
-  TIMEOUT_ERROR = 'timeout_error'
+  TIMEOUT_ERROR = 'timeout_error',
 }
 
 /**
  * 模块错误边界组件
  */
-export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, ModuleErrorBoundaryState> {
+export class ModuleErrorBoundary extends Component<
+  ModuleErrorBoundaryProps,
+  ModuleErrorBoundaryState
+> {
   private retryTimer: NodeJS.Timeout | null = null;
   private errorReportTimer: NodeJS.Timeout | null = null;
 
@@ -54,7 +57,7 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
       errorInfo: null,
       retryCount: 0,
       isRetrying: false,
-      lastErrorTime: null
+      lastErrorTime: null,
     };
   }
 
@@ -62,13 +65,13 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
     return {
       hasError: true,
       error,
-      lastErrorTime: new Date()
+      lastErrorTime: new Date(),
     };
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     this.setState({
-      errorInfo
+      errorInfo,
     });
 
     // 记录错误信息
@@ -96,13 +99,13 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
    */
   private recordError(error: Error, errorInfo: ErrorInfo) {
     const errorType = this.classifyError(error);
-    
+
     moduleIsolationManager.recordViolation({
       moduleId: this.props.moduleId,
       violationType: 'build',
       severity: this.getErrorSeverity(error),
       description: `模块 ${this.props.moduleName} 发生${errorType}错误: ${error.message}`,
-      stackTrace: error.stack
+      stackTrace: error.stack,
     });
 
     // 在开发环境中输出详细错误信息
@@ -122,7 +125,10 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
     if (error.message.includes('timeout')) {
       return ErrorType.TIMEOUT_ERROR;
     }
-    if (error.message.includes('Cannot resolve module') || error.message.includes('Module not found')) {
+    if (
+      error.message.includes('Cannot resolve module') ||
+      error.message.includes('Module not found')
+    ) {
       return ErrorType.DEPENDENCY_ERROR;
     }
     if (error.name === 'ChunkLoadError' || error.message.includes('Loading chunk')) {
@@ -136,7 +142,7 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
    */
   private getErrorSeverity(error: Error): 'low' | 'medium' | 'high' | 'critical' {
     const errorType = this.classifyError(error);
-    
+
     switch (errorType) {
       case ErrorType.DEPENDENCY_ERROR:
         return 'critical';
@@ -174,13 +180,13 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
         error: {
           name: error.name,
           message: error.message,
-          stack: error.stack
+          stack: error.stack,
         },
         errorInfo,
         moduleId: this.props.moduleId,
         moduleName: this.props.moduleName,
-        timestamp: new Date()
-      }
+        timestamp: new Date(),
+      },
     });
   }
 
@@ -210,7 +216,7 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
       error: null,
       errorInfo: null,
       retryCount: prevState.retryCount + 1,
-      isRetrying: false
+      isRetrying: false,
     }));
 
     // 发送恢复事件
@@ -222,8 +228,8 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
         moduleId: this.props.moduleId,
         moduleName: this.props.moduleName,
         retryCount: this.state.retryCount + 1,
-        timestamp: new Date()
-      }
+        timestamp: new Date(),
+      },
     });
 
     // 调用恢复回调
@@ -251,7 +257,7 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
       errorInfo: null,
       retryCount: 0,
       isRetrying: false,
-      lastErrorTime: null
+      lastErrorTime: null,
     });
   };
 
@@ -274,7 +280,9 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
               <div className="loading-spinner"></div>
               <h3>模块恢复中...</h3>
               <p>正在尝试恢复 {this.props.moduleName} 模块</p>
-              <p>重试次数: {this.state.retryCount}/{this.props.maxRetries || 3}</p>
+              <p>
+                重试次数: {this.state.retryCount}/{this.props.maxRetries || 3}
+              </p>
             </div>
           </div>
         );
@@ -296,7 +304,7 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
             <div className="error-icon">⚠️</div>
             <h3>模块暂时不可用</h3>
             <p>{this.props.moduleName} 模块遇到了问题</p>
-            
+
             {process.env.NODE_ENV === 'development' && (
               <details className="error-details">
                 <summary>错误详情</summary>
@@ -307,26 +315,18 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
 
             <div className="error-actions">
               {this.props.enableRetry && this.state.retryCount < (this.props.maxRetries || 3) && (
-                <button 
-                  onClick={this.manualRetry}
-                  className="retry-button"
-                >
+                <button onClick={this.manualRetry} className="retry-button">
                   重试 ({this.state.retryCount}/{this.props.maxRetries || 3})
                 </button>
               )}
-              
-              <button 
-                onClick={this.reset}
-                className="reset-button"
-              >
+
+              <button onClick={this.reset} className="reset-button">
                 重置模块
               </button>
             </div>
 
             <div className="error-info">
-              <small>
-                错误时间: {this.state.lastErrorTime?.toLocaleString()}
-              </small>
+              <small>错误时间: {this.state.lastErrorTime?.toLocaleString()}</small>
             </div>
           </div>
 
@@ -385,7 +385,8 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
               margin: 1rem 0;
             }
 
-            .retry-button, .reset-button {
+            .retry-button,
+            .reset-button {
               padding: 0.5rem 1rem;
               border: none;
               border-radius: 6px;
@@ -395,7 +396,7 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
             }
 
             .retry-button {
-              background: #4CAF50;
+              background: #4caf50;
               color: white;
             }
 
@@ -404,12 +405,12 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
             }
 
             .reset-button {
-              background: #2196F3;
+              background: #2196f3;
               color: white;
             }
 
             .reset-button:hover {
-              background: #1976D2;
+              background: #1976d2;
             }
 
             .error-info {
@@ -421,19 +422,23 @@ export class ModuleErrorBoundary extends Component<ModuleErrorBoundaryProps, Mod
               width: 40px;
               height: 40px;
               border: 4px solid rgba(255, 255, 255, 0.3);
-              border-top: 4px solid #4CAF50;
+              border-top: 4px solid #4caf50;
               border-radius: 50%;
               animation: spin 1s linear infinite;
               margin: 0 auto 1rem auto;
             }
 
             @keyframes spin {
-              0% { transform: rotate(0deg); }
-              100% { transform: rotate(360deg); }
+              0% {
+                transform: rotate(0deg);
+              }
+              100% {
+                transform: rotate(360deg);
+              }
             }
 
             .retrying .error-content h3 {
-              color: #4CAF50;
+              color: #4caf50;
             }
           `}</style>
         </div>

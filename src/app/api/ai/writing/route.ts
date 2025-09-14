@@ -10,13 +10,13 @@ import { AIService, AIProvider, DeepSeekModel } from '@/services/AIService';
 // 写作类型枚举
 export enum WritingType {
   CONTINUE = 'continue',
-  REWRITE = 'rewrite', 
+  REWRITE = 'rewrite',
   EXPAND = 'expand',
   SUMMARIZE = 'summarize',
   CREATIVE = 'creative',
   DIALOGUE = 'dialogue',
   DESCRIPTION = 'description',
-  PLOT = 'plot'
+  PLOT = 'plot',
 }
 
 // 请求接口
@@ -50,34 +50,28 @@ export interface AIWritingResponse {
  */
 export async function POST(request: NextRequest) {
   const startTime = Date.now();
-  
+
   try {
     // 解析请求体
     const body: AIWritingRequest = await request.json();
-    const { 
-      prompt, 
-      type, 
-      context, 
-      style = '网络小说', 
+    const {
+      prompt,
+      type,
+      context,
+      style = '网络小说',
       length = 'medium',
       model = DeepSeekModel.V3,
-      provider = AIProvider.DEEPSEEK
+      provider = AIProvider.DEEPSEEK,
     } = body;
 
     // 验证必需参数
     if (!prompt || !type) {
-      return NextResponse.json(
-        { error: '缺少必需参数: prompt 和 type' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: '缺少必需参数: prompt 和 type' }, { status: 400 });
     }
 
     // 验证写作类型
     if (!Object.values(WritingType).includes(type)) {
-      return NextResponse.json(
-        { error: `不支持的写作类型: ${type}` },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: `不支持的写作类型: ${type}` }, { status: 400 });
     }
 
     // 严格按照指令：禁止添加任何提示词，直接使用用户原始输入
@@ -92,12 +86,12 @@ export async function POST(request: NextRequest) {
     const maxTokensMap = {
       short: 1000,
       medium: 2000,
-      long: 4000
+      long: 4000,
     };
 
     // 获取AI服务单例实例
     const aiService = AIService.getInstance();
-    
+
     // 调用DeepSeek原生API - 严格按照指令：保持原生回复质量
     const aiResponse = await aiService.generateText({
       prompt: fullPrompt, // 直接使用用户输入，无任何提示词干预
@@ -105,15 +99,12 @@ export async function POST(request: NextRequest) {
       model,
       maxTokens: maxTokensMap[length], // 保持足够的token数以确保回复质量
       temperature: 0.8, // 创作需要一定的创造性
-      timeout: 10000 // 10秒超时，确保DeepSeek API连接成功
+      timeout: 10000, // 10秒超时，确保DeepSeek API连接成功
     });
 
     // 检查AI响应是否有错误
     if (aiResponse.error) {
-      return NextResponse.json(
-        { error: `AI服务错误: ${aiResponse.error}` },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: `AI服务错误: ${aiResponse.error}` }, { status: 500 });
     }
 
     // 计算内容元数据
@@ -132,9 +123,9 @@ export async function POST(request: NextRequest) {
         wordCount,
         characterCount,
         estimatedReadingTime,
-        responseTime: aiResponse.responseTime || (Date.now() - startTime)
+        responseTime: aiResponse.responseTime || Date.now() - startTime,
       },
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     };
 
     // 添加性能头信息
@@ -145,14 +136,13 @@ export async function POST(request: NextRequest) {
     headers.set('X-Writing-Type', type);
 
     return NextResponse.json(response, { headers });
-
   } catch (error) {
     console.error('AI写作API错误:', error);
-    
+
     const errorResponse = {
       error: '服务器内部错误',
       responseTime: Date.now() - startTime,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     };
 
     return NextResponse.json(errorResponse, { status: 500 });
@@ -173,27 +163,24 @@ export async function GET() {
       supportedTypes: Object.values(WritingType),
       supportedLengths: ['short', 'medium', 'long'],
       supportedModels: {
-        [AIProvider.DEEPSEEK]: [DeepSeekModel.V3, DeepSeekModel.R1]
+        [AIProvider.DEEPSEEK]: [DeepSeekModel.V3, DeepSeekModel.R1],
       },
       defaultSettings: {
         provider: AIProvider.DEEPSEEK,
         model: DeepSeekModel.V3,
         temperature: 0.8,
-        maxTokens: 1500
+        maxTokens: 1500,
       },
       features: {
         contextSupport: true,
         styleCustomization: true,
         lengthControl: true,
         fastResponse: true,
-        noSystemPrompts: true // 强调不使用系统提示词
-      }
+        noSystemPrompts: true, // 强调不使用系统提示词
+      },
     });
   } catch (error) {
     console.error('AI写作服务状态检查错误:', error);
-    return NextResponse.json(
-      { error: '无法获取AI写作服务状态' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: '无法获取AI写作服务状态' }, { status: 500 });
   }
 }

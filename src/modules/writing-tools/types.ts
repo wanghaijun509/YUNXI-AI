@@ -79,7 +79,14 @@ export interface PlotPoint {
   id: string;
   title: string;
   description: string;
-  type: 'setup' | 'inciting-incident' | 'plot-point-1' | 'midpoint' | 'plot-point-2' | 'climax' | 'resolution';
+  type:
+    | 'setup'
+    | 'inciting-incident'
+    | 'plot-point-1'
+    | 'midpoint'
+    | 'plot-point-2'
+    | 'climax'
+    | 'resolution';
   order: number;
   estimatedWordCount: number;
   status: 'planned' | 'in-progress' | 'completed';

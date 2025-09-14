@@ -5,9 +5,10 @@
 
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useBrowserService } from '@/hooks/useServices';
+import { NoSSR } from './NoSSR';
 
 interface ParallaxScrollingProps {
   children: React.ReactNode;
@@ -182,39 +183,56 @@ interface ParallaxContainerProps {
   className?: string;
 }
 
-export const ParallaxContainer: React.FC<ParallaxContainerProps> = ({
-  children,
-  className = '',
-}) => {
-  const browserService = useBrowserService();
-  const { scrollY } = useScroll();
-  const [showThumbnail, setShowThumbnail] = useState(false);
+export const ParallaxContainer: React.FC<ParallaxContainerProps> = React.memo(
+  ({ children, className = '' }) => {
+    const browserService = useBrowserService();
+    const { scrollY } = useScroll();
+    const [showThumbnail, setShowThumbnail] = useState(false);
 
-  // 监听滚动位置，决定是否显示缩影
-  useEffect(() => {
-    const unsubscribe = scrollY.onChange(latest => {
-      const windowSize = browserService.getWindowSize();
-      const shouldShow = latest > windowSize.height * 0.8;
-      setShowThumbnail(shouldShow);
-    });
+    // 使用useCallback优化滚动处理函数
+    const handleScrollChange = useCallback(
+      (latest: number) => {
+        const windowSize = browserService.getWindowSize();
+        const shouldShow = latest > windowSize.height * 0.8;
+        setShowThumbnail(shouldShow);
+      },
+      [browserService]
+    );
 
-    return () => unsubscribe();
-  }, [scrollY, browserService]);
+    // 监听滚动位置，决定是否显示缩影
+    useEffect(() => {
+      const unsubscribe = scrollY.onChange(handleScrollChange);
+      return () => unsubscribe();
+    }, [scrollY, handleScrollChange]);
 
-  return (
-    <div className={`relative bg-transparent ${className}`} style={{ background: 'transparent' }}>
-      {/* 导航缩影 */}
-      <NavigationThumbnail
-        isVisible={showThumbnail}
-        onExpand={() => {
-          // Navigation expanded
-        }}
-      />
+    return (
+      <div className={`relative bg-transparent ${className}`} style={{ background: 'transparent' }}>
+        {/* 导航缩影 */}
+        <NavigationThumbnail
+          isVisible={showThumbnail}
+          onExpand={() => {
+            // Navigation expanded
+          }}
+        />
 
-      {/* 主要内容 */}
-      {children}
+        {/* 主要内容 */}
+        {children}
+      </div>
+    );
+  }
+);
+
+ParallaxContainer.displayName = 'ParallaxContainer';
+
+// 用NoSSR包装以防止Hydration错误
+const ParallaxScrollingWithNoSSR: React.FC<ParallaxScrollingProps> = (props) => (
+  <NoSSR fallback={
+    <div className={props.className}>
+      {props.children}
     </div>
-  );
-};
+  }>
+    <ParallaxScrolling {...props} />
+  </NoSSR>
+);
 
-export default ParallaxScrolling;
+export default ParallaxScrollingWithNoSSR;
