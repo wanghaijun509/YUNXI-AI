@@ -49,7 +49,7 @@ export const NavigationMenuModule: React.FC<NavigationMenuModuleProps> = ({ clas
     <div className={`hidden md:flex items-center space-x-8 ${className}`}>
       {NAV_ITEMS.map(item => (
         <div key={item.id} className="relative">
-          <motion.button
+          <button
             onClick={() => handleNavClick(item.id, item.href)}
             className={`relative px-3 py-2 text-sm font-medium transition-colors duration-200
               flex items-center gap-1 text-white/90 hover:text-white`}
@@ -64,21 +64,16 @@ export const NavigationMenuModule: React.FC<NavigationMenuModuleProps> = ({ clas
                 1px 1px 1px rgba(0, 0, 0, 0.7)
               `,
             }}
-            whileHover={{ y: -1 }}
           >
             {item.label}
 
             {/* 动态下划线 */}
             {activeItem === item.id && (
-              <motion.div
-                className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600"
-                layoutId="activeIndicator"
-                initial={{ width: 0 }}
-                animate={{ width: '100%' }}
-                transition={{ duration: 0.2 }}
+              <div
+                className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 w-full"
               />
             )}
-          </motion.button>
+          </button>
         </div>
       ))}
     </div>

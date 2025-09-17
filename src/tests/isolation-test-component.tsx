@@ -268,15 +268,14 @@ export const IsolationTestComponent: React.FC = () => {
       {/* 测试结果列表 */}
       <div className="space-y-2 max-h-48 overflow-y-auto">
         {testResults.map((result, index) => (
-          <motion.div
+          <div
             key={index}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className={`p-2 rounded text-xs ${
+            className={`p-2 rounded text-xs animate-fade-in ${
               result.passed
                 ? 'bg-green-900/30 border-l-2 border-green-500'
                 : 'bg-red-900/30 border-l-2 border-red-500'
             }`}
+            style={{ animationDelay: `${index * 0.1}s` }}
           >
             <div className="flex items-center gap-2 mb-1">
               {result.passed ? (
@@ -290,7 +289,7 @@ export const IsolationTestComponent: React.FC = () => {
             <div className={result.passed ? 'text-green-300' : 'text-red-300'}>
               {result.message}
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 

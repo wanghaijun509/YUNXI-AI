@@ -54,12 +54,12 @@ export const ParallaxScrolling: React.FC<ParallaxScrollingProps> = ({
   }, [scrollY, browserService]);
 
   return (
-    <motion.div
+    <div
       className={`relative bg-transparent ${className}`}
-      style={{ y, background: 'transparent' }}
+      style={{ background: 'transparent' }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };
 
@@ -84,40 +84,30 @@ export const NavigationThumbnail: React.FC<NavigationThumbnailProps> = ({
   };
 
   return (
-    <motion.div
+    <div
       className="fixed top-4 left-4 z-50"
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{
+      style={{
         opacity: isVisible ? 1 : 0,
-        scale: isVisible ? 1 : 0.8,
+        transform: `scale(${isVisible ? 1 : 0.8})`,
+        transition: 'opacity 0.3s, transform 0.3s',
       }}
-      transition={{ duration: 0.3 }}
     >
-      <motion.button
+      <button
         onClick={handleClick}
         className="relative w-20 h-20 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 overflow-hidden"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
       >
         {/* 缩影内容 */}
         <div className="absolute inset-2">
           {/* 模拟关键词云的小点 */}
           {Array.from({ length: 12 }).map((_, i) => (
-            <motion.div
+            <div
               key={i}
               className="absolute w-1 h-1 bg-white/60 rounded-full"
               style={{
                 left: `${20 + (i % 4) * 15}%`,
                 top: `${20 + Math.floor(i / 4) * 20}%`,
-              }}
-              animate={{
-                opacity: [0.4, 0.8, 0.4],
-                scale: [0.8, 1.2, 0.8],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                delay: i * 0.1,
+                opacity: 0.6,
+                transform: 'scale(1)',
               }}
             />
           ))}
@@ -125,39 +115,35 @@ export const NavigationThumbnail: React.FC<NavigationThumbnailProps> = ({
 
         {/* 展开指示器 */}
         <div className="absolute bottom-1 right-1 w-2 h-2 bg-blue-400 rounded-full" />
-      </motion.button>
+      </button>
 
       {/* 展开的完整云图 */}
       {isExpanded && (
-        <motion.div
+        <div
           className={`absolute top-full mt-2 left-0 w-64 bg-white/95 backdrop-blur-xl
             rounded-2xl p-4 shadow-2xl border border-white/30`}
-          initial={{ opacity: 0, scale: 0.9, y: -10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.9, y: -10 }}
-          transition={{ duration: 0.2 }}
+          style={{
+            opacity: 1,
+            transform: 'scale(1) translateY(0)',
+            transition: 'opacity 0.2s, transform 0.2s',
+          }}
         >
           <h3 className="text-gray-800 font-bold mb-3">题材导航</h3>
 
           <div className="grid grid-cols-3 gap-2">
             {['玄幻', '都市', '科幻', '古代', '言情', '奇幻'].map((genre, index) => (
-              <motion.button
+              <button
                 key={genre}
                 className={`px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm
                   font-medium text-gray-700 transition-colors`}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
               >
                 {genre}
-              </motion.button>
+              </button>
             ))}
           </div>
-        </motion.div>
+        </div>
       )}
-    </motion.div>
+    </div>
   );
 };
 

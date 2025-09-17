@@ -4,7 +4,7 @@
  */
 
 // 导出主模块
-export { PricingModule, pricingModule } from './PricingModule';
+export { PricingModule } from './PricingModule';
 export { default } from './PricingModule';
 
 // 导出配置

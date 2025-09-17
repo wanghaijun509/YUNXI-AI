@@ -163,11 +163,9 @@ export const NewIsolatedModule: React.FC<NewIsolatedModuleProps> = ({
       {/* 模块头部 */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <motion.div
-            className="w-3 h-3 rounded-full"
+          <div
+            className="w-3 h-3 rounded-full animate-pulse"
             style={{ backgroundColor: getStatusColor() }}
-            animate={{ scale: moduleState.isActive ? [1, 1.2, 1] : 1 }}
-            transition={{ duration: 1, repeat: moduleState.isActive ? Infinity : 0 }}
           />
           <h3 className="text-white font-semibold text-sm">新增隔离模块</h3>
         </div>
@@ -222,13 +220,10 @@ export const NewIsolatedModule: React.FC<NewIsolatedModuleProps> = ({
           <div className="text-xs text-gray-400 mb-2">数据趋势</div>
           <div className="h-16 bg-gray-800 rounded p-2 flex items-end gap-1">
             {moduleState.dataPoints.map((point, index) => (
-              <motion.div
+              <div
                 key={index}
-                className="bg-blue-500 rounded-sm flex-1"
+                className="bg-blue-500 rounded-sm flex-1 animate-fade-in"
                 style={{ height: `${(point / 100) * 100}%` }}
-                initial={{ height: 0 }}
-                animate={{ height: `${(point / 100) * 100}%` }}
-                transition={{ duration: 0.5 }}
               />
             ))}
           </div>
@@ -240,17 +235,15 @@ export const NewIsolatedModule: React.FC<NewIsolatedModuleProps> = ({
         <div className="relative h-20 bg-gray-900 rounded overflow-hidden mb-4">
           <AnimatePresence>
             {visualEffects.particles.map(particle => (
-              <motion.div
+              <div
                 key={particle.id}
-                className="absolute w-2 h-2 rounded-full"
-                style={{ backgroundColor: particle.color }}
-                initial={{ x: particle.x, y: particle.y, opacity: 0 }}
-                animate={{
-                  x: particle.x + Math.sin(Date.now() / 1000 + particle.id) * 20,
-                  y: particle.y + Math.cos(Date.now() / 1000 + particle.id) * 10,
-                  opacity: visualEffects.glowIntensity,
+                className="absolute w-2 h-2 rounded-full animate-pulse"
+                style={{
+                  backgroundColor: particle.color,
+                  left: particle.x,
+                  top: particle.y,
+                  opacity: visualEffects.glowIntensity
                 }}
-                transition={{ duration: 2, repeat: Infinity, repeatType: 'reverse' }}
               />
             ))}
           </AnimatePresence>

@@ -24,11 +24,8 @@ export const WorkspaceLogo: React.FC<WorkspaceLogoProps> = ({
   isScrolled = false,
 }) => {
   return (
-    <motion.div
-      className={`flex items-center ${className}`}
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+    <div
+      className={`flex items-center ${className} animate-fade-in`}
       style={{
         marginLeft: 0,
         paddingLeft: 0,
@@ -54,7 +51,7 @@ export const WorkspaceLogo: React.FC<WorkspaceLogoProps> = ({
           showSubtitle={true}
         />
       </div>
-    </motion.div>
+    </div>
   );
 };
 

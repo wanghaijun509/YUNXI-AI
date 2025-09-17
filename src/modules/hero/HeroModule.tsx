@@ -42,19 +42,15 @@ const StatsSection: React.FC = () => {
   ];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.8, duration: 0.6 }}
-      className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12"
+    <div
+      className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 animate-fade-in"
+      style={{ animationDelay: '0.8s' }}
     >
       {stats.map((stat, index) => (
-        <motion.div
+        <div
           key={stat.label}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.9 + index * 0.1, duration: 0.5 }}
-          className="text-center"
+          className="text-center animate-fade-in"
+          style={{ animationDelay: `${0.9 + index * 0.1}s` }}
         >
           <div
             className={`inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm mb-3 ${stat.color}`}
@@ -63,9 +59,9 @@ const StatsSection: React.FC = () => {
           </div>
           <div className="text-2xl font-bold text-white mb-1">{stat.value}</div>
           <div className="text-sm text-gray-300">{stat.label}</div>
-        </motion.div>
+        </div>
       ))}
-    </motion.div>
+    </div>
   );
 };
 
@@ -77,19 +73,16 @@ const FeatureCard: React.FC<{
   color: string;
   delay: number;
 }> = ({ icon: Icon, title, description, color, delay }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay, duration: 0.6 }}
-    whileHover={{ scale: 1.05, y: -5 }}
-    className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:border-white/40 transition-all duration-300"
+  <div
+    className="animate-fade-in hover:scale-105 hover:-translate-y-1 transition-transform bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:border-white/40 transition-all duration-300"
+    style={{ animationDelay: `${delay}s` }}
   >
     <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg ${color} mb-4`}>
       <Icon className="w-6 h-6 text-white" />
     </div>
     <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
     <p className="text-gray-300 text-sm leading-relaxed">{description}</p>
-  </motion.div>
+  </div>
 );
 
 // 主Hero组件
@@ -137,79 +130,63 @@ export const HeroModule: React.FC = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* 主标题区域 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mb-8"
+        <div
+          className="mb-8 animate-fade-in"
+          style={{ animationDuration: '0.8s' }}
         >
-          <motion.h1
-            className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
+          <h1
+            className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 animate-fade-in"
+            style={{ animationDelay: '0.2s', animationDuration: '1s' }}
           >
             <span className="bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400 bg-clip-text text-transparent">
               云夕AI
             </span>
             <br />
             <span className="text-white">网络小说创作平台</span>
-          </motion.h1>
+          </h1>
 
           {/* 动态标语 */}
           <div className="h-16 flex items-center justify-center">
             <AnimatePresence mode="wait">
-              <motion.p
+              <p
                 key={currentSlogan}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5 }}
-                className="text-xl md:text-2xl text-gray-300 max-w-3xl"
+                className="text-xl md:text-2xl text-gray-300 max-w-3xl animate-fade-in"
               >
                 {slogans[currentSlogan]}
-              </motion.p>
+              </p>
             </AnimatePresence>
           </div>
-        </motion.div>
+        </div>
 
         {/* CTA按钮组 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
+        <div
+          className="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-fade-in"
+          style={{ animationDelay: '0.6s', animationDuration: '0.6s' }}
         >
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="group bg-gradient-to-r from-primary-500 to-secondary-500 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center"
+          <button
+            className="group bg-gradient-to-r from-primary-500 to-secondary-500 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center hover:scale-105 active:scale-95"
           >
             开始创作
             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </motion.button>
+          </button>
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="group bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-full font-semibold text-lg border border-white/30 hover:border-white/50 transition-all duration-300 flex items-center justify-center"
+          <button
+            className="group bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-full font-semibold text-lg border border-white/30 hover:border-white/50 transition-all duration-300 flex items-center justify-center hover:scale-105 active:scale-95"
           >
             <Play className="mr-2 w-5 h-5" />
             观看演示
-          </motion.button>
-        </motion.div>
+          </button>
+        </div>
 
         {/* 特色功能展示 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.8 }}
-          className="grid md:grid-cols-3 gap-6 mb-16"
+        <div
+          className="grid md:grid-cols-3 gap-6 mb-16 animate-fade-in"
+          style={{ animationDelay: '1s', animationDuration: '0.8s' }}
         >
           {features.map((feature, index) => (
             <FeatureCard key={feature.title} {...feature} delay={1.2 + index * 0.2} />
           ))}
-        </motion.div>
+        </div>
 
         {/* 统计数据 */}
         <StatsSection />

@@ -50,7 +50,7 @@ import {
 } from './WorksShowcaseConfig';
 import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 import { WorkType, DisplayMode, Work, WorkCollection } from './types';
-import { UnifiedBackground } from '@/components/UnifiedBackground';
+import UnifiedBackground from '@/components/UnifiedBackground';
 
 // 作品类型卡片组件
 const WorkTypeCard: React.FC<{
@@ -72,11 +72,9 @@ const WorkTypeCard: React.FC<{
   const Icon = getIcon(workType.icon);
 
   return (
-    <motion.div
-      whileHover={{ scale: 1.05, y: -5 }}
-      whileTap={{ scale: 0.95 }}
+    <div
       onClick={() => onSelect(workType.type)}
-      className={`p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-${workType.color}-300 transition-all duration-300 shadow-sm hover:shadow-lg`}
+      className={`p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-${workType.color}-300 transition-all duration-300 shadow-sm hover:shadow-lg hover:scale-105 hover:-translate-y-1 active:scale-95`}
     >
       <div
         className={`w-12 h-12 bg-${workType.color}-100 dark:bg-${workType.color}-900/30 rounded-lg flex items-center justify-center mb-4`}
@@ -89,7 +87,7 @@ const WorkTypeCard: React.FC<{
         <span>最少 {workType.minWordCount.toLocaleString()} 字</span>
         <span>平均 {workType.avgChapters} 章</span>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -98,13 +96,11 @@ const GenreTag: React.FC<{
   genre: (typeof POPULAR_GENRES)[0];
   onSelect: (genre: string) => void;
 }> = ({ genre, onSelect }) => (
-  <motion.button
-    whileHover={{ scale: 1.05 }}
-    whileTap={{ scale: 0.95 }}
+  <button
     onClick={() => onSelect(genre.name)}
     className={`
-      relative px-4 py-2 rounded-full font-medium transition-all duration-300
-      bg-${genre.color}-100 dark:bg-${genre.color}-900/30 
+      relative px-4 py-2 rounded-full font-medium transition-all duration-300 hover:scale-105 active:scale-95
+      bg-${genre.color}-100 dark:bg-${genre.color}-900/30
       text-${genre.color}-700 dark:text-${genre.color}-300
       hover:bg-${genre.color}-200 dark:hover:bg-${genre.color}-800/50
       border border-${genre.color}-200 dark:border-${genre.color}-700
@@ -115,7 +111,7 @@ const GenreTag: React.FC<{
     )}
     <span className="text-sm">{genre.name}</span>
     <span className="ml-2 text-xs opacity-75">{genre.count.toLocaleString()}</span>
-  </motion.button>
+  </button>
 );
 
 // 作品卡片组件
@@ -128,14 +124,14 @@ const WorkCard: React.FC<{
   const isList = displayMode === DisplayMode.LIST;
 
   return (
-    <motion.div
-      whileHover={{ scale: isCompact ? 1.02 : 1.03, y: isCompact ? -2 : -5 }}
+    <div
       onClick={() => onRead(work.id!)}
       className={`
-        bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 
+        bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700
         cursor-pointer hover:border-blue-300 transition-all duration-300 shadow-sm hover:shadow-lg
         ${isList ? 'flex items-center space-x-4 p-4' : 'p-4'}
         ${isCompact ? 'p-3' : ''}
+        ${isCompact ? 'hover:scale-102 hover:-translate-y-0.5' : 'hover:scale-103 hover:-translate-y-1'} active:scale-95
       `}
     >
       {/* 作品封面 */}
@@ -246,7 +242,7 @@ const WorkCard: React.FC<{
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -255,10 +251,9 @@ const CollectionCard: React.FC<{
   collection: WorkCollection;
   onView: (collectionId: string) => void;
 }> = ({ collection, onView }) => (
-  <motion.div
-    whileHover={{ scale: 1.02 }}
+  <div
     onClick={() => onView(collection.id)}
-    className="p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-xl border border-purple-200 dark:border-purple-700 cursor-pointer hover:border-purple-300 transition-all duration-300"
+    className="p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-xl border border-purple-200 dark:border-purple-700 cursor-pointer hover:border-purple-300 transition-all duration-300 hover:scale-102 active:scale-95"
   >
     <div className="flex items-start justify-between mb-4">
       <div className="flex-1">
@@ -300,7 +295,7 @@ const CollectionCard: React.FC<{
         </div>
       </div>
     </div>
-  </motion.div>
+  </div>
 );
 
 // 统计卡片组件
@@ -361,13 +356,7 @@ export const WorksShowcaseModule: React.FC = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 模块标题 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16 animate-fade-in" style={{ animationDelay: '0.2s' }}>
           <div className="flex items-center justify-center mb-4">
             <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-blue-600 rounded-xl flex items-center justify-center">
               <BookOpen className="w-6 h-6 text-white" />
@@ -381,16 +370,10 @@ export const WorksShowcaseModule: React.FC = () => {
           <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
             发现优秀作品，展示创作才华。智能推荐算法为您推荐最适合的阅读内容
           </p>
-        </motion.div>
+        </div>
 
         {/* 平台统计 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12"
-        >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 animate-fade-in" style={{ animationDelay: '0.4s' }}>
           <StatCard
             title="总作品数"
             value={PLATFORM_STATISTICS.totalWorks.toLocaleString()}
@@ -419,16 +402,10 @@ export const WorksShowcaseModule: React.FC = () => {
             color="yellow"
             trend="0.2"
           />
-        </motion.div>
+        </div>
 
         {/* 搜索和筛选 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="flex flex-col md:flex-row gap-4 mb-8"
-        >
+        <div className="flex flex-col md:flex-row gap-4 mb-8 animate-fade-in" style={{ animationDelay: '0.6s' }}>
           {/* 搜索框 */}
           <div className="flex-1 relative">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -471,73 +448,48 @@ export const WorksShowcaseModule: React.FC = () => {
               })}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* 作品类型 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
+        <div className="mb-12 animate-fade-in" style={{ animationDelay: '0.8s' }}>
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">作品类型</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {WORK_TYPES_CONFIG.map((workType, index) => (
-              <motion.div
+              <div
                 key={workType.type}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
+                className="animate-fade-in"
+                style={{ animationDelay: `${1.0 + index * 0.1}s` }}
               >
                 <WorkTypeCard workType={workType} onSelect={handleTypeSelect} />
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* 热门题材 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
+        <div className="mb-12 animate-fade-in" style={{ animationDelay: '1.5s' }}>
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">热门题材</h3>
           <div className="flex flex-wrap gap-3">
             {POPULAR_GENRES.map((genre, index) => (
-              <motion.div
+              <div
                 key={genre.name}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: index * 0.05 }}
-                viewport={{ once: true }}
+                className="animate-fade-in"
+                style={{ animationDelay: `${1.7 + index * 0.05}s` }}
               >
                 <GenreTag genre={genre} onSelect={handleGenreSelect} />
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* 精选作品 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
+        <div className="mb-12 animate-fade-in" style={{ animationDelay: '2.0s' }}>
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white">精选作品</h3>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              className="text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 font-medium flex items-center space-x-1"
-            >
+            <button className="text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 font-medium flex items-center space-x-1 hover:scale-105 transition-transform">
               <span>查看更多</span>
               <ArrowRight className="w-4 h-4" />
-            </motion.button>
+            </button>
           </div>
           <div
             className={`
@@ -549,41 +501,32 @@ export const WorksShowcaseModule: React.FC = () => {
           `}
           >
             {FEATURED_WORKS.map((work, index) => (
-              <motion.div
+              <div
                 key={work.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
+                className="animate-fade-in"
+                style={{ animationDelay: `${2.2 + index * 0.1}s` }}
               >
                 <WorkCard work={work} displayMode={displayMode} onRead={handleWorkRead} />
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* 精选合集 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
+        <div className="animate-fade-in" style={{ animationDelay: '2.5s' }}>
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">精选合集</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {FEATURED_COLLECTIONS.map((collection, index) => (
-              <motion.div
+              <div
                 key={collection.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
+                className="animate-fade-in"
+                style={{ animationDelay: `${2.7 + index * 0.1}s` }}
               >
                 <CollectionCard collection={collection} onView={handleCollectionView} />
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

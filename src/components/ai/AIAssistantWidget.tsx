@@ -14,6 +14,10 @@ import {
   Zap,
   ChevronDown,
   Check,
+  Copy,
+  RefreshCw,
+  Undo2,
+  CheckCheck,
 } from 'lucide-react';
 import { AIProvider, DeepSeekModel } from '@/services/AIService';
 
@@ -25,7 +29,7 @@ import { AIProvider, DeepSeekModel } from '@/services/AIService';
 interface Message {
   id: string;
   content: string;
-  role: 'user' | 'assistant';
+  role: 'user' | 'assistant' | 'system';
   timestamp: Date;
   model?: string;
   responseTime?: number;
@@ -39,17 +43,21 @@ interface AIAssistantWidgetProps {
 const modelConfigs = {
   [DeepSeekModel.V3]: {
     name: 'DeepSeek V3',
-    description: '通用对话模型',
+    description: '通用对话模型（默认）',
     icon: Sparkles,
     color: 'blue',
-    features: ['快速响应', '通用对话', '创意写作'],
+    features: ['快速响应', '通用对话', '创意写作', '多语言支持'],
+    responseTime: '< 2s',
+    isDefault: true,
   },
   [DeepSeekModel.R1]: {
     name: 'DeepSeek R1',
-    description: '推理专用模型',
+    description: '推理专用模型（可选）',
     icon: Zap,
     color: 'purple',
-    features: ['深度推理', '逻辑分析', '复杂问题'],
+    features: ['深度推理', '逻辑分析', '复杂问题', '思维链条'],
+    responseTime: '< 3s',
+    isDefault: false,
   },
 };
 
@@ -73,6 +81,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
   const [currentModel, setCurrentModel] = useState<DeepSeekModel>(DeepSeekModel.V3);
   const [showModelDropdown, setShowModelDropdown] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -122,7 +131,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/ai/chat', {
+      const response = await fetch('/api/ai/unified', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -130,10 +139,11 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
         body: JSON.stringify({
           message: inputValue.trim(), // 直接使用用户输入，不添加任何提示词
           model: currentModel,
-          provider: AIProvider.DEEPSEEK,
-          maxTokens: 2000, // 保持足够的token数以确保原生回复质量
-          temperature: 0.7,
-          // 移除timeout参数，让DeepSeek API有足够时间响应
+          useR1ForComplexQueries: false, // 禁用复杂查询自动切换
+          context: messages.slice(-1).map(m => m.content), // 最少上下文
+          priority: 'high', // 设置高优先级
+          enableAutoModelSelection: false, // 禁用自动选择
+          fastMode: false, // 禁用快速模式，强制使用DeepSeek API
         }),
       });
 
@@ -220,22 +230,103 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
     const config = modelConfigs[model];
     const switchMessage: Message = {
       id: Date.now().toString(),
-      content: `已切换到 ${config.name} (${config.description})`,
-      role: 'assistant',
+      content: `已切换到 ${config.name}`,
+      role: 'system',
       timestamp: new Date(),
     };
 
     setMessages(prev => [...prev, switchMessage]);
   };
 
+  /**
+   * 复制消息内容
+   */
+  const copyMessage = async (content: string, messageId: string) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedMessageId(messageId);
+      setTimeout(() => setCopiedMessageId(null), 2000);
+    } catch (error) {
+      console.error('复制失败:', error);
+    }
+  };
+
+  /**
+   * 重新生成回复
+   */
+  const regenerateResponse = async (messageIndex: number) => {
+    if (isLoading) return;
+
+    // 找到用户消息
+    const userMessage = messages[messageIndex - 1];
+    if (!userMessage || userMessage.role !== 'user') return;
+
+    // 移除当前AI回复
+    setMessages(prev => prev.slice(0, messageIndex));
+
+    // 重新发送请求
+    setIsLoading(true);
+
+    try {
+      const response = await fetch('/api/ai/unified', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: userMessage.content,
+          model: currentModel,
+          useR1ForComplexQueries: false,
+          context: messages.slice(0, messageIndex - 1).slice(-1).map(m => m.content),
+          priority: 'high',
+          enableAutoModelSelection: false,
+          fastMode: false,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`请求失败: ${response.status}`);
+      }
+
+      const result = await response.json();
+
+      const newAssistantMessage: Message = {
+        id: Date.now().toString(),
+        content: result.content,
+        role: 'assistant',
+        timestamp: new Date(),
+        model: result.model,
+        responseTime: result.responseTime,
+      };
+
+      setMessages(prev => [...prev, newAssistantMessage]);
+    } catch (error) {
+      console.error('重新生成失败:', error);
+      const errorMessage: Message = {
+        id: Date.now().toString(),
+        content: '抱歉，重新生成失败，请稍后重试。',
+        role: 'assistant',
+        timestamp: new Date(),
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  /**
+   * 撤销最后一条消息
+   */
+  const undoLastMessage = () => {
+    if (messages.length <= 1) return; // 保留欢迎消息
+    setMessages(prev => prev.slice(0, -1));
+  };
+
   return (
     <div className={`fixed right-6 top-1/2 -translate-y-1/2 z-50 ${className}`}>
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, x: 20 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            exit={{ opacity: 0, scale: 0.8, x: 20 }}
+          <div
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
             className={`
@@ -284,13 +375,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
                   {/* 下拉菜单 */}
                   <AnimatePresence>
                     {showModelDropdown && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute top-full right-0 mt-2 w-64 bg-gray-900 border border-gray-600 rounded-lg shadow-2xl z-50 backdrop-blur-sm"
-                      >
+                      <div className="absolute top-full right-0 mt-2 w-64 bg-gray-900 border border-gray-600 rounded-lg shadow-2xl z-50 backdrop-blur-sm">
                         {Object.entries(modelConfigs).map(([modelKey, config]) => {
                           const model = modelKey as DeepSeekModel;
                           const IconComponent = config.icon;
@@ -345,7 +430,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
                             </button>
                           );
                         })}
-                      </motion.div>
+                      </div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -367,32 +452,91 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
             {!isMinimized && (
               <>
                 <div className="flex-1 overflow-y-auto p-4 space-y-4 h-[440px]">
-                  {messages.map(message => (
-                    <motion.div
+                  {messages.map((message, index) => (
+                    <div
                       key={message.id}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                      className={`flex gap-3 ${
+                        message.role === 'user'
+                          ? 'justify-end'
+                          : message.role === 'system'
+                          ? 'justify-center'
+                          : 'justify-start'
+                      }`}
                     >
                       {message.role === 'assistant' && (
-                        <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
                           <Bot className="w-4 h-4 text-white" />
                         </div>
                       )}
 
-                      <div
-                        className={`
-                          max-w-[80%] p-3 rounded-2xl
-                          ${
-                            message.role === 'user'
-                              ? 'bg-blue-500 text-white'
-                              : 'bg-white/10 text-white border border-white/10'
-                          }
-                        `}
-                      >
-                        <p className="text-sm leading-relaxed whitespace-pre-wrap">
-                          {message.content}
-                        </p>
+                      {message.role === 'system' && (
+                        <div className="w-6 h-6 bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0">
+                          <Sparkles className="w-3 h-3 text-gray-300" />
+                        </div>
+                      )}
+
+                      <div className="flex flex-col gap-2 max-w-[80%]">
+                        <div
+                          className={`
+                            p-3 rounded-2xl
+                            ${
+                              message.role === 'user'
+                                ? 'bg-blue-500 text-white'
+                                : message.role === 'system'
+                                ? 'bg-gray-600/50 text-gray-300 text-center text-xs'
+                                : 'bg-white/10 text-white border border-white/10'
+                            }
+                          `}
+                        >
+                          <p className="text-sm leading-relaxed whitespace-pre-wrap">
+                            {message.content}
+                          </p>
+
+                          {/* AI回复的响应时间显示 */}
+                          {message.role === 'assistant' && message.responseTime && (
+                            <div className="text-xs text-gray-400 mt-2 flex items-center gap-1">
+                              <Sparkles className="w-3 h-3" />
+                              响应时间: {message.responseTime}ms
+                              {message.model && ` • ${message.model === 'deepseek-chat' ? 'V3' : 'R1'}`}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* AI回复的操作按钮 */}
+                        {message.role === 'assistant' && index > 0 && (
+                          <div className="flex items-center gap-1 ml-2">
+                            <button
+                              onClick={() => copyMessage(message.content, message.id)}
+                              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors group"
+                              title="复制回复"
+                            >
+                              {copiedMessageId === message.id ? (
+                                <CheckCheck className="w-3 h-3 text-green-400" />
+                              ) : (
+                                <Copy className="w-3 h-3 text-gray-400 group-hover:text-white" />
+                              )}
+                            </button>
+
+                            <button
+                              onClick={() => regenerateResponse(index)}
+                              disabled={isLoading}
+                              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors group disabled:opacity-50"
+                              title="重新生成"
+                            >
+                              <RefreshCw className={`w-3 h-3 text-gray-400 group-hover:text-white ${isLoading ? 'animate-spin' : ''}`} />
+                            </button>
+
+                            {index === messages.length - 1 && (
+                              <button
+                                onClick={undoLastMessage}
+                                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors group"
+                                title="撤销回复"
+                              >
+                                <Undo2 className="w-3 h-3 text-gray-400 group-hover:text-white" />
+                              </button>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       {message.role === 'user' && (
@@ -400,22 +544,25 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
                           <User className="w-4 h-4 text-white" />
                         </div>
                       )}
-                    </motion.div>
+                    </div>
                   ))}
 
                   {isLoading && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="flex gap-3 justify-start"
-                    >
-                      <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                    <div className="flex gap-3 justify-start">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
                         <Loader2 className="w-4 h-4 text-white animate-spin" />
                       </div>
                       <div className="bg-white/10 border border-white/10 rounded-2xl p-3">
-                        <p className="text-sm text-gray-300">正在思考...</p>
+                        <div className="flex items-center gap-2">
+                          <div className="flex space-x-1">
+                            <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                            <div className="w-2 h-2 bg-pink-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                          </div>
+                          <p className="text-sm text-gray-300">正在为您生成回复...</p>
+                        </div>
                       </div>
-                    </motion.div>
+                    </div>
                   )}
 
                   <div ref={messagesEndRef} />
@@ -454,12 +601,12 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
                 </div>
               </>
             )}
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
 
       {/* AI助手触发按钮 - 符合平台风格 */}
-      <motion.button
+      <button
         onClick={e => {
           e.preventDefault();
           e.stopPropagation();
@@ -484,57 +631,34 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({ className 
           pointerEvents: 'auto',
           userSelect: 'none',
         }}
-        whileHover={{ scale: 1.1, rotate: 5 }}
-        whileTap={{ scale: 0.95 }}
+
       >
         {/* 背景光环效果 */}
         <div className="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-400 via-purple-400 to-pink-400 opacity-20 blur-lg animate-pulse" />
 
         <AnimatePresence mode="wait">
           {isOpen ? (
-            <motion.div
-              key="close"
-              initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
-              animate={{ rotate: 0, opacity: 1, scale: 1 }}
-              exit={{ rotate: 90, opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.3, type: 'spring' }}
-              className="relative z-10"
-            >
+            <div className="relative z-10">
               <MessageCircle className="w-7 h-7 drop-shadow-lg" />
-            </motion.div>
+            </div>
           ) : (
-            <motion.div
-              key="open"
-              initial={{ rotate: 90, opacity: 0, scale: 0.8 }}
-              animate={{ rotate: 0, opacity: 1, scale: 1 }}
-              exit={{ rotate: -90, opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.3, type: 'spring' }}
-              className="relative z-10"
-            >
+            <div className="relative z-10">
               <Sparkles className="w-7 h-7 drop-shadow-lg" />
               {/* 在线状态指示器 */}
-              <motion.div
-                className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white shadow-lg"
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
+              <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white shadow-lg" />
               {/* 小光点效果 */}
               <div className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-white rounded-full opacity-80 animate-ping" />
-            </motion.div>
+            </div>
           )}
         </AnimatePresence>
 
         {/* AI标识文字 */}
-        <motion.div
-          className="absolute -bottom-8 left-1/2 transform -translate-x-1/2
+        <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2
                      bg-black/80 text-white text-xs px-2 py-1 rounded-md
-                     opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap"
-          initial={{ opacity: 0, y: 5 }}
-          whileHover={{ opacity: 1, y: 0 }}
-        >
+                     opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
           云夕AI助手
-        </motion.div>
-      </motion.button>
+        </div>
+      </button>
     </div>
   );
 };

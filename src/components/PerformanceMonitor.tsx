@@ -175,18 +175,19 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = React.memo(
     if (!isVisible) return null;
 
     return (
-      <motion.div
+      <div
         className={`fixed ${positionStyles} z-50 font-mono text-xs`}
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.8 }}
+        style={{
+          opacity: 1,
+          transform: 'scale(1)',
+          transition: 'opacity 0.3s, transform 0.3s',
+        }}
       >
         <div className="bg-black/80 backdrop-blur-sm rounded-lg border border-gray-700 overflow-hidden">
           {/* 简化视图 */}
-          <motion.div
-            className="p-2 cursor-pointer select-none"
+          <div
+            className="p-2 cursor-pointer select-none hover:bg-white/10 transition-colors"
             onClick={() => setIsExpanded(!isExpanded)}
-            whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
           >
             <div className="flex items-center gap-2">
               <div
@@ -202,17 +203,18 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = React.memo(
                 {metrics.fps} FPS | {metrics.memoryUsage}MB
               </span>
             </div>
-          </motion.div>
+          </div>
 
           {/* 详细视图 */}
-          <AnimatePresence>
-            {(isExpanded || showDetails) && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="border-t border-gray-700"
-              >
+          {(isExpanded || showDetails) && (
+            <div
+              className="border-t border-gray-700"
+              style={{
+                height: 'auto',
+                opacity: 1,
+                transition: 'height 0.3s, opacity 0.3s',
+              }}
+            >
                 <div className="p-3 space-y-2">
                   <div className="flex justify-between">
                     <span className="text-gray-300">FPS:</span>
@@ -259,11 +261,10 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = React.memo(
                     </button>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
         </div>
-      </motion.div>
+      </div>
     );
   }
 );

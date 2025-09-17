@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AIService, AIProvider, DeepSeekModel, MODEL_CONFIGS } from '@/services/AIService';
+import { UnifiedAIServiceManager } from '@/services/UnifiedAIServiceManager';
 
 /**
  * 云夕AI平台 - 现代化AI聊天API路由
@@ -60,17 +61,15 @@ export async function POST(request: NextRequest) {
       fullPrompt = [...context, message].join('\n\n');
     }
 
-    // 获取AI服务单例实例
-    const aiService = AIService.getInstance();
+    // 获取统一AI服务管理器实例
+    const aiManager = UnifiedAIServiceManager.getInstance();
 
     // 调用DeepSeek原生API - 严格按照指令：无系统提示词，直接使用原生回复
-    const aiResponse = await aiService.generateText({
-      prompt: fullPrompt, // 直接使用用户输入，不添加任何提示词
-      provider,
-      model,
-      maxTokens, // 不限制token数，保持原生回复质量
-      temperature,
-      // 移除timeout参数，让DeepSeek API有足够时间响应
+    const aiResponse = await aiManager.chat(fullPrompt, {
+      model, // 优先默认使用V3模型，可选择调用R1模型
+      useR1ForComplexQueries: true, // 复杂查询自动切换到R1
+      context, // 上下文支持
+      priority: 'normal', // 请求优先级
     });
 
     // 检查AI响应是否有错误

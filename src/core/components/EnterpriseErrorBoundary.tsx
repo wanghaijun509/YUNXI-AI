@@ -148,22 +148,15 @@ export class EnterpriseErrorBoundary extends Component<Props, State> {
 
       return (
         <div className={containerClass}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`max-w-md w-full mx-4 p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-xl ${
+          <div
+            className={`max-w-md w-full mx-4 p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-xl animate-fade-in ${
               this.props.isolationLevel === 'component' ? 'max-w-sm p-4' : ''
             }`}
           >
             <div className="text-center">
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.2 }}
-                className="w-16 h-16 mx-auto mb-4 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center"
-              >
+              <div className="w-16 h-16 mx-auto mb-4 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center animate-fade-in">
                 <AlertTriangle className="w-8 h-8 text-red-600 dark:text-red-400" />
-              </motion.div>
+              </div>
 
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                 {this.props.isolationLevel === 'component' ? '组件错误' : '出现了一些问题'}
@@ -203,41 +196,35 @@ export class EnterpriseErrorBoundary extends Component<Props, State> {
 
               <div className="flex gap-3 justify-center">
                 {canRetry && (
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                  <button
                     onClick={this.handleRetry}
-                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors hover:scale-105 active:scale-95 transition-transform"
                   >
                     <RefreshCw className="w-4 h-4" />
                     重试 ({maxRetries - this.state.retryCount})
-                  </motion.button>
+                  </button>
                 )}
 
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                <button
                   onClick={this.handleReset}
-                  className="flex items-center gap-2 px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors hover:scale-105 active:scale-95 transition-transform"
                 >
                   <RefreshCw className="w-4 h-4" />
                   重置
-                </motion.button>
+                </button>
 
                 {this.props.isolationLevel !== 'component' && (
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                  <button
                     onClick={() => (window.location.href = '/')}
-                    className="flex items-center gap-2 px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors hover:scale-105 active:scale-95 transition-transform"
                   >
                     <Home className="w-4 h-4" />
                     返回首页
-                  </motion.button>
+                  </button>
                 )}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       );
     }

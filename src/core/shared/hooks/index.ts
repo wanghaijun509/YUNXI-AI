@@ -262,7 +262,7 @@ export const useMediaQuery = (query: string): boolean => {
 
 // 前一个值Hook
 export const usePrevious = <T>(value: T): T | undefined => {
-  const ref = useRef<T>();
+  const ref = useRef<T | undefined>(undefined);
 
   useEffect(() => {
     ref.current = value;

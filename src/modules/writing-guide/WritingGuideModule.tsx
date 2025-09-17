@@ -45,7 +45,7 @@ import {
 } from './WritingGuideConfig';
 import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 import { GuideCategory, LearningDifficulty } from './types';
-import { UnifiedBackground } from '@/components/UnifiedBackground';
+import UnifiedBackground from '@/components/UnifiedBackground';
 
 // 分类卡片组件
 const CategoryCard: React.FC<{
@@ -70,11 +70,9 @@ const CategoryCard: React.FC<{
   const Icon = getIcon(category.icon);
 
   return (
-    <motion.div
-      whileHover={{ scale: 1.05, y: -5 }}
-      whileTap={{ scale: 0.95 }}
+    <div
       onClick={() => onSelect(category.id)}
-      className="p-6 glass-morphism rounded-xl border border-white/20 cursor-pointer hover:border-purple-400/50 transition-all duration-300 shadow-sm hover:shadow-lg bg-white/10 backdrop-blur-xl"
+      className="p-6 glass-morphism rounded-xl border border-white/20 cursor-pointer hover:border-purple-400/50 transition-all duration-300 shadow-sm hover:shadow-lg bg-white/10 backdrop-blur-xl hover:scale-105 hover:-translate-y-1 active:scale-95"
     >
       <div
         className={`w-12 h-12 bg-${category.color}-100 dark:bg-${category.color}-900/30 rounded-lg flex items-center justify-center mb-4`}
@@ -83,7 +81,7 @@ const CategoryCard: React.FC<{
       </div>
       <h3 className="text-lg font-semibold text-white mb-2">{category.name}</h3>
       <p className="text-sm text-white/80">{category.description}</p>
-    </motion.div>
+    </div>
   );
 };
 
@@ -105,10 +103,7 @@ const LearningPathCard: React.FC<{
   const difficultyColor = getDifficultyColor(path.difficulty);
 
   return (
-    <motion.div
-      whileHover={{ scale: 1.02 }}
-      className="p-6 glass-morphism-strong rounded-xl border border-white/20 shadow-sm hover:shadow-lg transition-all duration-300 bg-white/10 backdrop-blur-xl"
-    >
+    <div className="p-6 glass-morphism-strong rounded-xl border border-white/20 shadow-sm hover:shadow-lg transition-all duration-300 bg-white/10 backdrop-blur-xl hover:scale-102">
       {/* 路径头部 */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1">
@@ -186,16 +181,14 @@ const LearningPathCard: React.FC<{
       </div>
 
       {/* 开始学习按钮 */}
-      <motion.button
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
+      <button
         onClick={() => onEnroll(path.id)}
-        className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center space-x-2"
+        className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center space-x-2 hover:scale-102 active:scale-98"
       >
         <Play className="w-4 h-4" />
         <span>开始学习</span>
-      </motion.button>
-    </motion.div>
+      </button>
+    </div>
   );
 };
 
@@ -204,10 +197,9 @@ const FeaturedArticleCard: React.FC<{
   article: (typeof FEATURED_ARTICLES)[0];
   onRead: (articleId: string) => void;
 }> = ({ article, onRead }) => (
-  <motion.div
-    whileHover={{ scale: 1.02 }}
+  <div
     onClick={() => onRead(article.id)}
-    className="p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-blue-300 transition-all duration-300"
+    className="p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-blue-300 transition-all duration-300 hover:scale-102"
   >
     <div className="flex items-start justify-between mb-3">
       <h4 className="text-lg font-semibold text-gray-900 dark:text-white line-clamp-2 flex-1">
@@ -247,17 +239,14 @@ const FeaturedArticleCard: React.FC<{
         ))}
       </div>
     </div>
-  </motion.div>
+  </div>
 );
 
 // 写作技巧卡片组件
 const WritingTipCard: React.FC<{
   tip: (typeof WRITING_TIPS)[0];
 }> = ({ tip }) => (
-  <motion.div
-    whileHover={{ scale: 1.02 }}
-    className="p-4 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg border border-blue-200 dark:border-blue-700"
-  >
+  <div className="p-4 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg border border-blue-200 dark:border-blue-700 hover:scale-102 transition-transform">
     <div className="flex items-start space-x-3">
       <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
         <Lightbulb className="w-4 h-4 text-white" />
@@ -273,7 +262,7 @@ const WritingTipCard: React.FC<{
         )}
       </div>
     </div>
-  </motion.div>
+  </div>
 );
 
 // 主创作指南模块组件
@@ -303,13 +292,7 @@ export const WritingGuideModule: React.FC = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 模块标题 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16 animate-fade-in" style={{ animationDelay: '0.5s' }}>
           <div className="flex items-center justify-center mb-4">
             <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center glass-morphism-strong">
               <BookOpen className="w-6 h-6 text-white" />
@@ -323,16 +306,10 @@ export const WritingGuideModule: React.FC = () => {
           <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
             从新手到专家的全方位写作指导，系统化学习路径助您快速提升创作技能
           </p>
-        </motion.div>
+        </div>
 
         {/* 搜索栏 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="max-w-2xl mx-auto mb-12"
-        >
+        <div className="max-w-2xl mx-auto mb-12 animate-fade-in" style={{ animationDelay: '0.7s' }}>
           <div className="relative">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
             <input
@@ -343,115 +320,81 @@ export const WritingGuideModule: React.FC = () => {
               className="w-full pl-12 pr-4 py-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
             />
           </div>
-        </motion.div>
+        </div>
 
         {/* 指南分类 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
+        <div className="animate-fade-in mb-16" style={{ animationDelay: '0.9s' }}>
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
             选择学习方向
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {GUIDE_CATEGORIES.slice(0, 8).map((category, index) => (
-              <motion.div
+              <div
                 key={category.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
+                className="animate-fade-in"
+                style={{ animationDelay: `${1.1 + index * 0.1}s` }}
               >
                 <CategoryCard category={category} onSelect={handleCategorySelect} />
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* 学习路径 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
+        <div className="mb-16 animate-fade-in" style={{ animationDelay: '1.5s' }}>
           <div className="flex items-center justify-between mb-8">
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white">推荐学习路径</h3>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-medium flex items-center space-x-1"
-            >
+            <button className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-medium flex items-center space-x-1 hover:scale-105 transition-transform">
               <span>查看全部</span>
               <ArrowRight className="w-4 h-4" />
-            </motion.button>
+            </button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
             {LEARNING_PATHS.slice(0, 4).map((path, index) => (
-              <motion.div
+              <div
                 key={path.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
+                className="animate-fade-in"
+                style={{ animationDelay: `${1.7 + index * 0.1}s` }}
               >
                 <LearningPathCard path={path} onEnroll={handlePathEnroll} />
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* 精选文章和写作技巧 */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* 精选文章 */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="lg:col-span-2"
-          >
+          <div className="lg:col-span-2 animate-fade-in" style={{ animationDelay: '2.0s' }}>
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">精选文章</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {FEATURED_ARTICLES.slice(0, 4).map((article, index) => (
-                <motion.div
+                <div
                   key={article.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
+                  className="animate-fade-in"
+                  style={{ animationDelay: `${2.2 + index * 0.1}s` }}
                 >
                   <FeaturedArticleCard article={article} onRead={handleArticleRead} />
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* 写作技巧 */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
+          <div className="animate-fade-in" style={{ animationDelay: '2.5s' }}>
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">每日技巧</h3>
             <div className="space-y-4">
               {WRITING_TIPS.slice(0, 4).map((tip, index) => (
-                <motion.div
+                <div
                   key={tip.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
+                  className="animate-fade-in"
+                  style={{ animationDelay: `${2.7 + index * 0.1}s` }}
                 >
                   <WritingTipCard tip={tip} />
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

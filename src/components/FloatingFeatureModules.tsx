@@ -91,26 +91,16 @@ export const FloatingFeatureModules: React.FC<FloatingFeatureModulesProps> = ({
         const isExpanded = expandedModule === module.id;
 
         return (
-          <motion.div
+          <div
             key={module.id}
             className="relative"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: index * 0.2 }}
             onMouseEnter={() => setHoveredModule(module.id)}
             onMouseLeave={() => setHoveredModule(null)}
           >
             {/* 主卡片 */}
-            <motion.div
+            <div
               className={`w-full max-w-[360px] h-[280px] mx-auto bg-white/95 backdrop-blur-xl
                 rounded-2xl shadow-2xl border border-white/30 overflow-hidden cursor-pointer relative`}
-              whileHover={{
-                scale: 1.02,
-                y: -8,
-                boxShadow: '0 32px 64px rgba(0,0,0,0.2)',
-                zIndex: 45,
-              }}
-              whileTap={{ scale: 0.98 }}
               onClick={() => handleModuleClick(module.id)}
               style={{
                 boxShadow: isHovered
@@ -121,28 +111,18 @@ export const FloatingFeatureModules: React.FC<FloatingFeatureModulesProps> = ({
             >
               {/* 渐变背景头部 */}
               <div className={`h-20 bg-gradient-to-r ${module.gradient} relative overflow-hidden`}>
-                <motion.div
+                <div
                   className="absolute inset-0 bg-white/20"
-                  animate={
-                    isHovered
-                      ? {
-                          x: ['-100%', '100%'],
-                        }
-                      : {}
-                  }
-                  transition={{ duration: 1.5, ease: 'easeInOut' }}
                 />
 
                 {/* 图标和标题 */}
                 <div className="relative z-10 flex items-center justify-between h-full px-6">
                   <div className="flex items-center gap-3">
-                    <motion.div
+                    <div
                       className="p-2 bg-white/20 rounded-xl"
-                      animate={isHovered ? { rotate: 360 } : {}}
-                      transition={{ duration: 0.8 }}
                     >
                       <IconComponent className="text-white" size={24} />
-                    </motion.div>
+                    </div>
                     <div>
                       <h3 className="text-white font-bold text-lg">{module.title}</h3>
                     </div>
@@ -181,27 +161,22 @@ export const FloatingFeatureModules: React.FC<FloatingFeatureModulesProps> = ({
                 <div className="flex-1">
                   <div className="grid grid-cols-2 gap-2">
                     {module.features.map((feature, idx) => (
-                      <motion.div
+                      <div
                         key={idx}
                         className="flex items-center gap-2 text-sm"
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.1 }}
                       >
                         <CheckCircle size={12} style={{ color: module.color }} />
                         <span className="text-gray-700">{feature}</span>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
                 </div>
 
                 {/* 立即体验按钮 */}
-                <motion.button
+                <button
                   className={`mt-4 w-full py-2 bg-gradient-to-r from-gray-100 to-gray-200 rounded-lg
                     text-gray-700 font-medium text-sm hover:from-gray-200 hover:to-gray-300
                     transition-all duration-300 flex items-center justify-center gap-2`}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
                   style={{
                     background: isHovered
                       ? `linear-gradient(to right, ${module.color}20, ${module.color}30)`
@@ -211,18 +186,14 @@ export const FloatingFeatureModules: React.FC<FloatingFeatureModulesProps> = ({
                 >
                   立即体验
                   <ArrowRight size={14} />
-                </motion.button>
+                </button>
               </div>
-            </motion.div>
+            </div>
 
             {/* 展开详情面板 */}
             <AnimatePresence>
               {isExpanded && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                  transition={{ duration: 0.3 }}
+                <div
                   className={`absolute top-full mt-4 left-0 w-full max-w-[360px] bg-white/95 backdrop-blur-xl
                     rounded-2xl shadow-2xl border border-white/30 p-6 z-50`}
                 >
@@ -252,10 +223,10 @@ export const FloatingFeatureModules: React.FC<FloatingFeatureModulesProps> = ({
                       </div>
                     </div>
                   )}
-                </motion.div>
+                </div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </div>
         );
       })}
     </div>

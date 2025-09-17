@@ -6,7 +6,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+// import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu,
   X,
@@ -61,11 +61,9 @@ const userMenuItems: NavItem[] = [
 
 // Logo组件
 const Logo: React.FC = () => (
-  <motion.div
-    initial={{ opacity: 0, x: -20 }}
-    animate={{ opacity: 1, x: 0 }}
-    transition={{ duration: 0.5 }}
-    className="flex items-center space-x-2"
+  <div
+    className="flex items-center space-x-2 animate-fade-in"
+    style={{ animationDuration: '0.5s' }}
   >
     <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center">
       <span className="text-white font-bold text-sm">云</span>
@@ -73,29 +71,22 @@ const Logo: React.FC = () => (
     <span className="text-xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">
       云夕AI
     </span>
-  </motion.div>
+  </div>
 );
 
 // 搜索框组件
 const SearchBox: React.FC<{ isOpen: boolean; onToggle: () => void }> = ({ isOpen, onToggle }) => (
   <div className="relative">
-    <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+    <button
       onClick={onToggle}
-      className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+      className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors hover:scale-105 active:scale-95"
     >
       <Search className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-    </motion.button>
+    </button>
 
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: -10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: -10 }}
-          transition={{ duration: 0.2 }}
-          className="absolute right-0 top-full mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-4 z-50"
+    {isOpen && (
+        <div
+          className="absolute right-0 top-full mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-4 z-50 animate-fade-in"
         >
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -114,9 +105,8 @@ const SearchBox: React.FC<{ isOpen: boolean; onToggle: () => void }> = ({ isOpen
               <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">科幻</span>
             </div>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+    )}
   </div>
 );
 
@@ -125,16 +115,14 @@ const NotificationButton: React.FC = () => {
   const [hasNotifications] = useState(true);
 
   return (
-    <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className="relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+    <button
+      className="relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors hover:scale-105 active:scale-95"
     >
       <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
       {hasNotifications && (
         <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
       )}
-    </motion.button>
+    </button>
   );
 };
 
@@ -148,18 +136,16 @@ const ThemeToggle: React.FC = () => {
   };
 
   return (
-    <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+    <button
       onClick={toggleTheme}
-      className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+      className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors hover:scale-105 active:scale-95"
     >
       {isDark ? (
         <Sun className="w-5 h-5 text-gray-600 dark:text-gray-300" />
       ) : (
         <Moon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
       )}
-    </motion.button>
+    </button>
   );
 };
 
@@ -169,13 +155,11 @@ const NavItem: React.FC<{ item: NavItem; isMobile?: boolean; onClick?: () => voi
   isMobile = false,
   onClick,
 }) => (
-  <motion.a
+  <a
     href={item.href}
     onClick={onClick}
-    whileHover={{ scale: 1.05 }}
-    whileTap={{ scale: 0.95 }}
     className={`
-      flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors relative
+      flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors relative hover:scale-105 active:scale-95
       ${
         isMobile
           ? 'w-full hover:bg-gray-100 dark:hover:bg-gray-800'
@@ -190,30 +174,23 @@ const NavItem: React.FC<{ item: NavItem; isMobile?: boolean; onClick?: () => voi
         {item.badge}
       </span>
     )}
-  </motion.a>
+  </a>
 );
 
 // 移动端菜单组件
 const MobileMenu: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => (
-  <AnimatePresence>
+  <>
     {isOpen && (
       <>
         {/* 背景遮罩 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+        <div
           onClick={onClose}
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden animate-fade-in"
         />
 
         {/* 菜单面板 */}
-        <motion.div
-          initial={{ x: '-100%' }}
-          animate={{ x: 0 }}
-          exit={{ x: '-100%' }}
-          transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-900 shadow-xl z-50 lg:hidden"
+        <div
+          className="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-900 shadow-xl z-50 lg:hidden animate-slide-in-left"
         >
           <div className="p-6">
             {/* 头部 */}
@@ -251,10 +228,10 @@ const MobileMenu: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen
               </button>
             </div>
           </div>
-        </motion.div>
+        </div>
       </>
     )}
-  </AnimatePresence>
+  </>
 );
 
 // 主导航组件
@@ -290,12 +267,9 @@ export const NavigationModule: React.FC = () => {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
+      <header
         className={`
-          fixed top-0 left-0 right-0 z-40 transition-all duration-300
+          fixed top-0 left-0 right-0 z-40 transition-all duration-300 animate-slide-down
           ${
             isScrolled
               ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm shadow-lg'
@@ -329,14 +303,12 @@ export const NavigationModule: React.FC = () => {
               <ThemeToggle />
 
               {/* 登录按钮 - 桌面端 */}
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="hidden lg:flex items-center space-x-2 bg-gradient-to-r from-primary-500 to-secondary-500 text-white px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-300"
+              <button
+                className="hidden lg:flex items-center space-x-2 bg-gradient-to-r from-primary-500 to-secondary-500 text-white px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
               >
                 <LogIn className="w-4 h-4" />
                 <span>登录</span>
-              </motion.button>
+              </button>
 
               {/* 移动端菜单按钮 */}
               <button
@@ -348,7 +320,7 @@ export const NavigationModule: React.FC = () => {
             </div>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       {/* 移动端菜单 */}
       <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />

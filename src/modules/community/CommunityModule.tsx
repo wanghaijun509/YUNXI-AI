@@ -38,7 +38,7 @@ import {
   UPCOMING_EVENTS,
   COMMUNITY_STATS,
 } from './CommunityConfig';
-import { UnifiedBackground } from '@/components/UnifiedBackground';
+import UnifiedBackground from '@/components/UnifiedBackground';
 import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
 
 // 社区板块卡片组件
@@ -61,11 +61,9 @@ const SectionCard: React.FC<{
   const Icon = getIcon(section.icon);
 
   return (
-    <motion.div
-      whileHover={{ scale: 1.05, y: -5 }}
-      whileTap={{ scale: 0.95 }}
+    <div
       onClick={() => onEnter(section.id)}
-      className={`p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-${section.color}-300 transition-all duration-300 shadow-sm hover:shadow-lg`}
+      className={`p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-${section.color}-300 transition-all duration-300 shadow-sm hover:shadow-lg hover:scale-105 active:scale-95 hover:-translate-y-1`}
     >
       <div
         className={`w-12 h-12 bg-${section.color}-100 dark:bg-${section.color}-900/30 rounded-lg flex items-center justify-center mb-4`}
@@ -78,7 +76,7 @@ const SectionCard: React.FC<{
         <span>{section.postCount.toLocaleString()} 帖子</span>
         <span>{section.memberCount.toLocaleString()} 成员</span>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -87,10 +85,9 @@ const PostCard: React.FC<{
   post: (typeof FEATURED_POSTS)[0];
   onRead: (postId: string) => void;
 }> = ({ post, onRead }) => (
-  <motion.div
-    whileHover={{ scale: 1.02 }}
+  <div
     onClick={() => onRead(post.id)}
-    className="p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-blue-300 transition-all duration-300"
+    className="p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-blue-300 transition-all duration-300 hover:scale-105 active:scale-95"
   >
     <div className="flex items-start justify-between mb-3">
       <h4 className="text-lg font-semibold text-gray-900 dark:text-white line-clamp-2 flex-1">
@@ -158,7 +155,7 @@ const PostCard: React.FC<{
       </div>
       <span>{new Date(post.createdAt).toLocaleDateString()}</span>
     </div>
-  </motion.div>
+  </div>
 );
 
 // 挑战卡片组件
@@ -166,9 +163,8 @@ const ChallengeCard: React.FC<{
   challenge: (typeof ACTIVE_CHALLENGES)[0];
   onJoin: (challengeId: string) => void;
 }> = ({ challenge, onJoin }) => (
-  <motion.div
-    whileHover={{ scale: 1.02 }}
-    className="p-4 bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 rounded-lg border border-orange-200 dark:border-orange-700"
+  <div
+    className="p-4 bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 rounded-lg border border-orange-200 dark:border-orange-700 hover:scale-105 active:scale-95 transition-transform"
   >
     <div className="flex items-start justify-between mb-3">
       <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{challenge.title}</h4>
@@ -193,16 +189,14 @@ const ChallengeCard: React.FC<{
       <span className="text-sm text-gray-600 dark:text-gray-300">
         {challenge.currentParticipants}/{challenge.maxParticipants} 参与者
       </span>
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+      <button
         onClick={() => onJoin(challenge.id)}
-        className="px-4 py-2 bg-orange-500 text-white rounded-lg text-sm font-medium hover:bg-orange-600 transition-colors"
+        className="px-4 py-2 bg-orange-500 text-white rounded-lg text-sm font-medium hover:bg-orange-600 transition-colors hover:scale-105 active:scale-95 transition-transform"
       >
         参加挑战
-      </motion.button>
+      </button>
     </div>
-  </motion.div>
+  </div>
 );
 
 // 主创作社区模块组件
@@ -232,12 +226,8 @@ export const CommunityModule: React.FC = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 模块标题 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
+        <div
+          className="text-center mb-16 animate-fade-in"
         >
           <div className="flex items-center justify-center mb-4">
             <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center">
@@ -252,15 +242,11 @@ export const CommunityModule: React.FC = () => {
           <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
             与志同道合的创作者交流互动，分享经验、寻求帮助、参与挑战，共同成长
           </p>
-        </motion.div>
+        </div>
 
         {/* 社区统计 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12"
+        <div
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 animate-fade-in"
         >
           <div className="text-center p-4 bg-white dark:bg-gray-800 rounded-lg">
             <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
@@ -286,99 +272,77 @@ export const CommunityModule: React.FC = () => {
             </div>
             <div className="text-sm text-gray-600 dark:text-gray-300">专业导师</div>
           </div>
-        </motion.div>
+        </div>
 
         {/* 社区板块 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="mb-12"
+        <div
+          className="mb-12 animate-fade-in"
         >
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">社区板块</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {COMMUNITY_SECTIONS.map((section, index) => (
-              <motion.div
+              <div
                 key={section.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
+                className="animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <SectionCard section={section} onEnter={handleSectionEnter} />
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* 热门帖子和活跃挑战 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {/* 热门帖子 */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
+          <div
+            className="animate-fade-in"
           >
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">热门讨论</h3>
             <div className="space-y-4">
               {FEATURED_POSTS.map((post, index) => (
-                <motion.div
+                <div
                   key={post.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
+                  className="animate-fade-in"
+                  style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <PostCard post={post} onRead={handlePostRead} />
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* 活跃挑战 */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
+          <div
+            className="animate-fade-in"
           >
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">创作挑战</h3>
             <div className="space-y-4">
               {ACTIVE_CHALLENGES.map((challenge, index) => (
-                <motion.div
+                <div
                   key={challenge.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
+                  className="animate-fade-in"
+                  style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <ChallengeCard challenge={challenge} onJoin={handleChallengeJoin} />
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* 加入社区按钮 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center"
+        <div
+          className="text-center animate-fade-in"
         >
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center space-x-3 bg-gradient-to-r from-orange-600 to-red-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+          <button
+            className="inline-flex items-center space-x-3 bg-gradient-to-r from-orange-600 to-red-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
           >
             <Users className="w-6 h-6" />
             <span>加入创作社区</span>
             <ArrowRight className="w-5 h-5" />
-          </motion.button>
-        </motion.div>
+          </button>
+        </div>
       </div>
     </section>
   );

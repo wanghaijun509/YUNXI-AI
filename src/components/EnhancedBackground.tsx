@@ -73,43 +73,23 @@ export const EnhancedBackground: React.FC<EnhancedBackgroundProps> = ({ classNam
       />
 
       {/* 动态星云层 - 红金蓝紫四色融合 */}
-      <motion.div
+      <div
         className="absolute inset-0 w-full h-full"
-        animate={{
-          background: [
-            `
+        style={{
+          background: `
               radial-gradient(ellipse 800px 600px at 20% 30%, rgba(220, 20, 60, 0.15) 0%, transparent 50%),
               radial-gradient(ellipse 600px 800px at 80% 20%, rgba(255, 215, 0, 0.12) 0%, transparent 45%),
               radial-gradient(ellipse 700px 500px at 15% 80%, rgba(138, 43, 226, 0.18) 0%, transparent 55%),
               radial-gradient(ellipse 900px 700px at 85% 75%, rgba(30, 144, 255, 0.14) 0%, transparent 60%)
             `,
-            `
-              radial-gradient(ellipse 900px 700px at 25% 25%, rgba(220, 20, 60, 0.18) 0%, transparent 55%),
-              radial-gradient(ellipse 700px 900px at 75% 15%, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
-              radial-gradient(ellipse 800px 600px at 10% 85%, rgba(138, 43, 226, 0.16) 0%, transparent 60%),
-              radial-gradient(ellipse 1000px 800px at 90% 80%, rgba(30, 144, 255, 0.12) 0%, transparent 65%)
-            `,
-            `
-              radial-gradient(ellipse 700px 900px at 30% 20%, rgba(220, 20, 60, 0.12) 0%, transparent 50%),
-              radial-gradient(ellipse 800px 600px at 70% 25%, rgba(255, 215, 0, 0.18) 0%, transparent 55%),
-              radial-gradient(ellipse 600px 800px at 20% 75%, rgba(138, 43, 226, 0.14) 0%, transparent 50%),
-              radial-gradient(ellipse 900px 700px at 80% 85%, rgba(30, 144, 255, 0.16) 0%, transparent 60%)
-            `,
-          ],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        style={{
+
           minHeight: '100dvh',
           minWidth: '100vw',
         }}
       />
 
       {/* 交互式光晕层 - 跟随鼠标 - 增强版 */}
-      <motion.div
+      <div
         className="absolute inset-0 w-full h-full"
         style={{
           background: `
@@ -124,11 +104,10 @@ export const EnhancedBackground: React.FC<EnhancedBackgroundProps> = ({ classNam
           minHeight: '100dvh',
           minWidth: '100vw',
         }}
-        transition={{ type: 'spring', stiffness: 60, damping: 25 }}
       />
 
       {/* 额外的精确光影层 - 更小范围的高亮效果 */}
-      <motion.div
+      <div
         className="absolute inset-0 w-full h-full"
         style={{
           background: `
@@ -141,20 +120,11 @@ export const EnhancedBackground: React.FC<EnhancedBackgroundProps> = ({ classNam
           minHeight: '100dvh',
           minWidth: '100vw',
         }}
-        transition={{ type: 'spring', stiffness: 80, damping: 20 }}
       />
 
       {/* 高端几何网格层 - 四色科技感 */}
-      <motion.div
+      <div
         className="absolute inset-0 w-full h-full opacity-[0.03]"
-        animate={{
-          backgroundPosition: ['0px 0px', '60px 60px', '0px 0px'],
-        }}
-        transition={{
-          duration: 30,
-          repeat: Infinity,
-          ease: 'linear',
-        }}
         style={{
           backgroundImage: `
             linear-gradient(0deg, rgba(255, 215, 0, 0.4) 1px, transparent 1px),
@@ -169,16 +139,8 @@ export const EnhancedBackground: React.FC<EnhancedBackgroundProps> = ({ classNam
       />
 
       {/* 旋转光环层 - 四色螺旋 */}
-      <motion.div
+      <div
         className="absolute inset-0 w-full h-full opacity-[0.4]"
-        animate={{
-          rotate: [0, 360],
-        }}
-        transition={{
-          duration: 60,
-          repeat: Infinity,
-          ease: 'linear',
-        }}
         style={{
           background: `
             conic-gradient(from 0deg at 25% 25%,
@@ -208,30 +170,16 @@ export const EnhancedBackground: React.FC<EnhancedBackgroundProps> = ({ classNam
       {/* 注意：粒子星尘层已移除，避免与ParticleGatherAnimation冲突 */}
 
       {/* 能量波纹层 - 四色扩散 */}
-      <motion.div
+      <div
         className="absolute inset-0 w-full h-full"
-        animate={{
-          background: [
-            `
+        style={{
+          background: `
               radial-gradient(circle 300px at 30% 40%, rgba(255, 215, 0, 0.1) 0%, transparent 70%),
               radial-gradient(circle 400px at 70% 60%, rgba(220, 20, 60, 0.08) 0%, transparent 70%),
               radial-gradient(circle 350px at 20% 80%, rgba(138, 43, 226, 0.09) 0%, transparent 70%),
               radial-gradient(circle 450px at 80% 20%, rgba(30, 144, 255, 0.07) 0%, transparent 70%)
             `,
-            `
-              radial-gradient(circle 500px at 35% 45%, rgba(255, 215, 0, 0.12) 0%, transparent 70%),
-              radial-gradient(circle 300px at 65% 55%, rgba(220, 20, 60, 0.1) 0%, transparent 70%),
-              radial-gradient(circle 400px at 25% 75%, rgba(138, 43, 226, 0.08) 0%, transparent 70%),
-              radial-gradient(circle 350px at 75% 25%, rgba(30, 144, 255, 0.09) 0%, transparent 70%)
-            `,
-          ],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        style={{
+
           minHeight: '100dvh',
           minWidth: '100vw',
         }}

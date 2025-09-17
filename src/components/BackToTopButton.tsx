@@ -57,17 +57,10 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 20 }}
-          className={`fixed bottom-6 right-6 z-30 ${className}`}
-        >
-          <motion.button
+        <div className={`fixed bottom-6 right-6 z-30 ${className}`}>
+          <button
             onClick={scrollToTop}
             className="relative group"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
             aria-label="返回顶部"
             title="返回顶部"
           >
@@ -115,17 +108,7 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
               <div className="absolute inset-1 rounded-full bg-gradient-to-br from-red-500/10 via-yellow-500/10 via-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               {/* 箭头图标 */}
-              <motion.div
-                className="relative z-10"
-                animate={{
-                  y: [0, -2, 0],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              >
+              <div className="relative z-10">
                 <ChevronUp
                   className="w-5 h-5 text-white drop-shadow-lg"
                   style={{
@@ -137,12 +120,12 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
                     `,
                   }}
                 />
-              </motion.div>
+              </div>
 
               {/* 悬停时的粒子效果 */}
               <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 {[...Array(8)].map((_, i) => (
-                  <motion.div
+                  <div
                     key={i}
                     className="absolute w-1 h-1 bg-white rounded-full"
                     style={{
@@ -150,32 +133,18 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({
                       left: '50%',
                       transform: `rotate(${i * 45}deg) translateY(-16px)`,
                     }}
-                    animate={{
-                      scale: [0, 1, 0],
-                      opacity: [0, 1, 0],
-                    }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity,
-                      delay: i * 0.1,
-                      ease: 'easeInOut',
-                    }}
                   />
                 ))}
               </div>
             </div>
 
             {/* 悬停提示 */}
-            <motion.div
-              className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1 bg-black/80 text-white text-xs rounded-lg backdrop-blur-sm border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap"
-              initial={{ x: 10, opacity: 0 }}
-              whileHover={{ x: 0, opacity: 1 }}
-            >
+            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1 bg-black/80 text-white text-xs rounded-lg backdrop-blur-sm border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
               返回顶部
               <div className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-black/80" />
-            </motion.div>
-          </motion.button>
-        </motion.div>
+            </div>
+          </button>
+        </div>
       )}
     </AnimatePresence>
   );

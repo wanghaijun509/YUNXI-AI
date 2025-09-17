@@ -43,7 +43,7 @@ export const MobileMenuModule: React.FC<MobileMenuModuleProps> = ({ className = 
   return (
     <div className={`md:hidden ${className}`}>
       {/* 汉堡菜单按钮 */}
-      <motion.button
+      <button
         onClick={toggleMobileMenu}
         className="p-2 rounded-lg transition-colors text-white/90 hover:text-white hover:bg-white/10"
         style={{
@@ -57,55 +57,31 @@ export const MobileMenuModule: React.FC<MobileMenuModuleProps> = ({ className = 
             1px 1px 1px rgba(0, 0, 0, 0.7)
           `,
         }}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
       >
-        <AnimatePresence mode="wait">
-          {isMobileMenuOpen ? (
-            <motion.div
-              key="close"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <X size={24} />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="menu"
-              initial={{ rotate: 90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: -90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Menu size={24} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.button>
+        {isMobileMenuOpen ? (
+          <div>
+            <X size={24} />
+          </div>
+        ) : (
+          <div>
+            <Menu size={24} />
+          </div>
+        )}
+      </button>
 
       {/* 移动端侧边栏菜单 */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <>
-            {/* 背景遮罩 */}
-            <motion.div
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={toggleMobileMenu}
-            />
+      {isMobileMenuOpen && (
+        <>
+          {/* 背景遮罩 */}
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+            onClick={toggleMobileMenu}
+          />
 
-            {/* 侧边栏 */}
-            <motion.div
-              className="fixed top-0 right-0 h-full w-80 bg-white/95 backdrop-blur-xl shadow-2xl z-50 overflow-y-auto"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            >
+          {/* 侧边栏 */}
+          <div
+            className="fixed top-0 right-0 h-full w-80 bg-white/95 backdrop-blur-xl shadow-2xl z-50 overflow-y-auto"
+          >
               <div className="p-6">
                 {/* 头部 */}
                 <div className="flex items-center justify-between mb-8">
@@ -121,18 +97,15 @@ export const MobileMenuModule: React.FC<MobileMenuModuleProps> = ({ className = 
                 {/* 导航菜单 */}
                 <nav className="space-y-2 mb-8">
                   {MOBILE_NAV_ITEMS.map((item, index) => (
-                    <motion.a
+                    <a
                       key={item.id}
                       href={item.href}
                       className={`block px-4 py-3 text-gray-700 hover:text-gray-900
                         hover:bg-gray-100 rounded-lg transition-colors`}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
                       onClick={toggleMobileMenu}
                     >
                       {item.label}
-                    </motion.a>
+                    </a>
                   ))}
                 </nav>
 
@@ -140,29 +113,21 @@ export const MobileMenuModule: React.FC<MobileMenuModuleProps> = ({ className = 
                 <div className="border-t border-gray-200 pt-6">
                   {!isLoggedIn ? (
                     <div className="space-y-3">
-                      <motion.button
+                      <button
                         onClick={handleLogin}
                         className={`w-full px-4 py-3 text-gray-700 hover:text-gray-900
                           hover:bg-gray-100 rounded-lg transition-colors text-left`}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.6 }}
                       >
                         登录
-                      </motion.button>
+                      </button>
 
-                      <motion.button
+                      <button
                         className={`w-full px-4 py-3 text-white bg-gradient-to-r from-blue-600 to-purple-600
                           rounded-lg font-medium flex items-center justify-center gap-2`}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.7 }}
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
                       >
                         <Sparkles size={16} />
                         免费注册
-                      </motion.button>
+                      </button>
                     </div>
                   ) : (
                     <div className="space-y-2">
@@ -179,36 +144,29 @@ export const MobileMenuModule: React.FC<MobileMenuModuleProps> = ({ className = 
                         </div>
                       </div>
 
-                      <motion.button
+                      <button
                         className={`w-full flex items-center gap-3 px-4 py-3 text-gray-700
                           hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors`}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.8 }}
                       >
                         <Settings size={16} />
                         账户设置
-                      </motion.button>
+                      </button>
 
-                      <motion.button
+                      <button
                         onClick={handleLogout}
                         className={`w-full flex items-center gap-3 px-4 py-3 text-red-600
                           hover:text-red-800 hover:bg-red-50 rounded-lg transition-colors`}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.9 }}
                       >
                         <LogOut size={16} />
                         退出登录
-                      </motion.button>
+                      </button>
                     </div>
                   )}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </>
         )}
-      </AnimatePresence>
     </div>
   );
 };

@@ -11,7 +11,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+// import { motion } from 'framer-motion';
 
 // 标准z-index系统
 const Z_INDEX = {
@@ -148,24 +148,15 @@ export const CoreLogo: React.FC<CoreLogoProps> = ({
 
   // 图标组件
   const LogoIcon = () => (
-    <motion.div
-      className="relative flex items-center justify-center"
+    <div
+      className={`relative flex items-center justify-center ${
+        animated ? 'animate-spin' : ''
+      }`}
       style={{
         width: config.iconSize,
         height: config.iconSize,
         zIndex: Z_INDEX.CONTENT,
-      }}
-      animate={
-        animated
-          ? {
-              rotate: [0, 360],
-              scale: [1, 1.1, 1],
-            }
-          : {}
-      }
-      transition={{
-        rotate: { duration: 20, repeat: Infinity, ease: 'linear' },
-        scale: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
+        animationDuration: animated ? '20s' : undefined,
       }}
     >
       {/* 外层光环 */}
@@ -210,15 +201,14 @@ export const CoreLogo: React.FC<CoreLogoProps> = ({
           云
         </span>
       </div>
-    </motion.div>
+    </div>
   );
 
   return (
-    <motion.div
-      className={`flex items-center ${config.spacing} ${config.container} ${className}`}
-      initial={animated ? { opacity: 0, x: -20 } : { opacity: 1 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+    <div
+      className={`flex items-center ${config.spacing} ${config.container} ${className} transition-all duration-600 ease-out ${
+        animated ? 'opacity-100 translate-x-0' : 'opacity-100'
+      }`}
       style={{ zIndex: Z_INDEX.CONTENT }}
     >
       {/* LOGO图标 */}
@@ -227,37 +217,24 @@ export const CoreLogo: React.FC<CoreLogoProps> = ({
       {/* 文字部分 */}
       <div className="flex flex-col justify-center">
         {/* 主标题 */}
-        <motion.h1
-          className={`font-bold leading-none ${config.mainText}`}
+        <h1
+          className={`font-bold leading-none ${config.mainText} transition-all duration-2000 ease-in-out`}
           style={{
             ...styles.primary,
             zIndex: Z_INDEX.CONTENT,
             fontFamily: '"Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif',
             letterSpacing: '0.05em',
           }}
-          animate={
-            animated
-              ? {
-                  textShadow: [
-                    styles.primary.textShadow,
-                    styles.primary.textShadow.replace(
-                      /rgba\(22, 93, 255, ([\d.]+)\)/g,
-                      (match: string, opacity: string) =>
-                        `rgba(22, 93, 255, ${parseFloat(opacity) * glowIntensity})`
-                    ),
-                  ],
-                }
-              : {}
-          }
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
           云夕AI
-        </motion.h1>
+        </h1>
 
         {/* 副标题 */}
         {showSubtitle && (
-          <motion.p
-            className={`leading-none ${config.subText}`}
+          <p
+            className={`leading-none ${config.subText} transition-opacity duration-800 delay-300 ${
+              animated ? 'opacity-100' : 'opacity-100'
+            }`}
             style={{
               ...styles.secondary,
               zIndex: Z_INDEX.CONTENT,
@@ -265,15 +242,12 @@ export const CoreLogo: React.FC<CoreLogoProps> = ({
               letterSpacing: '0.1em',
               marginTop: '-2px',
             }}
-            initial={animated ? { opacity: 0 } : { opacity: 1 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
           >
             智能创作平台
-          </motion.p>
+          </p>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 };
 

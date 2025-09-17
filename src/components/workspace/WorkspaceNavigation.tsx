@@ -113,11 +113,11 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
           <div className="flex-1 flex items-center justify-center mx-6">
             <div className="flex items-center gap-8 flex-wrap justify-center">
               {/* 首页选项 */}
-              <motion.button
+              <button
                 onClick={handleGoHome}
                 className={`
                   relative flex items-center gap-2 px-3 py-2 font-medium transition-colors duration-200 whitespace-nowrap text-sm
-                  text-white/90 hover:text-white
+                  text-white/90 hover:text-white hover:scale-105 active:scale-95 transition-transform animate-fade-in
                 `}
                 style={{
                   color: '#FFFFFF',
@@ -130,11 +130,6 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
                     1px 1px 1px rgba(0, 0, 0, 0.7)
                   `,
                 }}
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
                 title="返回首页"
               >
                 <Home size={14} />
@@ -142,15 +137,11 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
 
                 {/* 动态下划线 - 与主页一致 */}
                 {false && (
-                  <motion.div
-                    className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600"
-                    layoutId="activeWorkspaceIndicator"
-                    initial={{ width: 0 }}
-                    animate={{ width: '100%' }}
-                    transition={{ duration: 0.2 }}
+                  <div
+                    className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 w-full animate-fade-in"
                   />
                 )}
-              </motion.button>
+              </button>
 
               {/* 工作台模块选项 */}
               {navigationItems.map((item, index) => {
@@ -158,12 +149,12 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
                 const isActive = activeModule === item.id;
 
                 return (
-                  <motion.button
+                  <button
                     key={item.id}
                     onClick={() => onModuleChange(item.id)}
                     className={`
                       relative flex items-center gap-2 px-3 py-2 font-medium transition-colors duration-200 whitespace-nowrap text-sm
-                      text-white/90 hover:text-white
+                      text-white/90 hover:text-white hover:scale-105 active:scale-95 transition-transform animate-fade-in
                     `}
                     style={{
                       color: '#FFFFFF',
@@ -176,11 +167,6 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
                         1px 1px 1px rgba(0, 0, 0, 0.7)
                       `,
                     }}
-                    whileHover={{ y: -1 }}
-                    whileTap={{ scale: 0.98 }}
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.1 + index * 0.03 }}
                     title={item.description}
                   >
                     {/* 图标 */}
@@ -191,15 +177,11 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
 
                     {/* 动态下划线 - 与主页一致 */}
                     {isActive && (
-                      <motion.div
-                        className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600"
-                        layoutId="activeWorkspaceIndicator"
-                        initial={{ width: 0 }}
-                        animate={{ width: '100%' }}
-                        transition={{ duration: 0.2 }}
+                      <div
+                        className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 w-full animate-fade-in"
                       />
                     )}
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>

@@ -19,6 +19,7 @@ import {
   Filter,
   Download,
 } from 'lucide-react';
+import { WorkspaceModuleWrapper, WorkspaceModuleContent } from './WorkspaceModuleWrapper';
 
 // 作品数据类型
 interface Work {
@@ -110,37 +111,24 @@ export const MyWorks: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen pt-8 pb-16">
-      <div className="max-w-7xl mx-auto px-6">
+    <WorkspaceModuleWrapper moduleId="my-works">
+      <WorkspaceModuleContent className="pt-8 pb-16">
+        <div className="max-w-7xl mx-auto px-6">
         {/* 页面标题和操作栏 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8"
-        >
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8 animate-fade-in">
           <div>
             <h1 className="text-4xl font-bold text-white mb-2">我的作品</h1>
             <p className="text-white/70">管理您的创作作品，追踪创作进度</p>
           </div>
 
-          <motion.button
-            className="mt-4 lg:mt-0 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300 flex items-center gap-2"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
+          <button className="mt-4 lg:mt-0 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300 flex items-center gap-2 hover:scale-105 active:scale-95">
             <Plus size={20} />
             新建作品
-          </motion.button>
-        </motion.div>
+          </button>
+        </div>
 
         {/* 搜索和筛选栏 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 mb-8"
-        >
+        <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 mb-8 animate-fade-in">
           <div className="flex flex-col lg:flex-row gap-4">
             {/* 搜索框 */}
             <div className="relative flex-1">
@@ -172,22 +160,14 @@ export const MyWorks: React.FC = () => {
               </select>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* 作品列表 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6"
-        >
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 animate-fade-in">
           {filteredWorks.map((work, index) => (
-            <motion.div
+            <div
               key={work.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 + index * 0.1 }}
-              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:border-white/40 transition-all duration-300 group"
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:border-white/40 transition-all duration-300 group animate-fade-in"
             >
               {/* 作品头部 */}
               <div className="flex items-start justify-between mb-4">
@@ -227,66 +207,42 @@ export const MyWorks: React.FC = () => {
 
               {/* 操作按钮 */}
               <div className="flex items-center gap-2">
-                <motion.button
-                  className="flex-1 px-3 py-2 bg-blue-500/20 text-blue-400 rounded-lg text-sm font-medium hover:bg-blue-500/30 transition-all duration-300 flex items-center justify-center gap-1"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
+                <button className="flex-1 px-3 py-2 bg-blue-500/20 text-blue-400 rounded-lg text-sm font-medium hover:bg-blue-500/30 transition-all duration-300 flex items-center justify-center gap-1 hover:scale-[1.02] active:scale-[0.98]">
                   <Edit3 size={14} />
                   编辑
-                </motion.button>
+                </button>
 
-                <motion.button
-                  className="px-3 py-2 bg-white/10 text-white/70 rounded-lg text-sm hover:bg-white/20 transition-all duration-300"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
+                <button className="px-3 py-2 bg-white/10 text-white/70 rounded-lg text-sm hover:bg-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]">
                   <Eye size={14} />
-                </motion.button>
+                </button>
 
-                <motion.button
-                  className="px-3 py-2 bg-white/10 text-white/70 rounded-lg text-sm hover:bg-white/20 transition-all duration-300"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
+                <button className="px-3 py-2 bg-white/10 text-white/70 rounded-lg text-sm hover:bg-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]">
                   <Download size={14} />
-                </motion.button>
+                </button>
 
-                <motion.button
-                  className="px-3 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm hover:bg-red-500/30 transition-all duration-300"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
+                <button className="px-3 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm hover:bg-red-500/30 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]">
                   <Trash2 size={14} />
-                </motion.button>
+                </button>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* 空状态 */}
         {filteredWorks.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-center py-16"
-          >
+          <div className="text-center py-16 animate-fade-in">
             <FileText className="text-white/30 mx-auto mb-4" size={64} />
             <h3 className="text-xl font-bold text-white/70 mb-2">暂无作品</h3>
             <p className="text-white/50 mb-6">开始您的第一部作品创作吧</p>
-            <motion.button
-              className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300 flex items-center gap-2 mx-auto"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+            <button className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300 flex items-center gap-2 mx-auto hover:scale-105 active:scale-95">
               <Plus size={20} />
               创建新作品
-            </motion.button>
-          </motion.div>
+            </button>
+          </div>
         )}
-      </div>
-    </div>
+        </div>
+      </WorkspaceModuleContent>
+    </WorkspaceModuleWrapper>
   );
 };
 

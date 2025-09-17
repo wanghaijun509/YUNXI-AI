@@ -10,7 +10,7 @@ import { motion } from 'framer-motion';
 
 // 布局和基础组件
 import { ModernLayout, ContentZone } from '@/components/ModernLayout';
-import { UnifiedBackground } from '@/components/UnifiedBackground';
+import UnifiedBackground from '@/components/UnifiedBackground';
 import { ModularNavigation } from '@/components/navigation/ModularNavigation';
 import { ParallaxScrolling, ParallaxContainer } from '@/components/ParallaxScrolling';
 
@@ -21,7 +21,7 @@ import EnhancedDataLabels from '@/components/EnhancedDataLabels';
 import StartCreatingButton from '@/components/StartCreatingButton';
 import EnhancedFeatureCards from '@/components/EnhancedFeatureCards';
 import ThemeSpecificElements from '@/components/ThemeSpecificElements';
-import { UpgradedReaderBarrage } from '@/components/UpgradedReaderBarrage';
+import UpgradedReaderBarrage from '@/components/UpgradedReaderBarrage';
 import { BackToTopButton } from '@/components/BackToTopButton';
 
 // AI助手组件
@@ -78,7 +78,7 @@ export default function HomePage() {
 
         {/* 右侧用户评论区 */}
         <ContentZone zone="BARRAGE">
-          <UpgradedReaderBarrage onCommentClick={handleCommentClick} />
+          <UpgradedReaderBarrage />
         </ContentZone>
 
         {/* 主要内容区域 */}
@@ -90,44 +90,24 @@ export default function HomePage() {
                 <GridContainer maxWidth="screen">
                   <div className="text-center px-4 sm:px-6 lg:px-8 w-full space-y-12">
                     {/* 简洁可靠的主标题 */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 50 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 1, delay: 0.5 }}
-                      className="w-full"
-                    >
+                    <div className="w-full">
                       <SimpleTitle />
-                    </motion.div>
+                    </div>
 
                     {/* 副标题 */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.8, delay: 1.2 }}
-                      className="relative"
-                    >
+                    <div className="relative">
                       <EnhancedSubtitle delay={0} />
-                    </motion.div>
+                    </div>
 
                     {/* 增强数据标签 */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.8, delay: 1.8 }}
-                      className="mb-12"
-                    >
+                    <div className="mb-12">
                       <EnhancedDataLabels />
-                    </motion.div>
+                    </div>
 
                     {/* 独立的开始创作按钮 */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 1, delay: 2.2 }}
-                      className="flex justify-center mb-20"
-                    >
+                    <div className="flex justify-center mb-20">
                       <StartCreatingButton />
-                    </motion.div>
+                    </div>
                   </div>
                 </GridContainer>
               </Section>
@@ -137,13 +117,7 @@ export default function HomePage() {
                 <ParallaxScrolling layer="middle">
                   <GridContainer maxWidth="screen">
                     {/* 区域标题 */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 50 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.8 }}
-                      viewport={{ once: true }}
-                      className="text-center mb-16"
-                    >
+                    <div className="text-center mb-16">
                       <h2
                         className={`text-4xl md:text-5xl font-bold mb-6 ${
                           displayMode === 'dark' ? 'text-white' : 'text-white'
@@ -165,24 +139,13 @@ export default function HomePage() {
                       </p>
 
                       {/* 装饰线 */}
-                      <motion.div
-                        className="w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent mx-auto mt-6"
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        transition={{ duration: 1, delay: 0.5 }}
-                        viewport={{ once: true }}
-                      />
-                    </motion.div>
+                      <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent mx-auto mt-6" />
+                    </div>
 
                     {/* 增强功能卡片 */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.8, delay: 0.3 }}
-                      viewport={{ once: true }}
-                    >
+                    <div>
                       <EnhancedFeatureCards onCardClick={handleFeatureCardClick} />
-                    </motion.div>
+                    </div>
                   </GridContainer>
                 </ParallaxScrolling>
               </Section>

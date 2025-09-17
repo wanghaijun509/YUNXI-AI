@@ -187,11 +187,7 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
             className={`min-h-screen flex items-center justify-center bg-gradient-to-br
             from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20`}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="max-w-md w-full mx-4 p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-xl text-center"
-            >
+            <div className="max-w-md w-full mx-4 p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-xl text-center animate-fade-in">
               <AlertCircle className="w-16 h-16 mx-auto mb-4 text-red-500" />
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                 应用初始化失败
@@ -203,7 +199,7 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
               >
                 重试初始化
               </button>
-            </motion.div>
+            </div>
           </div>
         }
       >
@@ -219,32 +215,18 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
         className={`fixed inset-0 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900
         flex items-center justify-center z-50`}
       >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-center"
-        >
+        <div className="text-center animate-fade-in">
           {/* Logo */}
-          <motion.div
-            initial={{ y: -20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="mb-8"
-          >
+          <div className="mb-8 animate-fade-in">
             <div className="w-24 h-24 mx-auto bg-gradient-to-r from-blue-400 to-purple-500 rounded-2xl flex items-center justify-center mb-4">
               <Zap className="w-12 h-12 text-white" />
             </div>
             <h1 className="text-4xl font-bold text-white mb-2">云夕AI</h1>
             <p className="text-blue-200">智能创作平台</p>
-          </motion.div>
+          </div>
 
           {/* 加载状态 */}
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="space-y-4"
-          >
+          <div className="space-y-4 animate-fade-in">
             {state.isLoading ? (
               <>
                 <div className="flex items-center justify-center space-x-2 text-white">
@@ -259,11 +241,9 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
                       <span>{state.moduleStatus.readinessPercentage}%</span>
                     </div>
                     <div className="w-full bg-white/20 rounded-full h-2">
-                      <motion.div
-                        className="bg-gradient-to-r from-blue-400 to-purple-500 h-2 rounded-full"
-                        initial={{ width: 0 }}
-                        animate={{ width: `${state.moduleStatus.readinessPercentage}%` }}
-                        transition={{ duration: 0.5 }}
+                      <div
+                        className="bg-gradient-to-r from-blue-400 to-purple-500 h-2 rounded-full transition-all duration-500"
+                        style={{ width: `${state.moduleStatus.readinessPercentage}%` }}
                       />
                     </div>
                     <div className="flex justify-between text-xs text-blue-200 mt-2">
@@ -278,27 +258,18 @@ export const ApplicationBootstrap: React.FC<ApplicationBootstrapProps> = ({
                 )}
               </>
             ) : (
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="flex items-center justify-center space-x-2 text-green-400"
-              >
+              <div className="flex items-center justify-center space-x-2 text-green-400 animate-fade-in">
                 <CheckCircle className="w-5 h-5" />
                 <span>初始化完成</span>
-              </motion.div>
+              </div>
             )}
-          </motion.div>
+          </div>
 
           {/* 版本信息 */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-blue-300 text-sm"
-          >
+          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-blue-300 text-sm animate-fade-in">
             企业级模块化架构 v1.0.0
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     );
   }
@@ -342,11 +313,7 @@ export const DeveloperStatusPanel: React.FC = () => {
   }
 
   return (
-    <motion.div
-      initial={{ x: 300, opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
-      className="fixed top-4 right-4 bg-black/80 text-white text-xs p-4 rounded-lg font-mono z-50 max-w-xs"
-    >
+    <div className="fixed top-4 right-4 bg-black/80 text-white text-xs p-4 rounded-lg font-mono z-50 max-w-xs animate-fade-in">
       <h3 className="font-bold mb-2 text-green-400">模块系统状态</h3>
       <div className="space-y-1">
         <div>总模块: {state.moduleStatus.totalModules}</div>
@@ -355,7 +322,7 @@ export const DeveloperStatusPanel: React.FC = () => {
         <div>健康度: {state.moduleStatus.isHealthy ? '✅' : '❌'}</div>
         <div>完成度: {state.moduleStatus.readinessPercentage}%</div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

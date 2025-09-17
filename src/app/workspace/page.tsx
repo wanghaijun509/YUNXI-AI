@@ -7,9 +7,9 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { UnifiedBackground } from '@/components/UnifiedBackground';
+import UnifiedBackground from '@/components/UnifiedBackground';
 import { WorkspaceNavigation } from '@/components/workspace/WorkspaceNavigation';
-import { CreationGuide } from '@/components/workspace/CreationGuide';
+import CreationGuide from '@/components/workspace/CreationGuide';
 import { MyWorks } from '@/components/workspace/MyWorks';
 import { StreamlineCreation } from '@/components/workspace/StreamlineCreation';
 import { ImitationWriting } from '@/components/workspace/ImitationWriting';
@@ -73,16 +73,9 @@ export default function WorkspacePage() {
 
         {/* 工作台主内容区域 */}
         <main className="relative pt-20">
-          <motion.div
-            key={activeModule}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="min-h-screen"
-          >
+          <div className="min-h-screen">
             {renderActiveModule()}
-          </motion.div>
+          </div>
         </main>
       </div>
     </div>

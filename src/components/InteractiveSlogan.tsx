@@ -79,20 +79,10 @@ export const InteractiveSlogan: React.FC<InteractiveSloganProps> = ({
       {/* 主标题区域 */}
       <div className="relative mb-8">
         {/* 3D立体字效果 */}
-        <motion.div
+        <div
           ref={sloganRef}
           onClick={handleSloganClick}
           className="relative cursor-pointer select-none"
-          whileHover={{
-            scale: 1.05,
-            filter: 'drop-shadow(0 0 30px rgba(255,255,255,0.3))',
-          }}
-          whileTap={{ scale: 0.95 }}
-          transition={{
-            type: 'spring',
-            stiffness: 300,
-            damping: 20,
-          }}
         >
           {/* 阴影层 */}
           <div
@@ -107,73 +97,37 @@ export const InteractiveSlogan: React.FC<InteractiveSloganProps> = ({
           </div>
 
           {/* 主文字层 */}
-          <motion.div
+          <div
             className={`relative text-6xl md:text-8xl font-black bg-gradient-to-r
               from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent`}
             style={{
               fontFamily: '"Microsoft YaHei", "PingFang SC", sans-serif',
               textShadow: '2px 2px 4px rgba(0,0,0,0.1)',
             }}
-            animate={
-              isShattered
-                ? {
-                    scale: [1, 1.2, 0.8, 1],
-                    rotate: [0, 5, -5, 0],
-                    opacity: [1, 0.7, 0.3, 1],
-                  }
-                : {}
-            }
-            transition={{ duration: 2, ease: 'easeInOut' }}
           >
             云夕AI
-          </motion.div>
+          </div>
 
           {/* 光效层 */}
-          <motion.div
+          <div
             className={`absolute inset-0 text-6xl md:text-8xl font-black bg-gradient-to-r
               from-white/30 to-transparent bg-clip-text text-transparent`}
             style={{
               fontFamily: '"Microsoft YaHei", "PingFang SC", sans-serif',
             }}
-            animate={{
-              opacity: [0.3, 0.7, 0.3],
-              scale: [1, 1.02, 1],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
           >
             云夕AI
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* 碎裂效果粒子 */}
         <AnimatePresence>
           {isShattered && (
             <div className="absolute inset-0 pointer-events-none">
               {Array.from({ length: 20 }).map((_, i) => (
-                <motion.div
+                <div
                   key={i}
                   className="absolute w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"
-                  initial={{
-                    x: '50%',
-                    y: '50%',
-                    scale: 0,
-                    opacity: 1,
-                  }}
-                  animate={{
-                    x: `${50 + (Math.random() - 0.5) * 400}%`,
-                    y: `${50 + (Math.random() - 0.5) * 400}%`,
-                    scale: [0, 1, 0],
-                    opacity: [1, 0.8, 0],
-                  }}
-                  transition={{
-                    duration: 2,
-                    delay: i * 0.05,
-                    ease: 'easeOut',
-                  }}
                 />
               ))}
             </div>
@@ -182,33 +136,20 @@ export const InteractiveSlogan: React.FC<InteractiveSloganProps> = ({
       </div>
 
       {/* 动态注释区域 */}
-      <motion.div
+      <div
         className="relative h-20 flex flex-col items-center justify-center"
         key={currentAnnotation}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -20 }}
-        transition={{ duration: 0.5 }}
       >
         <div className="flex items-center gap-3 mb-2">
-          <motion.div
+          <div
             className="p-2 rounded-full bg-white/20 backdrop-blur-sm"
-            animate={{
-              rotate: [0, 360],
-              scale: [1, 1.1, 1],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: 'linear',
-            }}
           >
             <AnnotationIcon className="text-white" size={20} />
-          </motion.div>
+          </div>
           <span className="text-2xl md:text-3xl font-bold text-white">{annotation.text}</span>
         </div>
         <span className="text-lg text-white/80 font-medium">{annotation.subtext}</span>
-      </motion.div>
+      </div>
 
       {/* 功能图标散落效果 */}
       <AnimatePresence>
@@ -222,33 +163,13 @@ export const InteractiveSlogan: React.FC<InteractiveSloganProps> = ({
               const y = Math.sin(angle) * radius;
 
               return (
-                <motion.div
+                <div
                   key={feature.label}
                   className="absolute pointer-events-auto cursor-pointer"
-                  initial={{
-                    x: '50%',
-                    y: '50%',
-                    scale: 0,
-                    opacity: 0,
-                  }}
-                  animate={{
-                    x: `calc(50% + ${x}px)`,
-                    y: `calc(50% + ${y}px)`,
-                    scale: 1,
-                    opacity: 1,
-                  }}
-                  exit={{
-                    scale: 0,
-                    opacity: 0,
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    delay: feature.delay,
-                    ease: 'easeOut',
+                  style={{
+                    transform: `translate(calc(50% + ${x}px), calc(50% + ${y}px))`,
                   }}
                   onClick={() => handleFeatureIconClick(feature.label)}
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.9 }}
                 >
                   <div
                     className={`flex flex-col items-center gap-2 p-4 rounded-2xl bg-white/90
@@ -260,7 +181,7 @@ export const InteractiveSlogan: React.FC<InteractiveSloganProps> = ({
                       {feature.label}
                     </span>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -268,20 +189,11 @@ export const InteractiveSlogan: React.FC<InteractiveSloganProps> = ({
       </AnimatePresence>
 
       {/* 点击提示 */}
-      <motion.div
+      <div
         className="absolute -bottom-16 text-white/60 text-sm font-medium"
-        animate={{
-          opacity: [0.6, 1, 0.6],
-          y: [0, -5, 0],
-        }}
-        transition={{
-          duration: 2,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
       >
         点击体验功能展示 ✨
-      </motion.div>
+      </div>
     </div>
   );
 };

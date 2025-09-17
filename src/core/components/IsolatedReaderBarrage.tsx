@@ -135,7 +135,7 @@ export const IsolatedReaderBarrage: React.FC<IsolatedReaderBarrageProps> = ({
   const [, setIsolationTestCounter] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number>(0);
   const lastSpawnTime = useRef<number>(0);
 
   // 状态变更通知
@@ -258,14 +258,12 @@ export const IsolatedReaderBarrage: React.FC<IsolatedReaderBarrageProps> = ({
   if (!isVisible) {
     return (
       <div className={`fixed top-4 right-4 z-50 ${className}`}>
-        <motion.button
+        <button
           onClick={toggleVisibility}
-          className="p-2 bg-gray-800/80 text-white rounded-lg backdrop-blur-sm hover:bg-gray-700/80 transition-colors"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          className="p-2 bg-gray-800/80 text-white rounded-lg backdrop-blur-sm hover:bg-gray-700/80 transition-colors hover:scale-105 active:scale-95 transition-transform"
         >
           <Eye className="w-5 h-5" />
-        </motion.button>
+        </button>
       </div>
     );
   }
@@ -274,23 +272,19 @@ export const IsolatedReaderBarrage: React.FC<IsolatedReaderBarrageProps> = ({
     <div className={`fixed top-4 right-4 w-80 h-96 pointer-events-none z-40 ${className}`}>
       {/* 控制面板 */}
       <div className="absolute top-0 right-0 flex gap-2 pointer-events-auto">
-        <motion.button
+        <button
           onClick={togglePlay}
-          className="p-2 bg-gray-800/80 text-white rounded-lg backdrop-blur-sm hover:bg-gray-700/80 transition-colors"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          className="p-2 bg-gray-800/80 text-white rounded-lg backdrop-blur-sm hover:bg-gray-700/80 transition-colors hover:scale-105 active:scale-95 transition-transform"
         >
           {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-        </motion.button>
+        </button>
 
-        <motion.button
+        <button
           onClick={toggleVisibility}
-          className="p-2 bg-gray-800/80 text-white rounded-lg backdrop-blur-sm hover:bg-gray-700/80 transition-colors"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          className="p-2 bg-gray-800/80 text-white rounded-lg backdrop-blur-sm hover:bg-gray-700/80 transition-colors hover:scale-105 active:scale-95 transition-transform"
         >
           <EyeOff className="w-4 h-4" />
-        </motion.button>
+        </button>
       </div>
 
       {/* 弹幕容器 */}
@@ -303,18 +297,14 @@ export const IsolatedReaderBarrage: React.FC<IsolatedReaderBarrageProps> = ({
               COMMENT_TYPES[item.comment.type as keyof typeof COMMENT_TYPES]?.color || '#666';
 
             return (
-              <motion.div
+              <div
                 key={item.id}
-                className="absolute right-0 pointer-events-auto cursor-pointer"
+                className="absolute right-0 pointer-events-auto cursor-pointer animate-fade-in hover:scale-105 hover:-translate-x-1 transition-transform"
                 style={{
                   top: item.y,
                   opacity: item.opacity,
                 }}
-                initial={{ x: 100, opacity: 0 }}
-                animate={{ x: 0, opacity: item.opacity }}
-                exit={{ x: -100, opacity: 0 }}
                 onClick={() => handleCommentClick(item.comment)}
-                whileHover={{ scale: 1.05, x: -5 }}
               >
                 <div className="bg-black/70 text-white px-3 py-2 rounded-lg backdrop-blur-sm max-w-xs">
                   <div className="flex items-center gap-2 mb-1">
@@ -328,7 +318,7 @@ export const IsolatedReaderBarrage: React.FC<IsolatedReaderBarrageProps> = ({
                     <span className="text-xs text-gray-400">{item.comment.likes}</span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </AnimatePresence>
@@ -337,18 +327,12 @@ export const IsolatedReaderBarrage: React.FC<IsolatedReaderBarrageProps> = ({
       {/* 评论详情模态框 */}
       <AnimatePresence>
         {selectedComment && (
-          <motion.div
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 pointer-events-auto"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+          <div
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 pointer-events-auto animate-fade-in"
             onClick={() => setSelectedComment(null)}
           >
-            <motion.div
-              className="bg-white dark:bg-gray-800 p-6 rounded-2xl max-w-md mx-4"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
+            <div
+              className="bg-white dark:bg-gray-800 p-6 rounded-2xl max-w-md mx-4 animate-fade-in"
               onClick={e => e.stopPropagation()}
             >
               <div className="flex items-center gap-3 mb-4">
@@ -378,8 +362,8 @@ export const IsolatedReaderBarrage: React.FC<IsolatedReaderBarrageProps> = ({
                   关闭
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
       </AnimatePresence>
     </div>

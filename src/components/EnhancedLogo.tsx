@@ -56,13 +56,11 @@ export const EnhancedLogo: React.FC<EnhancedLogoProps> = ({
   const config = sizeConfig[size];
 
   return (
-    <motion.div
+    <div
       className={`flex items-center ${config.spacing} ${className}`}
-      whileHover={{ scale: 1.05 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
     >
       {/* LOGO图标 */}
-      <motion.div
+      <div
         className={`relative ${config.iconSize} rounded-xl overflow-hidden`}
         style={{
           background: `linear-gradient(
@@ -78,18 +76,6 @@ export const EnhancedLogo: React.FC<EnhancedLogoProps> = ({
             inset 0 1px 0 rgba(255, 255, 255, 0.3)
           `,
         }}
-        animate={{
-          boxShadow: [
-            '0 0 20px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 165, 0, 0.2)',
-            '0 0 30px rgba(255, 215, 0, 0.5), 0 0 60px rgba(255, 165, 0, 0.3)',
-            '0 0 20px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 165, 0, 0.2)',
-          ],
-        }}
-        transition={{
-          duration: 2,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
       >
         {/* 背景纹理 */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent" />
@@ -97,83 +83,43 @@ export const EnhancedLogo: React.FC<EnhancedLogoProps> = ({
         {/* 主图标 - 云夕AI */}
         <div className="relative w-full h-full flex items-center justify-center">
           {/* 云朵元素 */}
-          <motion.div
+          <div
             className="absolute top-1 left-1 w-3 h-2 bg-white/40 rounded-full"
-            animate={{
-              scale: [1, 1.1, 1],
-              opacity: [0.4, 0.6, 0.4],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
           />
 
           {/* AI大脑图标 */}
-          <motion.div
+          <div
             className="relative"
-            animate={{
-              rotate: [0, 5, -5, 0],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
           >
             <Brain
               size={size === 'sm' ? 16 : size === 'md' ? 20 : 24}
               className="text-white drop-shadow-lg"
             />
-          </motion.div>
+          </div>
 
           {/* 闪烁粒子 */}
-          <motion.div
+          <div
             className="absolute top-0 right-0"
-            animate={{
-              scale: [0, 1, 0],
-              rotate: [0, 180, 360],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: 0.5,
-            }}
           >
             <Sparkles size={8} className="text-white/80" />
-          </motion.div>
+          </div>
 
           {/* 能量闪电 */}
-          <motion.div
+          <div
             className="absolute bottom-0 left-0"
-            animate={{
-              opacity: [0, 1, 0],
-              scale: [0.8, 1.2, 0.8],
-            }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: 1,
-            }}
           >
             <Zap size={6} className="text-white/60" />
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* LOGO文字 */}
       {showText && (
-        <motion.div
+        <div
           className="flex flex-col"
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
         >
           {/* 主标题 */}
-          <motion.span
+          <span
             className={`font-black ${config.textSize} leading-tight`}
             style={{
               background: isScrolled
@@ -193,48 +139,24 @@ export const EnhancedLogo: React.FC<EnhancedLogoProps> = ({
                 ? 'none'
                 : `drop-shadow(0 0 10px rgba(255, 215, 0, ${0.3 + Math.sin(glowIntensity * 0.1) * 0.2}))`,
             }}
-            animate={
-              !isScrolled
-                ? {
-                    backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
-                  }
-                : {}
-            }
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
           >
             云夕AI
-          </motion.span>
+          </span>
 
           {/* 副标题 - 在小屏幕上隐藏 */}
-          <motion.span
+          <span
             className={`hidden sm:block text-xs font-medium tracking-wider ${
               isScrolled ? 'text-gray-600' : 'text-white/80'
             }`}
             style={{
               fontFamily: '"Microsoft YaHei", "PingFang SC", sans-serif',
             }}
-            animate={
-              !isScrolled
-                ? {
-                    opacity: [0.8, 1, 0.8],
-                  }
-                : {}
-            }
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
           >
             智能创作平台
-          </motion.span>
-        </motion.div>
+          </span>
+        </div>
       )}
-    </motion.div>
+    </div>
   );
 };
 

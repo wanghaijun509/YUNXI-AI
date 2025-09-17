@@ -34,7 +34,7 @@ export const ModularNavigation: React.FC<ModularNavigationProps> = ({ className 
   }, [browserService]);
 
   return (
-    <motion.nav
+    <nav
       className={`fixed top-0 left-0 right-0 z-[9999] transition-all duration-300 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-xl shadow-lg border-b border-white/20'
@@ -50,9 +50,6 @@ export const ModularNavigation: React.FC<ModularNavigationProps> = ({ className 
         right: 0,
         zIndex: 9999,
       }}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
     >
       <div className="w-full">
         <div
@@ -72,7 +69,7 @@ export const ModularNavigation: React.FC<ModularNavigationProps> = ({ className 
           <MobileMenuModule className="flex-shrink-0" />
         </div>
       </div>
-    </motion.nav>
+    </nav>
   );
 };
 

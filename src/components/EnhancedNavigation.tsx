@@ -19,7 +19,7 @@ import {
   ChevronDown,
   Sparkles,
 } from 'lucide-react';
-import { ProfessionalLogo } from './ProfessionalLogo';
+import ProfessionalLogo from './ProfessionalLogo';
 import { useBrowserService } from '@/hooks/useServices';
 
 // 导航项配置
@@ -97,15 +97,12 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
   };
 
   return (
-    <motion.nav
+    <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-xl shadow-lg border-b border-white/20'
           : 'bg-transparent'
       } ${className}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
         <div className="flex items-center justify-between h-16">
@@ -117,7 +114,6 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
                 size="nav"
                 showText={true}
                 isDarkMode={scrolled}
-                isScrolled={scrolled}
               />
             </div>
 
@@ -127,7 +123,6 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
                 size="nav"
                 showText={true}
                 isDarkMode={scrolled}
-                isScrolled={scrolled}
               />
             </div>
           </div>
@@ -136,7 +131,7 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
           <div className="hidden md:flex items-center space-x-8">
             {NAV_ITEMS.map(item => (
               <div key={item.id} className="relative">
-                <motion.button
+                <button
                   onClick={() => {
                     if (item.hasDropdown) {
                       setIsGuideOpen(!isGuideOpen);
@@ -150,7 +145,6 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
                         ? 'text-gray-700 hover:text-gray-900'
                         : 'text-white/90 hover:text-white'
                     }`}
-                  whileHover={{ y: -1 }}
                 >
                   {item.label}
                   {item.hasDropdown && (
@@ -164,38 +158,26 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
 
                   {/* 动态下划线 */}
                   {activeItem === item.id && (
-                    <motion.div
+                    <div
                       className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600"
-                      layoutId="activeIndicator"
-                      initial={{ width: 0 }}
-                      animate={{ width: '100%' }}
-                      transition={{ duration: 0.2 }}
                     />
                   )}
-                </motion.button>
+                </button>
 
                 {/* 创作指南下拉菜单 */}
                 <AnimatePresence>
                   {item.hasDropdown && isGuideOpen && (
-                    <motion.div
+                    <div
                       className={`absolute top-full mt-2 left-0 w-80 bg-white/95 backdrop-blur-xl
                         rounded-2xl shadow-2xl border border-white/30 overflow-hidden`}
-                      initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                      transition={{ duration: 0.2 }}
                     >
                       {GUIDE_MENU_ITEMS.map((menuItem, index) => {
                         const IconComponent = menuItem.icon;
                         return (
-                          <motion.a
+                          <a
                             key={menuItem.id}
                             href={menuItem.href}
                             className="flex items-center gap-4 p-4 hover:bg-gray-50 transition-colors"
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.05 }}
-                            whileHover={{ x: 5 }}
                           >
                             <div className="p-2 bg-blue-100 rounded-lg">
                               <IconComponent size={16} className="text-blue-600" />
@@ -204,10 +186,10 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
                               <div className="font-medium text-gray-800">{menuItem.label}</div>
                               <div className="text-sm text-gray-600">{menuItem.description}</div>
                             </div>
-                          </motion.a>
+                          </a>
                         );
                       })}
-                    </motion.div>
+                    </div>
                   )}
                 </AnimatePresence>
               </div>
@@ -218,49 +200,39 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
           <div className="hidden md:flex items-center gap-4">
             {!isLoggedIn ? (
               <div className="flex items-center gap-3">
-                <motion.button
+                <button
                   onClick={handleLogin}
                   className="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full font-medium"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
                 >
                   登录
-                </motion.button>
-                <motion.button
+                </button>
+                <button
                   className={`px-4 py-2 border rounded-full font-medium transition-colors ${
                     scrolled
                       ? 'border-gray-300 text-gray-700 hover:bg-gray-50'
                       : 'border-white/30 text-white hover:bg-white/10'
                   }`}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
                 >
                   注册
-                </motion.button>
+                </button>
               </div>
             ) : (
               <div className="relative">
-                <motion.button
+                <button
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
                   className="flex items-center gap-2 p-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-600"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
                 >
                   <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
                     <User size={16} className="text-gray-600" />
                   </div>
-                </motion.button>
+                </button>
 
                 {/* 用户菜单 */}
                 <AnimatePresence>
                   {userMenuOpen && (
-                    <motion.div
+                    <div
                       className={`absolute top-full mt-2 right-0 w-48 bg-white/95 backdrop-blur-xl
                         rounded-2xl shadow-2xl border border-white/30 overflow-hidden`}
-                      initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                      transition={{ duration: 0.2 }}
                     >
                       <div className="p-4 border-b border-gray-200">
                         <div className="font-medium text-gray-800">创作者</div>
@@ -268,35 +240,32 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
                       </div>
 
                       <div className="py-2">
-                        <motion.button
+                        <button
                           className={`w-full flex items-center gap-3 px-4 py-2 text-left
                             hover:bg-gray-50 transition-colors`}
-                          whileHover={{ x: 5 }}
                         >
                           <BookOpen size={16} className="text-gray-600" />
                           <span className="text-gray-700">我的作品</span>
-                        </motion.button>
+                        </button>
 
-                        <motion.button
+                        <button
                           className={`w-full flex items-center gap-3 px-4 py-2 text-left
                             hover:bg-gray-50 transition-colors`}
-                          whileHover={{ x: 5 }}
                         >
                           <Settings size={16} className="text-gray-600" />
                           <span className="text-gray-700">设置</span>
-                        </motion.button>
+                        </button>
 
-                        <motion.button
+                        <button
                           onClick={handleLogout}
                           className={`w-full flex items-center gap-3 px-4 py-2 text-left
                             hover:bg-gray-50 transition-colors`}
-                          whileHover={{ x: 5 }}
                         >
                           <LogOut size={16} className="text-gray-600" />
                           <span className="text-gray-700">退出</span>
-                        </motion.button>
+                        </button>
                       </div>
-                    </motion.div>
+                    </div>
                   )}
                 </AnimatePresence>
               </div>
@@ -304,57 +273,46 @@ export const EnhancedNavigation: React.FC<EnhancedNavigationProps> = ({ classNam
           </div>
 
           {/* 移动端菜单按钮 */}
-          <motion.button
+          <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className={`md:hidden p-2 rounded-lg ${scrolled ? 'text-gray-700' : 'text-white'}`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </motion.button>
+          </button>
         </div>
       </div>
 
       {/* 移动端菜单 */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
+          <div
             className="md:hidden bg-white/95 backdrop-blur-xl border-t border-white/20"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
           >
             <div className="px-4 py-6 space-y-4">
               {NAV_ITEMS.map(item => (
-                <motion.a
+                <a
                   key={item.id}
                   href={item.href}
                   onClick={() => handleNavClick(item.id)}
                   className="block py-2 text-gray-700 font-medium"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.2 }}
                 >
                   {item.label}
-                </motion.a>
+                </a>
               ))}
 
               <div className="pt-4 border-t border-gray-200">
-                <motion.button
+                <button
                   onClick={handleLogin}
                   className="w-full py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-medium"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
                 >
                   登录 / 注册
-                </motion.button>
+                </button>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </nav>
   );
 };
 

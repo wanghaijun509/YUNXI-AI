@@ -6,7 +6,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+// import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, Heart, Star, Zap } from 'lucide-react';
 
 // 模拟真实评价数据
@@ -119,7 +119,7 @@ export const ReaderBarrage: React.FC<ReaderBarrageProps> = ({
   const [barrageItems, setBarrageItems] = useState<BarrageItem[]>([]);
   const [selectedComment, setSelectedComment] = useState<(typeof READER_COMMENTS)[0] | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number>(0);
 
   // 创建弹幕项 - 垂直滚动版本
   const createBarrageItem = (): BarrageItem => {
@@ -193,16 +193,14 @@ export const ReaderBarrage: React.FC<ReaderBarrageProps> = ({
       <div className="bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 h-full p-4 pointer-events-auto">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-white font-medium">用户评价</h3>
-          <motion.button
+          <button
             onClick={() => {
               /* 暂停/播放逻辑由父组件控制 */
             }}
-            className="p-2 bg-white/10 rounded-lg text-white hover:bg-white/20 transition-all duration-300"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
+            className="p-2 bg-white/10 rounded-lg text-white hover:bg-white/20 transition-all duration-300 hover:scale-110 active:scale-90"
           >
             {isPaused ? '▶️' : '⏸️'}
-          </motion.button>
+          </button>
         </div>
 
         {/* 评论滚动区域 */}
@@ -214,17 +212,15 @@ export const ReaderBarrage: React.FC<ReaderBarrageProps> = ({
               COMMENT_TYPES[item.comment.type as keyof typeof COMMENT_TYPES]?.color || '#666';
 
             return (
-              <motion.div
+              <div
                 key={item.id}
-                className="absolute w-full cursor-pointer"
+                className="absolute w-full cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-200"
                 style={{
                   top: item.y,
                   opacity: item.opacity,
                   zIndex: 10,
                 }}
                 onClick={() => handleCommentClick(item.comment)}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
               >
                 {/* 简化样式：移除边框，使用透明背景 */}
                 <div className="bg-transparent hover:bg-white/5 transition-all duration-200 p-2 mb-1">
@@ -242,29 +238,22 @@ export const ReaderBarrage: React.FC<ReaderBarrageProps> = ({
                     <span className="text-xs text-white/30">刚刚</span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
       </div>
 
       {/* 详细评论弹窗 */}
-      <AnimatePresence>
-        {selectedComment && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 pointer-events-auto"
-            onClick={() => setSelectedComment(null)}
+      {selectedComment && (
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 pointer-events-auto opacity-0 animate-fade-in"
+          onClick={() => setSelectedComment(null)}
+        >
+          <div
+            className="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl scale-90 animate-scale-in"
+            onClick={e => e.stopPropagation()}
           >
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              className="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl"
-              onClick={e => e.stopPropagation()}
-            >
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-2xl">{selectedComment.avatar}</span>
                 <div>
@@ -298,10 +287,9 @@ export const ReaderBarrage: React.FC<ReaderBarrageProps> = ({
                   关闭
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 };

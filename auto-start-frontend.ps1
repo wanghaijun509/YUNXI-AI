@@ -159,7 +159,7 @@ function Start-FrontendServer {
     # 切换到项目根目录
     Set-Location $PSScriptRoot
     
-    Write-Log "启动前端开发服务器 (端口: $Port)..."
+    Write-Log "Starting frontend development server (Port: $Port)..."
     
     # 启动服务器进程
     $processInfo = New-Object System.Diagnostics.ProcessStartInfo
@@ -258,7 +258,7 @@ function Show-StartupSummary {
     Write-ColorOutput "   🎉 前端服务器启动完成！" "Green"
     Write-ColorOutput "========================================" "Cyan"
     Write-ColorOutput ""
-    Write-ColorOutput "📊 状态: $(if ($status.IsRunning) { '运行中' } else { '已停止' })" "White"
+    Write-ColorOutput "Status: $(if ($status.IsRunning) { 'Running' } else { 'Stopped' })" "White"
     if ($status.IsRunning) {
         Write-ColorOutput "🌐 访问地址: http://localhost:$($status.Port)" "Yellow"
         if ($status.PID) {

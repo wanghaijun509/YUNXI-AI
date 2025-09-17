@@ -15,11 +15,8 @@ interface LogoModuleProps {
 
 export const LogoModule: React.FC<LogoModuleProps> = ({ className = '' }) => {
   return (
-    <motion.div
+    <div
       className={`flex items-center ${className}`}
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
       style={{ marginLeft: 0, paddingLeft: 0 }}
     >
       {/* 桌面端静态LOGO - 固定light变体 */}
@@ -41,7 +38,7 @@ export const LogoModule: React.FC<LogoModuleProps> = ({ className = '' }) => {
           showSubtitle={true}
         />
       </div>
-    </motion.div>
+    </div>
   );
 };
 

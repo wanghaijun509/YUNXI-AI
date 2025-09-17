@@ -490,6 +490,47 @@ body {
   }
 }
 
+/* 旋转动画 */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes border-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 旋转动画类 */
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 15s linear infinite;
+}
+
+.animate-border-spin {
+  animation: border-spin 3s linear infinite;
+}
+
 /* 深色模式特定样式 */
 @media (prefers-color-scheme: dark) {
   .dark-auto {
@@ -554,9 +595,9 @@ body::before {
   }
 }
 
-/* 减少动画偏好支持 */
+/* 减少动画偏好支持 - 排除旋转动画 */
 @media (prefers-reduced-motion: reduce) {
-  .enhanced-background * {
+  .enhanced-background *:not(.animate-spin-slow):not(.animate-border-spin):not(.animate-spin-reverse) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -586,11 +627,47 @@ body::before {
   }
 }
 
-/* 减少动画模式 */
+/* 减少动画模式 - 排除背景旋转动画 */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *:not(.animate-spin-slow):not(.animate-border-spin):not(.animate-spin-reverse) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* 工作台模块样式隔离 */
+.workspace-module-container {
+  /* 确保模块容器背景透明 */
+  background: transparent !important;
+  background-color: transparent !important;
+
+  /* 创建独立的层叠上下文 */
+  isolation: isolate;
+
+  /* 确保不影响父级背景 */
+  position: relative;
+  z-index: 1;
+}
+
+.workspace-module-content {
+  /* 确保内容区域背景透明 */
+  background: transparent !important;
+  background-color: transparent !important;
+
+  /* 防止背景样式泄露 */
+  contain: style;
+}
+
+/* 确保工作台模块不会覆盖UnifiedBackground */
+.workspace-module-container * {
+  /* 禁止设置固定背景 */
+  background-attachment: initial !important;
+}
+
+/* 工作台模块内的卡片样式优化 */
+.workspace-module-container .bg-white\/10 {
+  /* 确保半透明背景正确显示 */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }

@@ -135,17 +135,14 @@ export const EnhancedFeatureCards: React.FC<EnhancedFeatureCardsProps> = React.m
           const currentUsers = dynamicStats[card.id] || card.stats.todayUsers;
 
           return (
-            <motion.div
+            <div
               key={card.id}
               className="relative group w-full"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
               onMouseEnter={() => setHoveredCard(card.id)}
               onMouseLeave={() => setHoveredCard(null)}
             >
               {/* 主卡片 */}
-              <motion.div
+              <div
                 className={`relative w-full min-h-[380px] sm:min-h-[420px]
                 lg:min-h-[450px] xl:min-h-[480px] overflow-hidden cursor-pointer`}
                 style={{
@@ -159,34 +156,19 @@ export const EnhancedFeatureCards: React.FC<EnhancedFeatureCardsProps> = React.m
                   backgroundClip: 'content-box, border-box',
                   boxShadow: '0 12px 24px rgba(0, 0, 0, 0.08)',
                 }}
-                whileHover={{
-                  y: -8,
-                  boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)',
-                  scale: 1.02,
-                }}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => handleCardClick(card.id)}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
               >
                 {/* 动态徽章 */}
-                <motion.div
+                <div
                   className="absolute top-4 right-4 z-10"
-                  animate={{
-                    scale: [1, 1.05, 1],
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
                 >
                   <div
                     className="px-4 py-2 rounded-full text-sm font-bold text-white relative overflow-hidden"
                     style={{ backgroundColor: card.badge.color }}
                   >
                     {/* 徽章背景脉冲动画 */}
-                    <motion.div
+                    <div
                       className="absolute inset-0"
-                      animate={{
-                        opacity: [0.8, 1, 0.8],
-                      }}
-                      transition={{ duration: 2, repeat: Infinity }}
                       style={{ backgroundColor: card.badge.color }}
                     />
 
@@ -205,34 +187,24 @@ export const EnhancedFeatureCards: React.FC<EnhancedFeatureCardsProps> = React.m
                       {card.badge.type === 'new' && '✨'}
                     </span>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* 渐变背景头部 */}
                 <div
                   className={`h-24 sm:h-28 lg:h-32 bg-gradient-to-r ${card.gradient} relative overflow-hidden`}
                 >
-                  <motion.div
+                  <div
                     className="absolute inset-0 bg-white/20"
-                    animate={
-                      isHovered
-                        ? {
-                            x: ['-100%', '100%'],
-                          }
-                        : {}
-                    }
-                    transition={{ duration: 1.5, ease: 'easeInOut' }}
                   />
 
                   {/* 图标和标题 */}
                   <div className="relative z-10 flex items-center justify-between h-full px-6 lg:px-8">
                     <div className="flex items-center gap-4">
-                      <motion.div
+                      <div
                         className="p-3 lg:p-4 bg-white/20 rounded-xl"
-                        animate={isHovered ? { rotate: 360 } : {}}
-                        transition={{ duration: 0.8 }}
                       >
                         <IconComponent className="text-white" size={32} />
-                      </motion.div>
+                      </div>
                       <div>
                         <h3 className="text-white font-bold text-xl lg:text-2xl">{card.title}</h3>
                       </div>
@@ -241,15 +213,12 @@ export const EnhancedFeatureCards: React.FC<EnhancedFeatureCardsProps> = React.m
                     {/* 今日使用数据 */}
                     <div className="text-right">
                       <div className="text-white/90 text-sm">今日使用</div>
-                      <motion.div
+                      <div
                         className="text-white font-bold text-lg"
                         key={currentUsers}
-                        initial={{ scale: 1.2, color: '#FFD700' }}
-                        animate={{ scale: 1, color: '#FFFFFF' }}
-                        transition={{ duration: 0.3 }}
                       >
                         {currentUsers.toLocaleString()}人
-                      </motion.div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -279,75 +248,49 @@ export const EnhancedFeatureCards: React.FC<EnhancedFeatureCardsProps> = React.m
                   <div className="flex-1 mb-6">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                       {card.features.map((feature, idx) => (
-                        <motion.div
+                        <div
                           key={idx}
                           className="flex items-center gap-3 text-base"
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: idx * 0.1 }}
                         >
                           <CheckCircle size={16} className="text-green-400 flex-shrink-0" />
                           <span className="text-white/80">{feature}</span>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   </div>
 
                   {/* 液态金属风格按钮 */}
-                  <motion.button
+                  <button
                     className="relative w-full py-4 lg:py-5 rounded-xl font-semibold text-lg text-white overflow-hidden"
                     style={{
                       background: 'linear-gradient(135deg, #165DFF 0%, #0E3CAE 100%)',
                     }}
-                    whileHover={{
-                      scaleX: 1.05,
-                      boxShadow: '0 0 12px #FFD700, 0 0 24px #FFD700, 0 0 36px #FFD700',
-                    }}
-                    whileTap={{ scale: 0.95 }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                   >
                     {/* 波纹扩散动画背景 */}
-                    <motion.div
+                    <div
                       className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                      animate={
-                        isHovered
-                          ? {
-                              x: ['-100%', '100%'],
-                            }
-                          : {}
-                      }
-                      transition={{ duration: 1, ease: 'easeInOut' }}
                     />
 
                     {/* 按钮内容 */}
                     <div className="relative z-10 flex items-center justify-center gap-3">
                       <span>立即体验</span>
-                      <motion.div
-                        animate={isHovered ? { x: 5 } : { x: 0 }}
-                        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                      >
+                      <div>
                         <ArrowRight size={20} />
-                      </motion.div>
+                      </div>
                     </div>
-                  </motion.button>
+                  </button>
                 </div>
 
                 {/* 悬停时的底部隐藏信息 */}
-                <AnimatePresence>
-                  {isHovered && (
-                    <motion.div
-                      className="absolute bottom-0 left-0 right-0 bg-black/80 backdrop-blur-sm p-4"
-                      initial={{ y: '100%', opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: '100%', opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <p className="text-white/90 text-xs leading-relaxed">{card.description}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            </motion.div>
+                {isHovered && (
+                  <div
+                    className="absolute bottom-0 left-0 right-0 bg-black/80 backdrop-blur-sm p-4"
+                  >
+                    <p className="text-white/90 text-xs leading-relaxed">{card.description}</p>
+                  </div>
+                )}
+              </div>
+            </div>
           );
         })}
       </div>

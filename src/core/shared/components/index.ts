@@ -4,7 +4,7 @@
  */
 
 // 布局组件
-export { UnifiedBackground } from '@/components/UnifiedBackground';
+export { default as UnifiedBackground } from '@/components/UnifiedBackground';
 export { Section, GridContainer } from '@/components/LayoutComponents';
 
 // 基础UI组件
@@ -25,4 +25,4 @@ export { default as EnhancedFeatureCards } from '@/components/EnhancedFeatureCar
 export { default as StartCreatingButton } from '@/components/StartCreatingButton';
 
 // 特效组件
-export { UpgradedReaderBarrage } from '@/components/UpgradedReaderBarrage';
+export { default as UpgradedReaderBarrage } from '@/components/UpgradedReaderBarrage';

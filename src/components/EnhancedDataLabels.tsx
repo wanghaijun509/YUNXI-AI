@@ -77,22 +77,8 @@ const EnhancedDataLabels: React.FC = () => {
         const currentProgress = animatedProgress[label.id] || 0;
 
         return (
-          <motion.div
+          <div
             key={label.id}
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{
-              duration: 0.8,
-              delay: index * 0.2,
-              type: 'spring',
-              stiffness: 100,
-              damping: 15,
-            }}
-            whileHover={{
-              scale: 1.05,
-              y: -10,
-              transition: { duration: 0.3 },
-            }}
             className="group relative"
           >
             {/* 主容器 */}
@@ -124,38 +110,27 @@ const EnhancedDataLabels: React.FC = () => {
               <div className="relative z-10 p-6 h-full flex flex-col justify-between">
                 {/* 顶部：图标和标题 */}
                 <div className="flex items-start gap-4">
-                  <motion.div
+                  <div
                     className={`
                       p-3 rounded-xl bg-gradient-to-br ${label.color.primary}
                       shadow-lg group-hover:shadow-xl transition-all duration-300
                     `}
-                    whileHover={{
-                      rotate: 360,
-                      scale: 1.1,
-                      transition: { duration: 0.6 },
-                    }}
                   >
                     <div className="text-white">{label.icon}</div>
-                  </motion.div>
+                  </div>
 
                   <div className="flex-1">
-                    <motion.h3
+                    <h3
                       className={`text-xl font-bold text-white mb-1
                         group-hover:text-gray-100 transition-colors duration-300`}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.2 + 0.3 }}
                     >
                       {label.title}
-                    </motion.h3>
-                    <motion.p
+                    </h3>
+                    <p
                       className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors duration-300"
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.2 + 0.4 }}
                     >
                       {label.subtitle}
-                    </motion.p>
+                    </p>
                   </div>
                 </div>
 
@@ -163,46 +138,31 @@ const EnhancedDataLabels: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-400">AI生成进度</span>
-                    <motion.span
+                    <span
                       className="text-lg font-bold text-white"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: index * 0.2 + 0.8 }}
                     >
                       {Math.round(currentProgress)}%
-                    </motion.span>
+                    </span>
                   </div>
 
                   {/* 进度条 */}
                   <div className="relative">
                     <div className="w-full h-2 bg-slate-700/50 rounded-full overflow-hidden">
-                      <motion.div
+                      <div
                         className={`h-full bg-gradient-to-r ${label.color.primary} rounded-full relative`}
-                        initial={{ width: 0 }}
-                        animate={{ width: `${currentProgress}%` }}
-                        transition={{
-                          duration: 2,
-                          delay: index * 0.2 + 1,
-                          ease: 'easeOut',
-                        }}
+                        style={{ width: `${currentProgress}%` }}
                       >
                         {/* 注意：移除了闪烁的进度条光效 */}
-                      </motion.div>
+                      </div>
                     </div>
 
                     {/* 进度条发光效果 */}
-                    <AnimatePresence>
-                      {currentProgress > 0 && (
-                        <motion.div
-                          className={`absolute inset-0 bg-gradient-to-r
-                            ${label.color.primary} rounded-full blur-sm opacity-50`}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 0.5, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.8 }}
-                          transition={{ duration: 0.5 }}
-                        />
-                      )}
-                    </AnimatePresence>
+                    {currentProgress > 0 && (
+                      <div
+                        className={`absolute inset-0 bg-gradient-to-r
+                          ${label.color.primary} rounded-full blur-sm opacity-50`}
+                      />
+                    )}
                   </div>
                 </div>
               </div>
@@ -211,7 +171,7 @@ const EnhancedDataLabels: React.FC = () => {
             </div>
 
             {/* 注意：移除了闪烁的外部光环效果 */}
-          </motion.div>
+          </div>
         );
       })}
     </div>

@@ -6,7 +6,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+// import { motion } from 'framer-motion';
 
 interface SimpleTitleProps {
   className?: string;
@@ -27,31 +27,21 @@ export const SimpleTitle: React.FC<SimpleTitleProps> = ({ className = '' }) => {
 
   return (
     <div className={`relative w-full flex justify-center items-center py-8 ${className}`}>
-      <motion.h1
+      <h1
         className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl
-          font-black whitespace-nowrap select-none cursor-pointer`}
+          font-black whitespace-nowrap select-none cursor-pointer transition-all duration-300 ease-in-out ${
+            isHovered ? 'scale-105' : 'scale-100'
+          }`}
         style={{
           color: '#FFD700',
           fontFamily: '"Microsoft YaHei", "PingFang SC", sans-serif',
-          letterSpacing: '0.02em',
+          letterSpacing: isHovered ? '0.04em' : '0.02em',
         }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        animate={
-          isHovered
-            ? {
-                scale: 1.05,
-                letterSpacing: '0.04em',
-              }
-            : {
-                scale: 1,
-                letterSpacing: '0.02em',
-              }
-        }
-        transition={{ duration: 0.3, ease: 'easeInOut' }}
       >
         AI 赋能创作
-      </motion.h1>
+      </h1>
     </div>
   );
 };

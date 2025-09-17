@@ -53,7 +53,7 @@ export const IsolationTestComponent: React.FC = () => {
   );
 };
 import { withStrictIsolation } from '@/core/isolation/ModuleIsolationDecorators';
-import { UnifiedBackground } from '@/components/UnifiedBackground';
+import UnifiedBackground from '@/components/UnifiedBackground';
 import { AIToolType, WritingStage, TextType } from './types';
 
 // 工具卡片组件
@@ -84,12 +84,10 @@ const ToolCard: React.FC<{
   const Icon = getToolIcon(tool.type);
 
   return (
-    <motion.div
-      whileHover={{ scale: 1.02, y: -5 }}
-      whileTap={{ scale: 0.98 }}
+    <div
       onClick={() => onSelect(tool.id)}
       className={`
-        relative p-6 rounded-xl border cursor-pointer transition-all duration-300 glass-morphism
+        relative p-6 rounded-xl border cursor-pointer transition-all duration-300 glass-morphism hover:scale-102 hover:-translate-y-1 active:scale-98
         ${
           isSelected
             ? 'border-blue-400/50 bg-blue-500/20 backdrop-blur-xl shadow-lg shadow-blue-500/25'
@@ -144,7 +142,7 @@ const ToolCard: React.FC<{
         <Clock className="w-4 h-4 mr-1" />
         <span>约 {tool.estimatedTime} 秒</span>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -154,12 +152,10 @@ const CategoryTab: React.FC<{
   isActive: boolean;
   onClick: () => void;
 }> = ({ category, isActive, onClick }) => (
-  <motion.button
-    whileHover={{ scale: 1.05 }}
-    whileTap={{ scale: 0.95 }}
+  <button
     onClick={onClick}
     className={`
-      flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-300
+      flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:scale-105 active:scale-95
       ${
         isActive
           ? 'bg-blue-500/80 text-white shadow-lg backdrop-blur-sm'
@@ -169,7 +165,7 @@ const CategoryTab: React.FC<{
   >
     <Lightbulb className="w-4 h-4" />
     <span>{category.name}</span>
-  </motion.button>
+  </button>
 );
 
 // 快速开始模板组件
@@ -177,11 +173,9 @@ const QuickStartTemplate: React.FC<{
   template: (typeof QUICK_START_TEMPLATES)[0];
   onSelect: (templateId: string) => void;
 }> = ({ template, onSelect }) => (
-  <motion.div
-    whileHover={{ scale: 1.02 }}
-    whileTap={{ scale: 0.98 }}
+  <div
     onClick={() => onSelect(template.id)}
-    className="p-4 glass-morphism rounded-lg border border-white/30 cursor-pointer hover:border-blue-400/50 transition-all duration-300 bg-white/10 backdrop-blur-sm"
+    className="p-4 glass-morphism rounded-lg border border-white/30 cursor-pointer hover:border-blue-400/50 transition-all duration-300 bg-white/10 backdrop-blur-sm hover:scale-102 active:scale-98"
   >
     <div className="flex items-start justify-between mb-3">
       <h4 className="text-lg font-semibold text-white">{template.name}</h4>
@@ -192,7 +186,7 @@ const QuickStartTemplate: React.FC<{
       <span>{template.estimatedWordCount.toLocaleString()} 字</span>
       <span>{template.genre.join(', ')}</span>
     </div>
-  </motion.div>
+  </div>
 );
 
 // 主创作工具模块组件
@@ -225,13 +219,7 @@ export const WritingToolsModule: React.FC = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 模块标题 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16 animate-fade-in" style={{ animationDelay: '0.2s' }}>
           <div className="flex items-center justify-center mb-4">
             <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center glass-morphism-strong">
               <PenTool className="w-6 h-6 text-white" />
@@ -245,18 +233,11 @@ export const WritingToolsModule: React.FC = () => {
           <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
             从构思到完稿，AI全程陪伴您的创作之旅。智能大纲生成、角色设定、情节推进，让创作变得简单高效
           </p>
-        </motion.div>
+        </div>
 
         {/* 快速开始模板 */}
-        <AnimatePresence>
-          {showQuickStart && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.5 }}
-              className="mb-12"
-            >
+        {showQuickStart && (
+          <div className="mb-12 animate-fade-in" style={{ animationDelay: '0.4s' }}>
               <div className="glass-morphism-strong rounded-2xl p-8 shadow-lg border border-white/20 backdrop-blur-xl bg-white/10">
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="text-2xl font-bold text-white flex items-center">
@@ -281,18 +262,11 @@ export const WritingToolsModule: React.FC = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+          </div>
+        )}
 
         {/* 工具分类标签 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-4 mb-12"
-        >
+        <div className="flex flex-wrap justify-center gap-4 mb-12 animate-fade-in" style={{ animationDelay: '0.6s' }}>
           {TOOL_CATEGORIES.map(category => (
             <CategoryTab
               key={category.id}
@@ -301,51 +275,33 @@ export const WritingToolsModule: React.FC = () => {
               onClick={() => setActiveCategory(category.id)}
             />
           ))}
-        </motion.div>
+        </div>
 
         {/* 工具网格 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 animate-fade-in" style={{ animationDelay: '0.8s' }}>
           {filteredTools.map((tool, index) => (
-            <motion.div
+            <div
               key={tool.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              className="animate-fade-in"
+              style={{ animationDelay: `${1.0 + index * 0.1}s` }}
             >
               <ToolCard
                 tool={tool}
                 onSelect={handleToolSelect}
                 isSelected={selectedTool === tool.id}
               />
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* 开始创作按钮 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center space-x-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 glass-morphism-strong backdrop-blur-xl"
-          >
+        <div className="text-center animate-fade-in" style={{ animationDelay: '1.5s' }}>
+          <button className="inline-flex items-center space-x-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 glass-morphism-strong backdrop-blur-xl hover:scale-105 active:scale-95">
             <Play className="w-6 h-6" />
             <span>开始AI创作</span>
             <ArrowRight className="w-5 h-5" />
-          </motion.button>
-        </motion.div>
+          </button>
+        </div>
       </div>
 
       {/* 🧪 模块隔离测试区域 */}

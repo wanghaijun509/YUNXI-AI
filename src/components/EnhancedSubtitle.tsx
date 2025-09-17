@@ -18,11 +18,8 @@ export const EnhancedSubtitle: React.FC<EnhancedSubtitleProps> = ({
   delay = 0.8,
 }) => {
   return (
-    <motion.div
+    <div
       className={`text-center ${className}`}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay }}
     >
       {/* 主副标题 */}
       <p
@@ -36,19 +33,13 @@ export const EnhancedSubtitle: React.FC<EnhancedSubtitleProps> = ({
       </p>
 
       {/* 装饰性分割线 */}
-      <motion.div
+      <div
         className="w-32 h-0.5 bg-gradient-to-r from-transparent via-white/50 to-transparent mx-auto mb-6"
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 1, delay: delay + 0.3 }}
       />
 
       {/* 辅助说明文字 */}
-      <motion.div
+      <div
         className="text-base md:text-lg text-white/70 font-light max-w-2xl mx-auto leading-relaxed"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: delay + 0.6 }}
       >
         <span className="inline-block mr-2">🎯</span>
         <span className="bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-transparent">
@@ -64,10 +55,10 @@ export const EnhancedSubtitle: React.FC<EnhancedSubtitleProps> = ({
         <span className="bg-gradient-to-r from-purple-200 to-pink-200 bg-clip-text text-transparent">
           专业品质保障
         </span>
-      </motion.div>
+      </div>
 
       {/* 注意：移除了闪烁的底部光效装饰 */}
-    </motion.div>
+    </div>
   );
 };
 

@@ -198,16 +198,14 @@ export const Card: React.FC<CardProps> = ({
   };
 
   return (
-    <motion.div
+    <div
       className={`rounded-2xl ${variantClasses[variant]} ${className}`}
       style={{
         padding: GridConfig.spacing[padding],
       }}
-      whileHover={{ y: -2 }}
-      transition={{ duration: 0.2 }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };
 

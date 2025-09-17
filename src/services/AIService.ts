@@ -91,6 +91,13 @@ export interface AIServiceConfig {
   timeout: number;
   maxRetries: number;
   enableStreaming: boolean;
+  // 云服务器部署配置
+  cloudConfig?: {
+    provider: string;
+    region: string;
+    enableLoadBalancing: boolean;
+    enableCaching: boolean;
+  };
 }
 
 export class AIService {
@@ -175,24 +182,37 @@ export class AIService {
 
   /**
    * 加载配置 - DeepSeek原生API调用，3秒内响应
+   * 支持阿里云服务器部署和多模型云服务
    */
   private loadConfig(): AIServiceConfig {
     // DeepSeek配置 - 使用提供的API密钥
     const deepseekApiKey = 'sk-a4cdcbb2b4fb42edbbdfad0fddbbfb60';
     const deepseekBaseUrl = 'https://api.deepseek.com';
 
+    // 环境配置支持
     const openaiApiKey = this.environmentService?.getConfig('OPENAI_API_KEY') ?? undefined;
-    const timeout = 3000; // 严格3秒超时
+    const timeout = 5000; // 5秒超时 - 根据DeepSeek API实际性能调整
+
+    // 阿里云部署优化配置
+    const isProduction = process.env.NODE_ENV === 'production';
+    const cloudProvider = process.env.CLOUD_PROVIDER || 'aliyun';
 
     return {
       deepseekApiKey,
       deepseekBaseUrl,
       openaiApiKey,
       defaultProvider: AIProvider.DEEPSEEK,
-      defaultModel: DeepSeekModel.V3, // 默认使用V3模型
+      defaultModel: DeepSeekModel.V3, // 优先默认使用V3模型
       timeout,
       maxRetries: 0, // 不重试，确保3秒内响应
       enableStreaming: false, // 禁用流式以确保快速响应
+      // 云服务器部署配置
+      cloudConfig: {
+        provider: cloudProvider,
+        region: process.env.DEPLOYMENT_REGION || 'cn-hangzhou',
+        enableLoadBalancing: isProduction,
+        enableCaching: process.env.ENABLE_AI_CACHING === 'true',
+      },
     };
   }
 
@@ -207,13 +227,14 @@ export class AIService {
         this.deepseekClient = new OpenAI({
           apiKey: this.config.deepseekApiKey,
           baseURL: this.config.deepseekBaseUrl,
-          timeout: 8000, // 8秒超时，给DeepSeek API充足时间
+          timeout: 5000, // 5秒超时 - 根据实际测试调整
           maxRetries: 0, // 不重试，直接响应
           defaultHeaders: {
             'User-Agent': 'Yunxi-AI-Platform/1.0',
             Accept: 'application/json',
             'Content-Type': 'application/json',
             'Accept-Encoding': 'gzip, deflate, br', // 启用压缩
+            'Connection': 'keep-alive', // 保持连接
           },
         });
         console.log('✅ DeepSeek客户端初始化成功 (8秒超时)');
@@ -270,15 +291,7 @@ export class AIService {
     // 生成缓存键
     const cacheKey = this.generateCacheKey(request);
 
-    // 检查缓存
-    const cachedResponse = this.getCachedResponse(cacheKey);
-    if (cachedResponse) {
-      console.log('🚀 使用缓存响应，瞬时返回');
-      return {
-        ...cachedResponse,
-        responseTime: Date.now() - startTime,
-      };
-    }
+    // 移除缓存拦截 - 所有请求必须通过DeepSeek API
 
     try {
       console.log('🚀 调用DeepSeek原生API，严格禁止备用响应');
@@ -291,10 +304,7 @@ export class AIService {
       const responseTime = Date.now() - startTime;
       console.log(`✅ DeepSeek API响应成功，耗时: ${responseTime}ms`);
 
-      // 缓存响应（仅缓存成功的响应）
-      if (!result.error) {
-        this.setCachedResponse(cacheKey, result);
-      }
+      // 移除缓存存储 - 减少服务层开销
 
       return {
         ...result,
@@ -359,7 +369,7 @@ export class AIService {
     const response = await this.deepseekClient.chat.completions.create({
       model: actualModel,
       messages,
-      max_tokens: optimizedMaxTokens,
+      max_tokens: Math.min(optimizedMaxTokens, 500), // 限制token数以提高响应速度
       temperature: optimizedTemperature,
       stream: false, // 禁用流式以确保快速响应
       // 添加性能优化参数
